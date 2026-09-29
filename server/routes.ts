@@ -1,5 +1,6 @@
 import { Express } from "express";
 import { setupAuth, isMockAuthEnabled, getCurrentUser, requireAuth, getUserNumericId } from "./auth";
+import { registerChatgptReadRoutes } from "./chatgptReadApi";
 import axios from "axios";
 import { modelStats, authLogs, users, profiles, tasks, orders, models, agencyStats, aiChatHistory, gamificationProfiles, hunterLeads, workSessions, xpActivityLog, groupMessages, insertHunterLeadSchema, insertWorkSessionSchema } from "@shared/schema";
 import { db } from "./db";
@@ -126,6 +127,7 @@ export async function registerRoutes(_httpServer: any, app: Express) {
   });
 
   setupAuth(app);
+  registerChatgptReadRoutes(app);
 
   // Recent Activities
   app.get("/api/activities/orders", async (req, res) => {

@@ -18,11 +18,11 @@ var __export = (target, all3) => {
   for (var name in all3)
     __defProp(target, name, { get: all3[name], enumerable: true });
 };
-var __copyProps = (to, from, except, desc3) => {
+var __copyProps = (to, from, except, desc4) => {
   if (from && typeof from === "object" || typeof from === "function") {
     for (let key of __getOwnPropNames(from))
       if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc3 = __getOwnPropDesc(from, key)) || desc3.enumerable });
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc4 = __getOwnPropDesc(from, key)) || desc4.enumerable });
   }
   return to;
 };
@@ -1985,12 +1985,12 @@ var require_result = __commonJS({
         }
         const row = {};
         for (let i = 0; i < fieldDescriptions.length; i++) {
-          const desc3 = fieldDescriptions[i];
-          row[desc3.name] = null;
+          const desc4 = fieldDescriptions[i];
+          row[desc4.name] = null;
           if (this._types) {
-            this._parsers[i] = this._types.getTypeParser(desc3.dataTypeID, desc3.format || "text");
+            this._parsers[i] = this._types.getTypeParser(desc4.dataTypeID, desc4.format || "text");
           } else {
-            this._parsers[i] = types2.getTypeParser(desc3.dataTypeID, desc3.format || "text");
+            this._parsers[i] = types2.getTypeParser(desc4.dataTypeID, desc4.format || "text");
           }
         }
         this._prebuiltEmptyResultObject = { ...row };
@@ -14473,14 +14473,14 @@ var require_get = __commonJS({
         throw e;
       }
     }
-    var desc3 = !!hasProtoAccessor && gOPD && gOPD(
+    var desc4 = !!hasProtoAccessor && gOPD && gOPD(
       Object.prototype,
       /** @type {keyof typeof Object.prototype} */
       "__proto__"
     );
     var $Object = Object;
     var $getPrototypeOf = $Object.getPrototypeOf;
-    module.exports = desc3 && typeof desc3.get === "function" ? callBind([desc3.get]) : typeof $getPrototypeOf === "function" ? (
+    module.exports = desc4 && typeof desc4.get === "function" ? callBind([desc4.get]) : typeof $getPrototypeOf === "function" ? (
       /** @type {import('./get')} */
       function getDunder(value) {
         return $getPrototypeOf(value == null ? value : $Object(value));
@@ -14830,10 +14830,10 @@ var require_get_intrinsic = __commonJS({
             return void undefined2;
           }
           if ($gOPD && i + 1 >= parts.length) {
-            var desc3 = $gOPD(value, part);
-            isOwn = !!desc3;
-            if (isOwn && "get" in desc3 && !("originalValue" in desc3.get)) {
-              value = desc3.get;
+            var desc4 = $gOPD(value, part);
+            isOwn = !!desc4;
+            if (isOwn && "get" in desc4 && !("originalValue" in desc4.get)) {
+              value = desc4.get;
             } else {
               value = value[part];
             }
@@ -16480,12 +16480,14 @@ __export(schema_exports, {
   driveAssets: () => driveAssets,
   driveFiles: () => driveFiles,
   events: () => events,
+  financeEntries: () => financeEntries,
   gamificationProfiles: () => gamificationProfiles,
   groupMessages: () => groupMessages,
   hunterLeads: () => hunterLeads,
   insertAiChatHistorySchema: () => insertAiChatHistorySchema,
   insertAuthLogSchema: () => insertAuthLogSchema,
   insertEventSchema: () => insertEventSchema,
+  insertFinanceEntrySchema: () => insertFinanceEntrySchema,
   insertGamificationProfileSchema: () => insertGamificationProfileSchema,
   insertGroupMessageSchema: () => insertGroupMessageSchema,
   insertHunterLeadSchema: () => insertHunterLeadSchema,
@@ -16527,12 +16529,15 @@ var authLogs = pgTable("auth_logs", {
   createdAt: timestamp("created_at").defaultNow()
 });
 var profiles = pgTable("profiles", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  id: text("id").primaryKey(),
+  // UUID from Supabase auth.users
+  userId: integer("user_id"),
   username: text("username").notNull(),
   role: text("role", { enum: ["admin", "model", "staff"] }).default("model").notNull(),
   bio: text("bio"),
   avatarUrl: text("avatar_url"),
+  isOnline: boolean("is_online").default(false),
+  googleCalendarSrc: text("google_calendar_src"),
   createdAt: timestamp("created_at").defaultNow()
 });
 var insertAuthLogSchema = createInsertSchema(authLogs);
@@ -16554,8 +16559,8 @@ var tasks = pgTable("tasks", {
   title: text("title").notNull(),
   description: text("description"),
   isDone: boolean("is_done").default(false).notNull(),
-  priority: text("priority", { enum: ["low", "medium", "high"] }).default("medium").notNull(),
-  assignedTo: integer("assigned_to"),
+  priority: text("priority", { enum: ["low", "normal", "high", "urgent"] }).default("normal").notNull(),
+  assignedTo: text("assigned_to"),
   modelId: integer("model_id"),
   dueDate: timestamp("due_date"),
   createdAt: timestamp("created_at").defaultNow()
@@ -16680,6 +16685,16 @@ var groupMessages = pgTable("group_messages", {
   createdAt: timestamp("created_at").defaultNow()
 });
 var insertGroupMessageSchema = createInsertSchema(groupMessages).omit({ id: true, createdAt: true });
+var financeEntries = pgTable("finance_entries", {
+  id: serial("id").primaryKey(),
+  month: text("month").notNull(),
+  label: text("label").notNull(),
+  ca: doublePrecision("ca").notNull().default(0),
+  factures: doublePrecision("factures").notNull().default(0),
+  retards: integer("retards").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow()
+});
+var insertFinanceEntrySchema = createInsertSchema(financeEntries).omit({ id: true, createdAt: true });
 var gamificationProfiles = pgTable("gamification_profiles", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").notNull().unique(),
@@ -16808,13 +16823,18 @@ async function initializeDatabase() {
         title TEXT NOT NULL,
         description TEXT,
         is_done BOOLEAN NOT NULL DEFAULT FALSE,
-        priority TEXT NOT NULL DEFAULT 'medium' CHECK (priority IN ('low', 'medium', 'high')),
-        assigned_to INTEGER,
+        priority TEXT NOT NULL DEFAULT 'normal',
+        assigned_to TEXT,
         model_id INTEGER,
         due_date TIMESTAMP,
         created_at TIMESTAMP DEFAULT NOW()
       )
     `);
+    await safeQuery(client, "tasks+assigned_to", `ALTER TABLE tasks ADD COLUMN IF NOT EXISTS assigned_to TEXT`);
+    await safeQuery(client, "tasks+priority", `ALTER TABLE tasks ADD COLUMN IF NOT EXISTS priority TEXT NOT NULL DEFAULT 'normal'`);
+    await safeQuery(client, "tasks~priority_check_drop", `ALTER TABLE tasks DROP CONSTRAINT IF EXISTS tasks_priority_check`);
+    await safeQuery(client, "tasks~priority_check_new", `ALTER TABLE tasks ADD CONSTRAINT tasks_priority_check CHECK (priority IN ('low', 'normal', 'high', 'urgent'))`);
+    await safeQuery(client, "tasks~assigned_to_type", `ALTER TABLE tasks ALTER COLUMN assigned_to TYPE TEXT USING assigned_to::TEXT`);
     await safeQuery(client, "agency_stats", `
       CREATE TABLE IF NOT EXISTS agency_stats (
         id SERIAL PRIMARY KEY,
@@ -17124,7 +17144,7 @@ function getMockUserById(id) {
   return MOCK_USERS[id] || null;
 }
 function isMockAuthEnabled() {
-  return process.env.MOCK_AUTH === "true" || true;
+  return process.env.MOCK_AUTH !== "false";
 }
 function mockAuthMiddleware(req, _res, next) {
   if (isMockAuthEnabled()) {
@@ -17248,6 +17268,191 @@ function setupAuth(app2) {
       path: "/"
     });
     res.json({ success: true });
+  });
+}
+
+// server/chatgptReadApi.ts
+import { createHash, timingSafeEqual } from "node:crypto";
+import { desc, sql } from "drizzle-orm";
+import { z } from "zod";
+var limitSchema = z.coerce.number().int().min(1).max(50).default(20);
+var daysSchema = z.coerce.number().int().min(1).max(30).default(7);
+function fingerprint(value) {
+  return createHash("sha256").update(value).digest();
+}
+function isValidCrmReadKey(provided, expected) {
+  if (!provided || !expected || expected.length < 32) return false;
+  return timingSafeEqual(fingerprint(provided), fingerprint(expected));
+}
+function bearer(req) {
+  const value = req.header("authorization") || "";
+  return value.toLowerCase().startsWith("bearer ") ? value.slice(7).trim() : "";
+}
+function secureJson(res) {
+  res.set({
+    "Cache-Control": "private, no-store",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    Vary: "Authorization"
+  });
+  return res;
+}
+function authorize(req, res) {
+  const expected = process.env.CRM_READ_API_KEY || "";
+  if (expected.length < 32) {
+    secureJson(res).status(503).json({ error: "CRM read integration is not configured." });
+    return false;
+  }
+  if (!isValidCrmReadKey(bearer(req), expected)) {
+    secureJson(res).status(401).set("WWW-Authenticate", "Bearer").json({ error: "Unauthorized." });
+    return false;
+  }
+  return true;
+}
+var envelope = (resource, data) => ({
+  source: "SB-TEAM CRM",
+  resource,
+  readOnly: true,
+  generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+  data
+});
+var numberValue = (value) => Number(value || 0);
+async function commercialSummary() {
+  const [financeTotals, latestFinanceEntries, orderTotals, requestTotals] = await Promise.all([
+    db.execute(sql`
+      SELECT count(*)::integer AS "entryCount",
+        coalesce(sum(ca::numeric), 0) AS "totalRevenue",
+        coalesce(sum(factures::numeric), 0) AS "totalInvoices",
+        coalesce(sum(retards::numeric), 0)::integer AS "totalDelays"
+      FROM finance_entries
+    `),
+    db.select({
+      month: financeEntries.month,
+      label: financeEntries.label,
+      revenue: financeEntries.ca,
+      invoices: financeEntries.factures,
+      delays: financeEntries.retards,
+      createdAt: financeEntries.createdAt
+    }).from(financeEntries).orderBy(desc(financeEntries.createdAt)).limit(6),
+    db.execute(sql`
+      SELECT count(*)::integer AS "orderCount",
+        count(*) FILTER (WHERE status = 'paid')::integer AS "paidOrderCount",
+        count(*) FILTER (WHERE status = 'pending')::integer AS "pendingOrderCount",
+        coalesce(sum(amount::numeric), 0) AS "totalOrderAmount",
+        coalesce(sum(amount::numeric) FILTER (WHERE status = 'paid'), 0) AS "paidOrderAmount",
+        coalesce(sum(amount::numeric) FILTER (WHERE status = 'pending'), 0) AS "pendingOrderAmount"
+      FROM orders
+    `),
+    db.execute(sql`
+      SELECT coalesce(sum(status_count), 0)::integer AS "requestCount",
+        coalesce(sum(status_amount), 0) AS "totalRequestedAmount",
+        coalesce(jsonb_object_agg(status, status_count), '{}'::jsonb) AS "countByStatus"
+      FROM (
+        SELECT status, count(*)::integer AS status_count, coalesce(sum(price::numeric), 0) AS status_amount
+        FROM client_requests
+        GROUP BY status
+      ) grouped_requests
+    `)
+  ]);
+  const finance = financeTotals.rows[0] || {};
+  const orders2 = orderTotals.rows[0] || {};
+  const requests = requestTotals.rows[0] || {};
+  return {
+    finance: {
+      entryCount: numberValue(finance.entryCount),
+      totalRevenue: numberValue(finance.totalRevenue),
+      totalInvoices: numberValue(finance.totalInvoices),
+      totalDelays: numberValue(finance.totalDelays),
+      latestEntries: latestFinanceEntries
+    },
+    orders: {
+      orderCount: numberValue(orders2.orderCount),
+      paidOrderCount: numberValue(orders2.paidOrderCount),
+      pendingOrderCount: numberValue(orders2.pendingOrderCount),
+      totalOrderAmount: numberValue(orders2.totalOrderAmount),
+      paidOrderAmount: numberValue(orders2.paidOrderAmount),
+      pendingOrderAmount: numberValue(orders2.pendingOrderAmount)
+    },
+    requests: {
+      requestCount: numberValue(requests.requestCount),
+      totalRequestedAmount: numberValue(requests.totalRequestedAmount),
+      countByStatus: requests.countByStatus || {}
+    }
+  };
+}
+function safeMessageContent(content) {
+  const text2 = String(content || "").trim();
+  if (/^\[IMG\][\s\S]*\[\/IMG\]$/.test(text2)) return "[Image jointe \u2014 ouvrir le CRM pour la consulter]";
+  const file = text2.match(/^\[FILE:(.+?)\][\s\S]*\[\/FILE\]$/);
+  if (file) return `[Fichier joint : ${file[1]} \u2014 ouvrir le CRM pour le consulter]`;
+  return text2.slice(0, 1200);
+}
+async function modelMessages(days, limit2) {
+  const since = new Date(Date.now() - days * 864e5);
+  const result = await db.execute(sql`
+    WITH model_messages AS (
+      SELECT m.id::text AS id, 'direct'::text AS channel,
+        coalesce(p.username, 'Modèle') AS "senderName", m.content,
+        coalesce(m.is_read, false) AS "isRead", m.created_at AS "createdAt"
+      FROM messages m
+      JOIN profiles p ON p.id::text = m.sender_id::text
+      WHERE lower(coalesce(p.role, '')) = 'model' AND m.created_at >= ${since}
+
+      UNION ALL
+
+      SELECT gm.id::text AS id, 'group'::text AS channel,
+        coalesce(p.username, gm.sender_username, 'Modèle') AS "senderName", gm.content,
+        true AS "isRead", gm.created_at AS "createdAt"
+      FROM group_messages gm
+      JOIN profiles p ON p.id::text = gm.sender_id::text OR p.user_id::text = gm.sender_id::text
+      WHERE lower(coalesce(p.role, '')) = 'model' AND gm.created_at >= ${since}
+    )
+    SELECT * FROM model_messages
+    ORDER BY "isRead" ASC, "createdAt" DESC
+    LIMIT ${limit2}
+  `);
+  const messages2 = result.rows.map((row) => ({
+    id: row.id,
+    channel: row.channel,
+    senderName: row.senderName,
+    content: safeMessageContent(row.content),
+    isRead: Boolean(row.isRead),
+    important: row.channel === "direct" && !row.isRead,
+    createdAt: row.createdAt
+  }));
+  return {
+    since: since.toISOString(),
+    unreadCount: messages2.filter((message) => !message.isRead).length,
+    count: messages2.length,
+    messages: messages2
+  };
+}
+function parseOr400(res, schema, input) {
+  const result = schema.safeParse(input);
+  if (!result.success) {
+    secureJson(res).status(400).json({ error: "Invalid query parameters.", details: result.error.flatten().fieldErrors });
+    return null;
+  }
+  return result.data;
+}
+function registerChatgptReadRoutes(app2) {
+  app2.use("/api/integrations/chatgpt", (req, res, next) => {
+    if (!authorize(req, res)) return;
+    next();
+  });
+  app2.get("/api/integrations/chatgpt/commercial", async (_req, res) => {
+    secureJson(res).json(envelope("commercial", await commercialSummary()));
+  });
+  app2.get("/api/integrations/chatgpt/model-messages", async (req, res) => {
+    const query = parseOr400(res, z.object({ days: daysSchema, limit: limitSchema }), req.query);
+    if (!query) return;
+    secureJson(res).json(envelope("model-messages", await modelMessages(query.days, query.limit)));
+  });
+  app2.get("/api/integrations/chatgpt/daily-brief", async (req, res) => {
+    const query = parseOr400(res, z.object({ days: daysSchema, limit: limitSchema }), req.query);
+    if (!query) return;
+    const [commercial, messages2] = await Promise.all([commercialSummary(), modelMessages(query.days, query.limit)]);
+    secureJson(res).json(envelope("daily-brief", { commercial, modelMessages: messages2 }));
   });
 }
 
@@ -20408,8 +20613,8 @@ var validators = {};
 });
 var deprecatedWarnings = {};
 validators.transitional = function transitional(validator, version, message) {
-  function formatMessage(opt, desc3) {
-    return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc3 + (message ? ". " + message : "");
+  function formatMessage(opt, desc4) {
+    return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc4 + (message ? ". " + message : "");
   }
   return (value, opt, opts) => {
     if (validator === false) {
@@ -20876,14 +21081,14 @@ var {
 } = axios_default;
 
 // server/routes.ts
-import { desc as desc2, gte, eq as eq3, ne as ne2, sql, and } from "drizzle-orm";
+import { desc as desc3, gte, eq as eq3, ne as ne2, sql as sql2, and } from "drizzle-orm";
 
 // server/storage.ts
-import { eq as eq2, desc, ne } from "drizzle-orm";
+import { eq as eq2, desc as desc2, ne } from "drizzle-orm";
 var DatabaseStorage = class {
   // Profiles
   async getProfile(id) {
-    const [profile] = await db.select().from(profiles).where(eq2(profiles.id, parseInt(id)));
+    const [profile] = await db.select().from(profiles).where(eq2(profiles.id, id));
     return profile;
   }
   async createProfile(profile) {
@@ -20891,7 +21096,7 @@ var DatabaseStorage = class {
     return newProfile;
   }
   async updateProfile(id, updates) {
-    const [updated] = await db.update(profiles).set(updates).where(eq2(profiles.id, parseInt(id))).returning();
+    const [updated] = await db.update(profiles).set(updates).where(eq2(profiles.id, id)).returning();
     return updated;
   }
   // Models
@@ -20918,7 +21123,7 @@ var DatabaseStorage = class {
     return await db.select().from(tasks);
   }
   async getRecentTasks(limit2) {
-    return await db.select().from(tasks).where(ne(tasks.isDone, true)).orderBy(desc(tasks.createdAt)).limit(limit2);
+    return await db.select().from(tasks).where(ne(tasks.isDone, true)).orderBy(desc2(tasks.createdAt)).limit(limit2);
   }
   async updateTaskStatus(id, status) {
     const isDone = status === "completed";
@@ -20942,10 +21147,10 @@ var DatabaseStorage = class {
   }
   // Orders
   async getRecentOrders(limit2) {
-    return await db.select().from(orders).orderBy(desc(orders.createdAt)).limit(limit2);
+    return await db.select().from(orders).orderBy(desc2(orders.createdAt)).limit(limit2);
   }
   async getAllOrders() {
-    return await db.select().from(orders).orderBy(desc(orders.createdAt));
+    return await db.select().from(orders).orderBy(desc2(orders.createdAt));
   }
   async createOrder(order) {
     const [newOrder] = await db.insert(orders).values(order).returning();
@@ -27749,7 +27954,7 @@ OpenAI.Containers = Containers;
 OpenAI.Videos = Videos;
 
 // server/routes.ts
-import { z } from "zod";
+import { z as z2 } from "zod";
 var XP_PER_LEAD = 150;
 var XP_PER_PRESENCE = 1;
 var XP_PER_ORDER_CREATE = 75;
@@ -27791,7 +27996,7 @@ async function registerRoutes(_httpServer, app2) {
       let isAdmin = false;
       if (username) {
         const result = await db.execute(
-          sql`SELECT role FROM profiles WHERE username = ${username} LIMIT 1`
+          sql2`SELECT role FROM profiles WHERE username = ${username} LIMIT 1`
         );
         if (result.rows?.length && result.rows[0].role === "admin") {
           isAdmin = true;
@@ -27804,7 +28009,7 @@ async function registerRoutes(_httpServer, app2) {
         const numId = typeof userId === "number" ? userId : parseInt(String(userId), 10);
         if (!isNaN(numId)) {
           const result = await db.execute(
-            sql`SELECT role FROM users WHERE id = ${numId} LIMIT 1`
+            sql2`SELECT role FROM users WHERE id = ${numId} LIMIT 1`
           );
           if (result.rows?.length && result.rows[0].role === "admin") {
             isAdmin = true;
@@ -27814,11 +28019,11 @@ async function registerRoutes(_httpServer, app2) {
       if (!isAdmin) {
         return res.status(403).json({ error: "Interdit. Tu n'es pas admin." });
       }
-      await db.update(gamificationProfiles).set({ xpTotal: 0, level: 1, currentStreak: 0 }).where(sql`1=1`);
-      await db.delete(xpActivityLog).where(sql`1=1`);
-      await db.delete(hunterLeads).where(sql`1=1`);
-      await db.delete(workSessions).where(sql`1=1`);
-      await db.execute(sql`
+      await db.update(gamificationProfiles).set({ xpTotal: 0, level: 1, currentStreak: 0 }).where(sql2`1=1`);
+      await db.delete(xpActivityLog).where(sql2`1=1`);
+      await db.delete(hunterLeads).where(sql2`1=1`);
+      await db.delete(workSessions).where(sql2`1=1`);
+      await db.execute(sql2`
         DELETE FROM gamification_profiles
         WHERE user_id NOT IN (1, 2, 3)
       `);
@@ -27831,6 +28036,7 @@ async function registerRoutes(_httpServer, app2) {
     }
   });
   setupAuth(app2);
+  registerChatgptReadRoutes(app2);
   app2.get("/api/activities/orders", async (req, res) => {
     try {
       const recentOrders = await storage.getRecentOrders(5);
@@ -27851,7 +28057,7 @@ async function registerRoutes(_httpServer, app2) {
   });
   app2.get("/api/activities/tasks", async (req, res) => {
     try {
-      const recentTasks = await db.select().from(tasks).where(ne2(tasks.isDone, true)).orderBy(desc2(tasks.createdAt)).limit(5);
+      const recentTasks = await db.select().from(tasks).where(ne2(tasks.isDone, true)).orderBy(desc3(tasks.createdAt)).limit(5);
       res.json(recentTasks);
     } catch (error) {
       console.error("Activities tasks error:", error);
@@ -27990,7 +28196,7 @@ async function registerRoutes(_httpServer, app2) {
         const roomTitle = liveData.cam?.topic || "";
         if (isOnline) {
           try {
-            const lastStats = await db.select().from(modelStats).orderBy(desc2(modelStats.createdAt)).limit(1);
+            const lastStats = await db.select().from(modelStats).orderBy(desc3(modelStats.createdAt)).limit(1);
             const lastRevenue = lastStats[0]?.hourlyRevenue || 0;
             await db.insert(modelStats).values({
               isOnline: true,
@@ -28031,7 +28237,7 @@ async function registerRoutes(_httpServer, app2) {
   app2.get("/api/auth-logs", async (req, res) => {
     try {
       if (!requireAuth(req, res)) return;
-      const logs = await db.select().from(authLogs).orderBy(desc2(authLogs.createdAt)).limit(100);
+      const logs = await db.select().from(authLogs).orderBy(desc3(authLogs.createdAt)).limit(100);
       const allUsers = await db.select().from(users);
       const logsWithUser = logs.map((log2) => {
         const user = allUsers.find((u) => u.id === log2.userId);
@@ -28096,7 +28302,7 @@ async function registerRoutes(_httpServer, app2) {
   });
   app2.get("/api/model-stats/latest", async (req, res) => {
     try {
-      const lastStatsArr = await db.select().from(modelStats).orderBy(desc2(modelStats.createdAt)).limit(1);
+      const lastStatsArr = await db.select().from(modelStats).orderBy(desc3(modelStats.createdAt)).limit(1);
       res.json(lastStatsArr[0] || null);
     } catch (error) {
       console.error("Model stats latest error:", error);
@@ -28115,7 +28321,7 @@ async function registerRoutes(_httpServer, app2) {
   });
   app2.get("/api/ai/chat/history", async (req, res) => {
     try {
-      const chatHistory = await db.select().from(aiChatHistory).orderBy(desc2(aiChatHistory.createdAt)).limit(10);
+      const chatHistory = await db.select().from(aiChatHistory).orderBy(desc3(aiChatHistory.createdAt)).limit(10);
       res.json(chatHistory.reverse());
     } catch (error) {
       console.error("AI chat history error:", error);
@@ -28143,7 +28349,7 @@ async function registerRoutes(_httpServer, app2) {
       const openai = new OpenAI({
         apiKey: process.env.OPENAI_API_KEY
       });
-      const recentOrders = await db.select().from(orders).orderBy(desc2(orders.createdAt)).limit(5);
+      const recentOrders = await db.select().from(orders).orderBy(desc3(orders.createdAt)).limit(5);
       const today = /* @__PURE__ */ new Date();
       today.setHours(0, 0, 0, 0);
       const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -28151,11 +28357,11 @@ async function registerRoutes(_httpServer, app2) {
       const todayRevenue = allPaidOrders.filter((o) => o.createdAt && new Date(o.createdAt) >= today).reduce((sum, o) => sum + (o.amount || 0), 0);
       const monthRevenue = allPaidOrders.filter((o) => o.createdAt && new Date(o.createdAt) >= firstDayOfMonth).reduce((sum, o) => sum + (o.amount || 0), 0);
       const allModels = await db.select().from(models);
-      const latestStats = await db.select().from(modelStats).orderBy(desc2(modelStats.createdAt)).limit(1);
+      const latestStats = await db.select().from(modelStats).orderBy(desc3(modelStats.createdAt)).limit(1);
       const ordersContext = recentOrders.length > 0 ? recentOrders.map((o) => `- ${o.clientName}: ${o.serviceType} (${o.amount}\u20AC, ${o.status})`).join("\n") : "Aucune commande r\xE9cente";
       const modelsContext = allModels.length > 0 ? allModels.map((m) => `- ${m.name}: ${m.status}`).join("\n") : "Aucun mod\xE8le enregistr\xE9";
       const statsContext = latestStats[0] ? `En ligne: ${latestStats[0].isOnline ? "Oui" : "Non"}, Revenus/h: ${latestStats[0].hourlyRevenue}\u20AC, Abonn\xE9s: ${latestStats[0].subscribers}` : "Pas de stats disponibles";
-      const dbChatHistory = await db.select().from(aiChatHistory).orderBy(desc2(aiChatHistory.createdAt)).limit(10);
+      const dbChatHistory = await db.select().from(aiChatHistory).orderBy(desc3(aiChatHistory.createdAt)).limit(10);
       let userName = "Boss";
       let userRole = "admin";
       try {
@@ -28338,7 +28544,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
         2: { name: "Laura", role: "model" },
         3: { name: "Nico", role: "staff" }
       };
-      const allProfiles = await db.select().from(gamificationProfiles).orderBy(desc2(gamificationProfiles.xpTotal));
+      const allProfiles = await db.select().from(gamificationProfiles).orderBy(desc3(gamificationProfiles.xpTotal));
       const now = Date.now();
       const leaderboard = allProfiles.filter((p) => TEAM_MEMBERS[p.userId] !== void 0).map((p) => {
         const teamMember = TEAM_MEMBERS[p.userId];
@@ -28360,7 +28566,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.get("/api/gamification/leaderboard-view", async (req, res) => {
     try {
-      const result = await db.execute(sql`SELECT * FROM gamification_leaderboard_view`);
+      const result = await db.execute(sql2`SELECT * FROM gamification_leaderboard_view`);
       res.json(result.rows);
     } catch (error) {
       console.error("Leaderboard view error:", error);
@@ -28369,9 +28575,9 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.post("/api/gamification/ping", async (req, res) => {
     try {
-      const schema = z.object({
-        userId: z.number(),
-        username: z.string().optional()
+      const schema = z2.object({
+        userId: z2.number(),
+        username: z2.string().optional()
       });
       const result = schema.safeParse(req.body);
       if (!result.success) {
@@ -28380,7 +28586,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       const { userId, username } = result.data;
       const now = /* @__PURE__ */ new Date();
       const upsertUsername = username || "Utilisateur";
-      await db.execute(sql`
+      await db.execute(sql2`
         INSERT INTO gamification_profiles (user_id, username, xp_total, level, current_streak, role_multiplier, last_active_at, updated_at)
         VALUES (${userId}, ${upsertUsername}, 0, 1, 0, 2.0, NOW(), NOW())
         ON CONFLICT (user_id) DO UPDATE SET
@@ -28388,7 +28594,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
           updated_at = NOW(),
           username = COALESCE(NULLIF(${upsertUsername}, 'Utilisateur'), gamification_profiles.username)
       `);
-      await db.execute(sql`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
+      await db.execute(sql2`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
       await awardXP(userId, XP_PER_PRESENCE, "presence", `Pr\xE9sence active +${XP_PER_PRESENCE} XP`);
       res.json({ success: true, timestamp: now.toISOString() });
     } catch (error) {
@@ -28401,7 +28607,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       const userId = parseInt(req.params.userId);
       const profile = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, userId)).limit(1);
       if (!profile.length) {
-        const userProfile = await db.select().from(profiles).where(eq3(profiles.id, userId)).limit(1);
+        const userProfile = await db.select().from(profiles).where(eq3(profiles.id, req.params.userId)).limit(1);
         let userRole = userProfile.length ? userProfile[0].role?.toLowerCase() : null;
         if (!userRole) {
           const currentUser = getCurrentUser(req);
@@ -28426,7 +28632,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.get("/api/gamification/activity", async (req, res) => {
     try {
-      const activitiesResult = await db.execute(sql`
+      const activitiesResult = await db.execute(sql2`
         SELECT
           xal.id,
           xal.user_id as "userId",
@@ -28448,7 +28654,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.post("/api/gamification/shift/start", async (req, res) => {
     try {
-      const schema = z.object({ userId: z.number() });
+      const schema = z2.object({ userId: z2.number() });
       const result = schema.safeParse(req.body);
       if (!result.success) {
         return res.status(400).json({ error: "Invalid request body", details: result.error });
@@ -28474,7 +28680,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.post("/api/gamification/shift/stop", async (req, res) => {
     try {
-      const schema = z.object({ userId: z.number() });
+      const schema = z2.object({ userId: z2.number() });
       const result = schema.safeParse(req.body);
       if (!result.success) {
         return res.status(400).json({ error: "Invalid request body", details: result.error });
@@ -28533,9 +28739,9 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.post("/api/gamification/heartbeat", async (req, res) => {
     try {
-      const schema = z.object({
-        userId: z.number(),
-        username: z.string().optional()
+      const schema = z2.object({
+        userId: z2.number(),
+        username: z2.string().optional()
       });
       const result = schema.safeParse(req.body);
       if (!result.success) {
@@ -28547,7 +28753,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
         const currentUser = getCurrentUser(req);
         const userRole = currentUser?.role?.toLowerCase() || "staff";
         const roleMultiplier = userRole === "admin" || userRole === "staff" ? 2 : 1;
-        await db.execute(sql`
+        await db.execute(sql2`
           INSERT INTO gamification_profiles (user_id, username, xp_total, level, current_streak, role_multiplier)
           VALUES (${userId}, ${username || "Utilisateur"}, 0, 1, 0, ${roleMultiplier})
           ON CONFLICT (user_id) DO NOTHING
@@ -28560,7 +28766,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
         updateData.username = username;
       }
       await db.update(gamificationProfiles).set(updateData).where(eq3(gamificationProfiles.userId, userId));
-      await db.execute(sql`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
+      await db.execute(sql2`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
       const today = /* @__PURE__ */ new Date();
       today.setHours(0, 0, 0, 0);
       const todayLoginCheck = await db.select().from(xpActivityLog).where(and(
@@ -28583,7 +28789,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
         eq3(workSessions.userId, userId),
         gte(workSessions.startTime, todayDate),
         eq3(workSessions.isActive, false),
-        sql`${workSessions.pointsEarned} = -1`
+        sql2`${workSessions.pointsEarned} = -1`
       )).limit(1);
       if (!todayAutoSession.length) {
         await db.insert(workSessions).values({
@@ -28597,7 +28803,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
         });
       } else {
         await db.update(workSessions).set({
-          durationMinutes: sql`${workSessions.durationMinutes} + 5`,
+          durationMinutes: sql2`${workSessions.durationMinutes} + 5`,
           endTime: /* @__PURE__ */ new Date()
         }).where(eq3(workSessions.id, todayAutoSession[0].id));
       }
@@ -28609,7 +28815,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.post("/api/user/ping", async (req, res) => {
     try {
-      const schema = z.object({ userId: z.number() });
+      const schema = z2.object({ userId: z2.number() });
       const result = schema.safeParse(req.body);
       if (!result.success) {
         return res.status(400).json({ error: "Invalid request body" });
@@ -28619,7 +28825,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       const currentUser = getCurrentUser(req);
       const userRole = currentUser?.role?.toLowerCase() || "staff";
       const roleMultiplier = userRole === "admin" || userRole === "staff" ? 2 : 1;
-      await db.execute(sql`
+      await db.execute(sql2`
         INSERT INTO gamification_profiles (user_id, username, xp_total, level, current_streak, role_multiplier, last_active_at, updated_at)
         VALUES (${userId}, 'Utilisateur', 0, 1, 0, ${roleMultiplier}, NOW(), NOW())
         ON CONFLICT (user_id) DO UPDATE SET
@@ -28634,7 +28840,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.post("/api/user/offline", async (req, res) => {
     try {
-      const schema = z.object({ userId: z.number() });
+      const schema = z2.object({ userId: z2.number() });
       const result = schema.safeParse(req.body);
       if (!result.success) {
         return res.status(400).json({ error: "Invalid request body" });
@@ -28642,7 +28848,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       const { userId } = result.data;
       const offlineDate = new Date(Date.now() - 20 * 60 * 1e3);
       await db.update(gamificationProfiles).set({ lastActiveAt: offlineDate }).where(eq3(gamificationProfiles.userId, userId));
-      await db.execute(sql`UPDATE profiles SET is_online = false WHERE user_id = ${userId}`);
+      await db.execute(sql2`UPDATE profiles SET is_online = false WHERE user_id = ${userId}`);
       res.json({ success: true, status: "offline" });
     } catch (error) {
       console.error("Offline status error:", error);
@@ -28667,7 +28873,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.get("/api/user/presence-all", async (req, res) => {
     try {
-      await db.execute(sql`
+      await db.execute(sql2`
         UPDATE profiles SET is_online = false
         WHERE user_id IN (
           SELECT user_id FROM gamification_profiles
@@ -28707,7 +28913,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       const sessions = await db.select().from(workSessions).where(and(
         eq3(workSessions.userId, userId),
         gte(workSessions.startTime, today),
-        sql`${workSessions.pointsEarned} = -1`
+        sql2`${workSessions.pointsEarned} = -1`
       ));
       const totalMinutes = sessions.reduce((acc, s) => acc + (s.durationMinutes || 0), 0);
       res.json({
@@ -28723,9 +28929,9 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   app2.post("/api/gamification/leads", async (req, res) => {
     try {
       const schema = insertHunterLeadSchema.extend({
-        clientUsername: z.string().min(1, "Client username required"),
-        platform: z.string().min(1, "Platform required"),
-        finderId: z.number()
+        clientUsername: z2.string().min(1, "Client username required"),
+        platform: z2.string().min(1, "Platform required"),
+        finderId: z2.number()
       });
       const result = schema.safeParse(req.body);
       if (!result.success) {
@@ -28746,7 +28952,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.get("/api/gamification/leads/pending", async (req, res) => {
     try {
-      const pendingLeads = await db.select().from(hunterLeads).where(eq3(hunterLeads.status, "pending")).orderBy(desc2(hunterLeads.createdAt));
+      const pendingLeads = await db.select().from(hunterLeads).where(eq3(hunterLeads.status, "pending")).orderBy(desc3(hunterLeads.createdAt));
       res.json(pendingLeads);
     } catch (error) {
       console.error("Pending leads error:", error);
@@ -28756,7 +28962,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   app2.patch("/api/gamification/leads/:id/validate", async (req, res) => {
     try {
       const leadId = parseInt(req.params.id);
-      const schema = z.object({ approved: z.boolean() });
+      const schema = z2.object({ approved: z2.boolean() });
       const result = schema.safeParse(req.body);
       if (!result.success) {
         return res.status(400).json({ error: "Invalid request body", details: result.error });
@@ -28798,7 +29004,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   app2.get("/api/gamification/leads/user/:userId", async (req, res) => {
     try {
       const userId = parseInt(req.params.userId);
-      const leads = await db.select().from(hunterLeads).where(eq3(hunterLeads.finderId, userId)).orderBy(desc2(hunterLeads.createdAt));
+      const leads = await db.select().from(hunterLeads).where(eq3(hunterLeads.finderId, userId)).orderBy(desc3(hunterLeads.createdAt));
       res.json(leads);
     } catch (error) {
       console.error("User leads error:", error);
@@ -28816,7 +29022,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       }
       let finalRole = userRole;
       if (!isMockAuthEnabled()) {
-        const profileResult = await db.execute(sql`
+        const profileResult = await db.execute(sql2`
           SELECT role FROM profiles WHERE id = ${userId}
         `);
         finalRole = profileResult.rows?.[0]?.role?.toLowerCase() || null;
@@ -28828,7 +29034,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
           debug: { userId, finalRole }
         });
       }
-      const cleanupResult = await db.execute(sql`
+      const cleanupResult = await db.execute(sql2`
         DELETE FROM gamification_profiles 
         WHERE user_id NOT IN (SELECT CAST(id AS INTEGER) FROM profiles WHERE id ~ '^[0-9]+$')
         AND (username IS NULL OR username = '')
