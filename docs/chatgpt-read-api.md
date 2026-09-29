@@ -16,11 +16,13 @@ Le CRM expose seulement les chiffres commerciaux et les messages récents envoy�
 
 | Route | Contenu |
 | --- | --- |
-| `/api/integrations/chatgpt/daily-brief` | Chiffres commerciaux + messages de modèles |
+| `/api/integrations/chatgpt/daily-brief` | Chiffres commerciaux + commandes créées hier par modèle + messages de modèles |
 | `/api/integrations/chatgpt/commercial` | CA, factures, commandes payées/en attente, demandes par statut |
 | `/api/integrations/chatgpt/model-messages` | Messages directs et de groupe envoyés par un profil `model` |
 
 `daily-brief` et `model-messages` acceptent `days` (1–30, défaut 7) et `limit` (1–50, défaut 20).
+
+Le champ `modelOrdersYesterday` est calculé selon le fuseau `Europe/Paris`. Une ligne est toujours retournée pour chaque profil ayant le rôle `model`, même lorsque son nombre de commandes est égal à zéro. Elle contient le nombre de commandes, leur montant total, leur répartition payé/en attente/annulé et leur détail.
 
 ## Configuration Vercel
 

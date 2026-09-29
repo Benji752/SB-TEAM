@@ -17427,6 +17427,48 @@ async function modelMessages(days, limit2) {
     messages: messages2
   };
 }
+async function previousDayModelOrders() {
+  const result = await db.execute(sql`
+    WITH report_day AS (
+      SELECT ((current_timestamp AT TIME ZONE 'Europe/Paris')::date - 1) AS day
+    )
+    SELECT p.username AS "modelName", report_day.day::text AS date,
+      count(o.id)::integer AS "orderCount",
+      coalesce(sum(o.amount::numeric), 0) AS "totalAmount",
+      count(o.id) FILTER (WHERE o.status = 'paid')::integer AS "paidCount",
+      count(o.id) FILTER (WHERE o.status = 'pending')::integer AS "pendingCount",
+      count(o.id) FILTER (WHERE o.status = 'cancelled')::integer AS "cancelledCount",
+      coalesce(
+        jsonb_agg(
+          jsonb_build_object(
+            'clientName', o.client_name,
+            'serviceType', o.service_type,
+            'amount', o.amount,
+            'status', o.status,
+            'createdAt', o.created_at
+          ) ORDER BY o.created_at
+        ) FILTER (WHERE o.id IS NOT NULL),
+        '[]'::jsonb
+      ) AS orders
+    FROM profiles p
+    CROSS JOIN report_day
+    LEFT JOIN orders o ON o.created_by = p.user_id
+      AND (o.created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Paris')::date = report_day.day
+    WHERE lower(coalesce(p.role, '')) = 'model'
+    GROUP BY p.username, report_day.day
+    ORDER BY p.username
+  `);
+  return result.rows.map((row) => ({
+    modelName: row.modelName,
+    date: row.date,
+    orderCount: numberValue(row.orderCount),
+    totalAmount: numberValue(row.totalAmount),
+    paidCount: numberValue(row.paidCount),
+    pendingCount: numberValue(row.pendingCount),
+    cancelledCount: numberValue(row.cancelledCount),
+    orders: row.orders || []
+  }));
+}
 function parseOr400(res, schema, input) {
   const result = schema.safeParse(input);
   if (!result.success) {
@@ -17451,8 +17493,12 @@ function registerChatgptReadRoutes(app2) {
   app2.get("/api/integrations/chatgpt/daily-brief", async (req, res) => {
     const query = parseOr400(res, z.object({ days: daysSchema, limit: limitSchema }), req.query);
     if (!query) return;
-    const [commercial, messages2] = await Promise.all([commercialSummary(), modelMessages(query.days, query.limit)]);
-    secureJson(res).json(envelope("daily-brief", { commercial, modelMessages: messages2 }));
+    const [commercial, messages2, modelOrdersYesterday] = await Promise.all([
+      commercialSummary(),
+      modelMessages(query.days, query.limit),
+      previousDayModelOrders()
+    ]);
+    secureJson(res).json(envelope("daily-brief", { commercial, modelOrdersYesterday, modelMessages: messages2 }));
   });
 }
 
