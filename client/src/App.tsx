@@ -1,4 +1,5 @@
-import { Switch, Route, useLocation } from "wouter";
+import { apiFetch } from "@/lib/apiFetch";
+import { Switch, Route, Redirect, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -25,7 +26,7 @@ const Projects = lazy(() => import("@/pages/Projects"));
 const Landing = lazy(() => import("@/pages/Landing"));
 const ResetPassword = lazy(() => import("@/pages/ResetPassword"));
 const AITools = lazy(() => import("@/pages/AITools"));
-const Leaderboard = lazy(() => import("@/pages/Leaderboard"));
+const Rewards = lazy(() => import("@/pages/Rewards"));
 const Finances = lazy(() => import("@/pages/Finances"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
@@ -103,8 +104,8 @@ function InactivityHandler() {
 
       // 3. Nettoyer session et déconnecter
       sessionStorage.removeItem('login_logged');
-      localStorage.clear();
-      sessionStorage.clear();
+      
+      
       await supabase.auth.signOut();
       
       window.location.replace('/');
@@ -155,23 +156,6 @@ export default function App() {
           setSession(session);
           setLoading(false);
 
-          // Also set cookie for server-side if needed
-          if (!document.cookie.includes('sb-user-id=') && session.user) {
-            const { data: profile } = await supabase
-              .from('profiles')
-              .select('user_id')
-              .eq('id', session.user.id)
-              .single();
-            if (profile?.user_id) {
-              fetch("/api/login-demo", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ userId: profile.user_id }),
-                credentials: "include",
-              }).catch(() => {});
-            }
-          }
-
           if (session.user) {
             supabase.from('profiles')
               .update({ is_online: true })
@@ -195,22 +179,6 @@ export default function App() {
             }
           }
           return;
-        }
-
-        // No Supabase session - check cookie fallback
-        const hasCookie = document.cookie.includes('sb-user-id=');
-        if (hasCookie) {
-          try {
-            const res = await fetch("/api/user", { credentials: "include" });
-            if (res.ok) {
-              const user = await res.json();
-              if (user && user.id) {
-                setSession({ user });
-                setLoading(false);
-                return;
-              }
-            }
-          } catch {}
         }
 
         // No session at all
@@ -325,8 +293,9 @@ export default function App() {
                 <Route path="/logs">
                   <LogsPage />
                 </Route>
-                <Route path="/leaderboard">
-                  <Leaderboard />
+                <Route path="/leaderboard"><Redirect to="/rewards" /></Route>
+                <Route path="/rewards">
+                  <Rewards />
                 </Route>
                 <Route path="/finances">
                   <Finances />

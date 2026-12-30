@@ -17,7 +17,7 @@ export default function Tasks() {
   const [newTaskPriority, setNewTaskPriority] = useState<string>("normal");
   const [filterAssignee, setFilterAssignee] = useState<string>("all");
   const [profiles, setProfiles] = useState<any[]>([]);
-  const { tasks, isLoading, createTask, toggleTask, deleteTask, resetDailyRoutine } = useTasks();
+  const { tasks, isLoading, isError, refetch, createTask, toggleTask, deleteTask, resetDailyRoutine } = useTasks();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -79,6 +79,8 @@ export default function Tasks() {
   const totalCount = filteredTasks.length;
   const progress = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
+  if(isError)return <DashboardLayout><div role="alert" className="surface p-8"><p>Impossible de charger vos tâches.</p><Button variant="outline" onClick={()=>refetch()}>Réessayer</Button></div></DashboardLayout>;
+
   if (isLoading) {
     return (
       <DashboardLayout>
@@ -95,7 +97,7 @@ export default function Tasks() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl md:text-4xl font-bold tracking-tight text-white mb-1 md:mb-2">Routine Quotidienne</h1>
-            <p className="text-white/60 text-sm md:text-base">Checklist collaborative pour la gestion de l'agence.</p>
+            <p className="text-white/60 text-sm md:text-base">Votre liste pour avancer à votre rythme.</p>
           </div>
           <div className="flex gap-2">
             <Button

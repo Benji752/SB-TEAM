@@ -30,7 +30,7 @@ import {
   Check,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/DashboardLayout";
-import { useGamificationData } from "@/hooks/useGamificationData";
+import { usePresence } from "@/hooks/usePresence";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 
@@ -48,7 +48,7 @@ export default function TeamPage() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedUser, setSelectedUser] = useState<Profile | null>(null);
-  const { isUserOnline } = useGamificationData();
+  const { isUserOnline } = usePresence();
   const { user: currentUser } = useAuth();
   const { toast } = useToast();
   const isAdmin = currentUser?.role?.toLowerCase() === "admin";
@@ -187,7 +187,6 @@ export default function TeamPage() {
       // Also try deleting from users table (numeric id)
       if (deleteTarget.user_id) {
         await supabase.from("users").delete().eq("id", deleteTarget.user_id);
-        await supabase.from("gamification_profiles").delete().eq("user_id", deleteTarget.user_id);
       }
 
       toast({ title: "Utilisateur supprime", description: `${deleteTarget.username} a ete supprime.` });
@@ -511,7 +510,7 @@ export default function TeamPage() {
               </AlertDialogTitle>
               <AlertDialogDescription className="text-white/50">
                 Cette action est irreversible. Le profil de <strong className="text-white">{deleteTarget?.username}</strong>{" "}
-                sera definitivement supprime ainsi que ses donnees de gamification.
+                sera retiré de la liste des accès au site.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

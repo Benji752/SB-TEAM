@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp, jsonb, doublePrecision } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, uuid, jsonb, doublePrecision } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { relations } from "drizzle-orm";
@@ -11,8 +11,8 @@ export const users = pgTable("users", {
 });
 
 export const authLogs = pgTable("auth_logs", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("user_id").notNull(),
   eventType: text("event_type").notNull(), // LOGIN, LOGOUT
   reason: text("reason").notNull(), // MANUEL, AUTO_TIMEOUT
   createdAt: timestamp("created_at").defaultNow(),
@@ -59,12 +59,9 @@ export type Model = typeof models.$inferSelect;
 export const tasks = pgTable("tasks", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
-  description: text("description"),
   isDone: boolean("is_done").default(false).notNull(),
   priority: text("priority", { enum: ["low", "normal", "high", "urgent"] }).default("normal").notNull(),
   assignedTo: text("assigned_to"),
-  modelId: integer("model_id"),
-  dueDate: timestamp("due_date"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -240,70 +237,3 @@ export const financeEntries = pgTable("finance_entries", {
 export const insertFinanceEntrySchema = createInsertSchema(financeEntries).omit({ id: true, createdAt: true });
 export type FinanceEntry = typeof financeEntries.$inferSelect;
 export type InsertFinanceEntry = z.infer<typeof insertFinanceEntrySchema>;
-
-// ========== SB HUNTER LEAGUE - Gamification ==========
-
-// Gamification Profiles
-export const gamificationProfiles = pgTable("gamification_profiles", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull().unique(),
-  username: text("username"),
-  xpTotal: integer("xp_total").default(0).notNull(),
-  level: integer("level").default(1).notNull(),
-  currentStreak: integer("current_streak").default(0).notNull(),
-  roleMultiplier: doublePrecision("role_multiplier").default(1.0).notNull(),
-  badges: text("badges").array().default([]),
-  lastActiveAt: timestamp("last_active_at"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
-
-export const insertGamificationProfileSchema = createInsertSchema(gamificationProfiles).omit({ id: true, createdAt: true, updatedAt: true });
-export type GamificationProfile = typeof gamificationProfiles.$inferSelect;
-export type InsertGamificationProfile = z.infer<typeof insertGamificationProfileSchema>;
-
-// Hunter Leads (Client hunting tracking)
-export const hunterLeads = pgTable("hunter_leads", {
-  id: serial("id").primaryKey(),
-  clientUsername: text("client_username").notNull(),
-  platform: text("platform").notNull(),
-  finderId: integer("finder_id").notNull(),
-  status: text("status", { enum: ["pending", "approved", "rejected"] }).default("pending").notNull(),
-  xpAwarded: integer("xp_awarded").default(0),
-  createdAt: timestamp("created_at").defaultNow(),
-  validatedAt: timestamp("validated_at"),
-});
-
-export const insertHunterLeadSchema = createInsertSchema(hunterLeads).omit({ id: true, createdAt: true, validatedAt: true, xpAwarded: true });
-export type HunterLead = typeof hunterLeads.$inferSelect;
-export type InsertHunterLead = z.infer<typeof insertHunterLeadSchema>;
-
-// Work Sessions (Time tracking / Pointeuse)
-export const workSessions = pgTable("work_sessions", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
-  startTime: timestamp("start_time").notNull(),
-  endTime: timestamp("end_time"),
-  durationMinutes: integer("duration_minutes").default(0),
-  pointsEarned: integer("points_earned").default(0),
-  isActive: boolean("is_active").default(true).notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-export const insertWorkSessionSchema = createInsertSchema(workSessions).omit({ id: true, createdAt: true, endTime: true, durationMinutes: true, pointsEarned: true });
-export type WorkSession = typeof workSessions.$inferSelect;
-export type InsertWorkSession = z.infer<typeof insertWorkSessionSchema>;
-
-// XP Activity Log (for history display)
-export const xpActivityLog = pgTable("xp_activity_log", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
-  actionType: text("action_type").notNull(),
-  xpGained: integer("xp_gained").notNull(),
-  description: text("description").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-export const insertXpActivityLogSchema = createInsertSchema(xpActivityLog).omit({ id: true, createdAt: true });
-export type XpActivityLog = typeof xpActivityLog.$inferSelect;
-export type InsertXpActivityLog = z.infer<typeof insertXpActivityLogSchema>;

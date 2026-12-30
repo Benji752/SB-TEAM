@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -73,7 +74,7 @@ export default function AITools() {
   useEffect(() => {
     const loadHistory = async () => {
       try {
-        const response = await fetch("/api/ai/chat/history");
+        const response = await apiFetch("/api/ai/chat/history");
         if (response.ok) {
           const history = await response.json();
           if (history.length > 0) {

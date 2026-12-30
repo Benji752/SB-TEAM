@@ -18,11 +18,11 @@ var __export = (target, all3) => {
   for (var name in all3)
     __defProp(target, name, { get: all3[name], enumerable: true });
 };
-var __copyProps = (to, from, except, desc3) => {
+var __copyProps = (to, from, except, desc4) => {
   if (from && typeof from === "object" || typeof from === "function") {
     for (let key of __getOwnPropNames(from))
       if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc3 = __getOwnPropDesc(from, key)) || desc3.enumerable });
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc4 = __getOwnPropDesc(from, key)) || desc4.enumerable });
   }
   return to;
 };
@@ -35,9 +35,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/pg/node_modules/postgres-array/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-array/index.js
 var require_postgres_array = __commonJS({
-  "node_modules/pg/node_modules/postgres-array/index.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-array/index.js"(exports) {
     "use strict";
     exports.parse = function(source, transform) {
       return new ArrayParser(source, transform).parse();
@@ -129,9 +129,9 @@ var require_postgres_array = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/pg-types/lib/arrayParser.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/arrayParser.js
 var require_arrayParser = __commonJS({
-  "node_modules/pg/node_modules/pg-types/lib/arrayParser.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/arrayParser.js"(exports, module) {
     var array = require_postgres_array();
     module.exports = {
       create: function(source, transform) {
@@ -145,9 +145,9 @@ var require_arrayParser = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/postgres-date/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-date/index.js
 var require_postgres_date = __commonJS({
-  "node_modules/pg/node_modules/postgres-date/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-date/index.js"(exports, module) {
     "use strict";
     var DATE_TIME = /(\d{1,})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})(\.\d{1,})?.*?( BC)?$/;
     var DATE = /^(\d{1,})-(\d{2})-(\d{2})( BC)?$/;
@@ -232,9 +232,9 @@ var require_postgres_date = __commonJS({
   }
 });
 
-// node_modules/xtend/mutable.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/xtend/mutable.js
 var require_mutable = __commonJS({
-  "node_modules/xtend/mutable.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/xtend/mutable.js"(exports, module) {
     module.exports = extend2;
     var hasOwnProperty2 = Object.prototype.hasOwnProperty;
     function extend2(target) {
@@ -251,9 +251,9 @@ var require_mutable = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/postgres-interval/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-interval/index.js
 var require_postgres_interval = __commonJS({
-  "node_modules/pg/node_modules/postgres-interval/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-interval/index.js"(exports, module) {
     "use strict";
     var extend2 = require_mutable();
     module.exports = PostgresInterval;
@@ -342,9 +342,9 @@ var require_postgres_interval = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/postgres-bytea/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-bytea/index.js
 var require_postgres_bytea = __commonJS({
-  "node_modules/pg/node_modules/postgres-bytea/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-bytea/index.js"(exports, module) {
     "use strict";
     module.exports = function parseBytea(input) {
       if (/^\\x/.test(input)) {
@@ -377,9 +377,9 @@ var require_postgres_bytea = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/pg-types/lib/textParsers.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/textParsers.js
 var require_textParsers = __commonJS({
-  "node_modules/pg/node_modules/pg-types/lib/textParsers.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/textParsers.js"(exports, module) {
     var array = require_postgres_array();
     var arrayParser = require_arrayParser();
     var parseDate = require_postgres_date();
@@ -577,9 +577,9 @@ var require_textParsers = __commonJS({
   }
 });
 
-// node_modules/pg-int8/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-int8/index.js
 var require_pg_int8 = __commonJS({
-  "node_modules/pg-int8/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-int8/index.js"(exports, module) {
     "use strict";
     var BASE = 1e6;
     function readInt8(buffer) {
@@ -657,9 +657,9 @@ var require_pg_int8 = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/pg-types/lib/binaryParsers.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/binaryParsers.js
 var require_binaryParsers = __commonJS({
-  "node_modules/pg/node_modules/pg-types/lib/binaryParsers.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/binaryParsers.js"(exports, module) {
     var parseInt64 = require_pg_int8();
     var parseBits = function(data, bits, offset, invert, callback) {
       offset = offset || 0;
@@ -857,9 +857,9 @@ var require_binaryParsers = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/pg-types/lib/builtins.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/builtins.js
 var require_builtins = __commonJS({
-  "node_modules/pg/node_modules/pg-types/lib/builtins.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/builtins.js"(exports, module) {
     module.exports = {
       BOOL: 16,
       BYTEA: 17,
@@ -925,9 +925,9 @@ var require_builtins = __commonJS({
   }
 });
 
-// node_modules/pg/node_modules/pg-types/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/index.js
 var require_pg_types = __commonJS({
-  "node_modules/pg/node_modules/pg-types/index.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/index.js"(exports) {
     var textParsers = require_textParsers();
     var binaryParsers = require_binaryParsers();
     var arrayParser = require_arrayParser();
@@ -966,9 +966,9 @@ var require_pg_types = __commonJS({
   }
 });
 
-// node_modules/pg/lib/defaults.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/defaults.js
 var require_defaults = __commonJS({
-  "node_modules/pg/lib/defaults.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/defaults.js"(exports, module) {
     "use strict";
     module.exports = {
       // database host. defaults to localhost
@@ -1028,9 +1028,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// node_modules/pg/lib/utils.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/utils.js
 var require_utils = __commonJS({
-  "node_modules/pg/lib/utils.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/utils.js"(exports, module) {
     "use strict";
     var defaults4 = require_defaults();
     var util3 = __require("util");
@@ -1186,9 +1186,9 @@ var require_utils = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/utils-legacy.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-legacy.js
 var require_utils_legacy = __commonJS({
-  "node_modules/pg/lib/crypto/utils-legacy.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-legacy.js"(exports, module) {
     "use strict";
     var nodeCrypto = __require("crypto");
     function md5(string) {
@@ -1224,9 +1224,9 @@ var require_utils_legacy = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/utils-webcrypto.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-webcrypto.js
 var require_utils_webcrypto = __commonJS({
-  "node_modules/pg/lib/crypto/utils-webcrypto.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-webcrypto.js"(exports, module) {
     var nodeCrypto = __require("crypto");
     module.exports = {
       postgresMd5PasswordHash,
@@ -1275,9 +1275,9 @@ var require_utils_webcrypto = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/utils.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils.js
 var require_utils2 = __commonJS({
-  "node_modules/pg/lib/crypto/utils.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils.js"(exports, module) {
     "use strict";
     var useLegacyCrypto = parseInt(process.versions && process.versions.node && process.versions.node.split(".")[0]) < 15;
     if (useLegacyCrypto) {
@@ -1288,9 +1288,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/cert-signatures.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/cert-signatures.js
 var require_cert_signatures = __commonJS({
-  "node_modules/pg/lib/crypto/cert-signatures.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/cert-signatures.js"(exports, module) {
     function x509Error(msg, cert) {
       return new Error("SASL channel binding: " + msg + " when parsing public certificate " + cert.toString("base64"));
     }
@@ -1401,9 +1401,9 @@ var require_cert_signatures = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/sasl.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/sasl.js
 var require_sasl = __commonJS({
-  "node_modules/pg/lib/crypto/sasl.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/sasl.js"(exports, module) {
     "use strict";
     var crypto3 = require_utils2();
     var { signatureAlgorithmHashFromCertificate } = require_cert_signatures();
@@ -1426,8 +1426,8 @@ var require_sasl = __commonJS({
         message: "SASLInitialResponse"
       };
     }
-    async function continueSession(session2, password, serverData, stream4) {
-      if (session2.message !== "SASLInitialResponse") {
+    async function continueSession(session, password, serverData, stream4) {
+      if (session.message !== "SASLInitialResponse") {
         throw new Error("SASL: Last message was not SASLInitialResponse");
       }
       if (typeof password !== "string") {
@@ -1440,15 +1440,15 @@ var require_sasl = __commonJS({
         throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: serverData must be a string");
       }
       const sv = parseServerFirstMessage(serverData);
-      if (!sv.nonce.startsWith(session2.clientNonce)) {
+      if (!sv.nonce.startsWith(session.clientNonce)) {
         throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce does not start with client nonce");
-      } else if (sv.nonce.length === session2.clientNonce.length) {
+      } else if (sv.nonce.length === session.clientNonce.length) {
         throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce is too short");
       }
-      const clientFirstMessageBare = "n=*,r=" + session2.clientNonce;
+      const clientFirstMessageBare = "n=*,r=" + session.clientNonce;
       const serverFirstMessage = "r=" + sv.nonce + ",s=" + sv.salt + ",i=" + sv.iteration;
       let channelBinding = stream4 ? "eSws" : "biws";
-      if (session2.mechanism === "SCRAM-SHA-256-PLUS") {
+      if (session.mechanism === "SCRAM-SHA-256-PLUS") {
         const peerCert = stream4.getPeerCertificate().raw;
         let hashName = signatureAlgorithmHashFromCertificate(peerCert);
         if (hashName === "MD5" || hashName === "SHA-1") hashName = "SHA-256";
@@ -1466,19 +1466,19 @@ var require_sasl = __commonJS({
       const clientProof = xorBuffers(Buffer.from(clientKey), Buffer.from(clientSignature)).toString("base64");
       const serverKey = await crypto3.hmacSha256(saltedPassword, "Server Key");
       const serverSignatureBytes = await crypto3.hmacSha256(serverKey, authMessage);
-      session2.message = "SASLResponse";
-      session2.serverSignature = Buffer.from(serverSignatureBytes).toString("base64");
-      session2.response = clientFinalMessageWithoutProof + ",p=" + clientProof;
+      session.message = "SASLResponse";
+      session.serverSignature = Buffer.from(serverSignatureBytes).toString("base64");
+      session.response = clientFinalMessageWithoutProof + ",p=" + clientProof;
     }
-    function finalizeSession(session2, serverData) {
-      if (session2.message !== "SASLResponse") {
+    function finalizeSession(session, serverData) {
+      if (session.message !== "SASLResponse") {
         throw new Error("SASL: Last message was not SASLResponse");
       }
       if (typeof serverData !== "string") {
         throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: serverData must be a string");
       }
       const { serverSignature } = parseServerFinalMessage(serverData);
-      if (serverSignature !== session2.serverSignature) {
+      if (serverSignature !== session.serverSignature) {
         throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: server signature does not match");
       }
     }
@@ -1568,9 +1568,9 @@ var require_sasl = __commonJS({
   }
 });
 
-// node_modules/pg/lib/type-overrides.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/type-overrides.js
 var require_type_overrides = __commonJS({
-  "node_modules/pg/lib/type-overrides.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/type-overrides.js"(exports, module) {
     "use strict";
     var types2 = require_pg_types();
     function TypeOverrides2(userTypes) {
@@ -1603,9 +1603,9 @@ var require_type_overrides = __commonJS({
   }
 });
 
-// node_modules/pg-connection-string/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-connection-string/index.js
 var require_pg_connection_string = __commonJS({
-  "node_modules/pg-connection-string/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-connection-string/index.js"(exports, module) {
     "use strict";
     function parse(str2, options = {}) {
       if (str2.charAt(0) === "/") {
@@ -1771,9 +1771,9 @@ var require_pg_connection_string = __commonJS({
   }
 });
 
-// node_modules/pg/lib/connection-parameters.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection-parameters.js
 var require_connection_parameters = __commonJS({
-  "node_modules/pg/lib/connection-parameters.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection-parameters.js"(exports, module) {
     "use strict";
     var dns = __require("dns");
     var defaults4 = require_defaults();
@@ -1909,9 +1909,9 @@ var require_connection_parameters = __commonJS({
   }
 });
 
-// node_modules/pg/lib/result.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/result.js
 var require_result = __commonJS({
-  "node_modules/pg/lib/result.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/result.js"(exports, module) {
     "use strict";
     var types2 = require_pg_types();
     var matchRegexp = /^([A-Za-z]+)(?: (\d+))?(?: (\d+))?/;
@@ -1985,12 +1985,12 @@ var require_result = __commonJS({
         }
         const row = {};
         for (let i = 0; i < fieldDescriptions.length; i++) {
-          const desc3 = fieldDescriptions[i];
-          row[desc3.name] = null;
+          const desc4 = fieldDescriptions[i];
+          row[desc4.name] = null;
           if (this._types) {
-            this._parsers[i] = this._types.getTypeParser(desc3.dataTypeID, desc3.format || "text");
+            this._parsers[i] = this._types.getTypeParser(desc4.dataTypeID, desc4.format || "text");
           } else {
-            this._parsers[i] = types2.getTypeParser(desc3.dataTypeID, desc3.format || "text");
+            this._parsers[i] = types2.getTypeParser(desc4.dataTypeID, desc4.format || "text");
           }
         }
         this._prebuiltEmptyResultObject = { ...row };
@@ -2000,9 +2000,9 @@ var require_result = __commonJS({
   }
 });
 
-// node_modules/pg/lib/query.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/query.js
 var require_query = __commonJS({
-  "node_modules/pg/lib/query.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/query.js"(exports, module) {
     "use strict";
     var { EventEmitter: EventEmitter2 } = __require("events");
     var Result2 = require_result();
@@ -2197,9 +2197,9 @@ var require_query = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/messages.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/messages.js
 var require_messages = __commonJS({
-  "node_modules/pg-protocol/dist/messages.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/messages.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.NoticeMessage = exports.DataRowMessage = exports.CommandCompleteMessage = exports.ReadyForQueryMessage = exports.NotificationResponseMessage = exports.BackendKeyDataMessage = exports.AuthenticationMD5Password = exports.ParameterStatusMessage = exports.ParameterDescriptionMessage = exports.RowDescriptionMessage = exports.Field = exports.CopyResponse = exports.CopyDataMessage = exports.DatabaseError = exports.copyDone = exports.emptyQuery = exports.replicationStart = exports.portalSuspended = exports.noData = exports.closeComplete = exports.bindComplete = exports.parseComplete = void 0;
@@ -2362,9 +2362,9 @@ var require_messages = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/buffer-writer.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-writer.js
 var require_buffer_writer = __commonJS({
-  "node_modules/pg-protocol/dist/buffer-writer.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-writer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Writer = void 0;
@@ -2443,9 +2443,9 @@ var require_buffer_writer = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/serializer.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/serializer.js
 var require_serializer = __commonJS({
-  "node_modules/pg-protocol/dist/serializer.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/serializer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.serialize = void 0;
@@ -2660,9 +2660,9 @@ var require_serializer = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/buffer-reader.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-reader.js
 var require_buffer_reader = __commonJS({
-  "node_modules/pg-protocol/dist/buffer-reader.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-reader.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.BufferReader = void 0;
@@ -2720,9 +2720,9 @@ var require_buffer_reader = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/parser.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/parser.js
 var require_parser = __commonJS({
-  "node_modules/pg-protocol/dist/parser.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/parser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Parser = void 0;
@@ -3013,9 +3013,9 @@ var require_parser = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/index.js
 var require_dist = __commonJS({
-  "node_modules/pg-protocol/dist/index.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DatabaseError = exports.serialize = exports.parse = void 0;
@@ -3037,18 +3037,18 @@ var require_dist = __commonJS({
   }
 });
 
-// node_modules/pg-cloudflare/dist/empty.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-cloudflare/dist/empty.js
 var require_empty = __commonJS({
-  "node_modules/pg-cloudflare/dist/empty.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-cloudflare/dist/empty.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = {};
   }
 });
 
-// node_modules/pg/lib/stream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/stream.js
 var require_stream = __commonJS({
-  "node_modules/pg/lib/stream.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/stream.js"(exports, module) {
     var { getStream, getSecureStream } = getStreamFuncs();
     module.exports = {
       /**
@@ -3112,9 +3112,9 @@ var require_stream = __commonJS({
   }
 });
 
-// node_modules/pg/lib/connection.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection.js
 var require_connection = __commonJS({
-  "node_modules/pg/lib/connection.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var { parse, serialize } = require_dist();
@@ -3296,9 +3296,9 @@ var require_connection = __commonJS({
   }
 });
 
-// node_modules/split2/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/split2/index.js
 var require_split2 = __commonJS({
-  "node_modules/split2/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/split2/index.js"(exports, module) {
     "use strict";
     var { Transform } = __require("stream");
     var { StringDecoder } = __require("string_decoder");
@@ -3397,9 +3397,9 @@ var require_split2 = __commonJS({
   }
 });
 
-// node_modules/pgpass/lib/helper.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/helper.js
 var require_helper = __commonJS({
-  "node_modules/pgpass/lib/helper.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/helper.js"(exports, module) {
     "use strict";
     var path2 = __require("path");
     var Stream2 = __require("stream").Stream;
@@ -3568,9 +3568,9 @@ var require_helper = __commonJS({
   }
 });
 
-// node_modules/pgpass/lib/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/index.js
 var require_lib = __commonJS({
-  "node_modules/pgpass/lib/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/index.js"(exports, module) {
     "use strict";
     var path2 = __require("path");
     var fs = __require("fs");
@@ -3589,9 +3589,9 @@ var require_lib = __commonJS({
   }
 });
 
-// node_modules/pg/lib/client.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/client.js
 var require_client = __commonJS({
-  "node_modules/pg/lib/client.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/client.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var utils = require_utils();
@@ -4116,9 +4116,9 @@ var require_client = __commonJS({
   }
 });
 
-// node_modules/pg-pool/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-pool/index.js
 var require_pg_pool = __commonJS({
-  "node_modules/pg-pool/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-pool/index.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var NOOP = function() {
@@ -4507,9 +4507,9 @@ var require_pg_pool = __commonJS({
   }
 });
 
-// node_modules/pg/lib/native/query.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/query.js
 var require_query2 = __commonJS({
-  "node_modules/pg/lib/native/query.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/query.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var util3 = __require("util");
@@ -4648,9 +4648,9 @@ var require_query2 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/native/client.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/client.js
 var require_client2 = __commonJS({
-  "node_modules/pg/lib/native/client.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/client.js"(exports, module) {
     "use strict";
     var Native;
     try {
@@ -4888,17 +4888,17 @@ var require_client2 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/native/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/index.js
 var require_native = __commonJS({
-  "node_modules/pg/lib/native/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/index.js"(exports, module) {
     "use strict";
     module.exports = require_client2();
   }
 });
 
-// node_modules/pg/lib/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/index.js
 var require_lib2 = __commonJS({
-  "node_modules/pg/lib/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/index.js"(exports, module) {
     "use strict";
     var Client2 = require_client();
     var defaults4 = require_defaults();
@@ -4957,9 +4957,9 @@ var require_lib2 = __commonJS({
   }
 });
 
-// node_modules/delayed-stream/lib/delayed_stream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/delayed-stream/lib/delayed_stream.js
 var require_delayed_stream = __commonJS({
-  "node_modules/delayed-stream/lib/delayed_stream.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/delayed-stream/lib/delayed_stream.js"(exports, module) {
     var Stream2 = __require("stream").Stream;
     var util3 = __require("util");
     module.exports = DelayedStream;
@@ -5048,9 +5048,9 @@ var require_delayed_stream = __commonJS({
   }
 });
 
-// node_modules/combined-stream/lib/combined_stream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/combined-stream/lib/combined_stream.js
 var require_combined_stream = __commonJS({
-  "node_modules/combined-stream/lib/combined_stream.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/combined-stream/lib/combined_stream.js"(exports, module) {
     var util3 = __require("util");
     var Stream2 = __require("stream").Stream;
     var DelayedStream = require_delayed_stream();
@@ -5217,9 +5217,9 @@ var require_combined_stream = __commonJS({
   }
 });
 
-// node_modules/form-data/node_modules/mime-db/db.json
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/db.json
 var require_db = __commonJS({
-  "node_modules/form-data/node_modules/mime-db/db.json"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/db.json"(exports, module) {
     module.exports = {
       "application/1d-interleaved-parityfec": {
         source: "iana"
@@ -13742,16 +13742,16 @@ var require_db = __commonJS({
   }
 });
 
-// node_modules/form-data/node_modules/mime-db/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/index.js
 var require_mime_db = __commonJS({
-  "node_modules/form-data/node_modules/mime-db/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/index.js"(exports, module) {
     module.exports = require_db();
   }
 });
 
-// node_modules/form-data/node_modules/mime-types/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-types/index.js
 var require_mime_types = __commonJS({
-  "node_modules/form-data/node_modules/mime-types/index.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db2 = require_mime_db();
     var extname = __require("path").extname;
@@ -13839,9 +13839,9 @@ var require_mime_types = __commonJS({
   }
 });
 
-// node_modules/asynckit/lib/defer.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/defer.js
 var require_defer = __commonJS({
-  "node_modules/asynckit/lib/defer.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/defer.js"(exports, module) {
     module.exports = defer;
     function defer(fn) {
       var nextTick = typeof setImmediate == "function" ? setImmediate : typeof process == "object" && typeof process.nextTick == "function" ? process.nextTick : null;
@@ -13854,9 +13854,9 @@ var require_defer = __commonJS({
   }
 });
 
-// node_modules/asynckit/lib/async.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/async.js
 var require_async = __commonJS({
-  "node_modules/asynckit/lib/async.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/async.js"(exports, module) {
     var defer = require_defer();
     module.exports = async;
     function async(callback) {
@@ -13877,9 +13877,9 @@ var require_async = __commonJS({
   }
 });
 
-// node_modules/asynckit/lib/abort.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/abort.js
 var require_abort = __commonJS({
-  "node_modules/asynckit/lib/abort.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/abort.js"(exports, module) {
     module.exports = abort;
     function abort(state) {
       Object.keys(state.jobs).forEach(clean.bind(state));
@@ -13893,9 +13893,9 @@ var require_abort = __commonJS({
   }
 });
 
-// node_modules/asynckit/lib/iterate.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/iterate.js
 var require_iterate = __commonJS({
-  "node_modules/asynckit/lib/iterate.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/iterate.js"(exports, module) {
     var async = require_async();
     var abort = require_abort();
     module.exports = iterate;
@@ -13926,9 +13926,9 @@ var require_iterate = __commonJS({
   }
 });
 
-// node_modules/asynckit/lib/state.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/state.js
 var require_state = __commonJS({
-  "node_modules/asynckit/lib/state.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/state.js"(exports, module) {
     module.exports = state;
     function state(list, sortMethod) {
       var isNamedList = !Array.isArray(list), initState = {
@@ -13948,9 +13948,9 @@ var require_state = __commonJS({
   }
 });
 
-// node_modules/asynckit/lib/terminator.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/terminator.js
 var require_terminator = __commonJS({
-  "node_modules/asynckit/lib/terminator.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/terminator.js"(exports, module) {
     var abort = require_abort();
     var async = require_async();
     module.exports = terminator;
@@ -13965,9 +13965,9 @@ var require_terminator = __commonJS({
   }
 });
 
-// node_modules/asynckit/parallel.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/parallel.js
 var require_parallel = __commonJS({
-  "node_modules/asynckit/parallel.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/parallel.js"(exports, module) {
     var iterate = require_iterate();
     var initState = require_state();
     var terminator = require_terminator();
@@ -13992,9 +13992,9 @@ var require_parallel = __commonJS({
   }
 });
 
-// node_modules/asynckit/serialOrdered.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serialOrdered.js
 var require_serialOrdered = __commonJS({
-  "node_modules/asynckit/serialOrdered.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serialOrdered.js"(exports, module) {
     var iterate = require_iterate();
     var initState = require_state();
     var terminator = require_terminator();
@@ -14026,9 +14026,9 @@ var require_serialOrdered = __commonJS({
   }
 });
 
-// node_modules/asynckit/serial.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serial.js
 var require_serial = __commonJS({
-  "node_modules/asynckit/serial.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serial.js"(exports, module) {
     var serialOrdered = require_serialOrdered();
     module.exports = serial2;
     function serial2(list, iterator2, callback) {
@@ -14037,9 +14037,9 @@ var require_serial = __commonJS({
   }
 });
 
-// node_modules/asynckit/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/index.js
 var require_asynckit = __commonJS({
-  "node_modules/asynckit/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/index.js"(exports, module) {
     module.exports = {
       parallel: require_parallel(),
       serial: require_serial(),
@@ -14048,121 +14048,121 @@ var require_asynckit = __commonJS({
   }
 });
 
-// node_modules/es-object-atoms/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-object-atoms/index.js
 var require_es_object_atoms = __commonJS({
-  "node_modules/es-object-atoms/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-object-atoms/index.js"(exports, module) {
     "use strict";
     module.exports = Object;
   }
 });
 
-// node_modules/es-errors/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/index.js
 var require_es_errors = __commonJS({
-  "node_modules/es-errors/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/index.js"(exports, module) {
     "use strict";
     module.exports = Error;
   }
 });
 
-// node_modules/es-errors/eval.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/eval.js
 var require_eval = __commonJS({
-  "node_modules/es-errors/eval.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/eval.js"(exports, module) {
     "use strict";
     module.exports = EvalError;
   }
 });
 
-// node_modules/es-errors/range.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/range.js
 var require_range = __commonJS({
-  "node_modules/es-errors/range.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/range.js"(exports, module) {
     "use strict";
     module.exports = RangeError;
   }
 });
 
-// node_modules/es-errors/ref.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/ref.js
 var require_ref = __commonJS({
-  "node_modules/es-errors/ref.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/ref.js"(exports, module) {
     "use strict";
     module.exports = ReferenceError;
   }
 });
 
-// node_modules/es-errors/syntax.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/syntax.js
 var require_syntax = __commonJS({
-  "node_modules/es-errors/syntax.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/syntax.js"(exports, module) {
     "use strict";
     module.exports = SyntaxError;
   }
 });
 
-// node_modules/es-errors/type.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/type.js
 var require_type = __commonJS({
-  "node_modules/es-errors/type.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/type.js"(exports, module) {
     "use strict";
     module.exports = TypeError;
   }
 });
 
-// node_modules/es-errors/uri.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/uri.js
 var require_uri = __commonJS({
-  "node_modules/es-errors/uri.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/uri.js"(exports, module) {
     "use strict";
     module.exports = URIError;
   }
 });
 
-// node_modules/math-intrinsics/abs.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/abs.js
 var require_abs = __commonJS({
-  "node_modules/math-intrinsics/abs.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/abs.js"(exports, module) {
     "use strict";
     module.exports = Math.abs;
   }
 });
 
-// node_modules/math-intrinsics/floor.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/floor.js
 var require_floor = __commonJS({
-  "node_modules/math-intrinsics/floor.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/floor.js"(exports, module) {
     "use strict";
     module.exports = Math.floor;
   }
 });
 
-// node_modules/math-intrinsics/max.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/max.js
 var require_max = __commonJS({
-  "node_modules/math-intrinsics/max.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/max.js"(exports, module) {
     "use strict";
     module.exports = Math.max;
   }
 });
 
-// node_modules/math-intrinsics/min.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/min.js
 var require_min = __commonJS({
-  "node_modules/math-intrinsics/min.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/min.js"(exports, module) {
     "use strict";
     module.exports = Math.min;
   }
 });
 
-// node_modules/math-intrinsics/pow.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/pow.js
 var require_pow = __commonJS({
-  "node_modules/math-intrinsics/pow.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/pow.js"(exports, module) {
     "use strict";
     module.exports = Math.pow;
   }
 });
 
-// node_modules/math-intrinsics/round.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/round.js
 var require_round = __commonJS({
-  "node_modules/math-intrinsics/round.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/round.js"(exports, module) {
     "use strict";
     module.exports = Math.round;
   }
 });
 
-// node_modules/math-intrinsics/isNaN.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/isNaN.js
 var require_isNaN = __commonJS({
-  "node_modules/math-intrinsics/isNaN.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/isNaN.js"(exports, module) {
     "use strict";
     module.exports = Number.isNaN || function isNaN2(a) {
       return a !== a;
@@ -14170,9 +14170,9 @@ var require_isNaN = __commonJS({
   }
 });
 
-// node_modules/math-intrinsics/sign.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/sign.js
 var require_sign = __commonJS({
-  "node_modules/math-intrinsics/sign.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/sign.js"(exports, module) {
     "use strict";
     var $isNaN = require_isNaN();
     module.exports = function sign(number) {
@@ -14184,17 +14184,17 @@ var require_sign = __commonJS({
   }
 });
 
-// node_modules/gopd/gOPD.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/gOPD.js
 var require_gOPD = __commonJS({
-  "node_modules/gopd/gOPD.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/gOPD.js"(exports, module) {
     "use strict";
     module.exports = Object.getOwnPropertyDescriptor;
   }
 });
 
-// node_modules/gopd/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/index.js
 var require_gopd = __commonJS({
-  "node_modules/gopd/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/index.js"(exports, module) {
     "use strict";
     var $gOPD = require_gOPD();
     if ($gOPD) {
@@ -14208,9 +14208,9 @@ var require_gopd = __commonJS({
   }
 });
 
-// node_modules/es-define-property/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-define-property/index.js
 var require_es_define_property = __commonJS({
-  "node_modules/es-define-property/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-define-property/index.js"(exports, module) {
     "use strict";
     var $defineProperty = Object.defineProperty || false;
     if ($defineProperty) {
@@ -14224,9 +14224,9 @@ var require_es_define_property = __commonJS({
   }
 });
 
-// node_modules/has-symbols/shams.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/shams.js
 var require_shams = __commonJS({
-  "node_modules/has-symbols/shams.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/shams.js"(exports, module) {
     "use strict";
     module.exports = function hasSymbols() {
       if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
@@ -14279,9 +14279,9 @@ var require_shams = __commonJS({
   }
 });
 
-// node_modules/has-symbols/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/index.js
 var require_has_symbols = __commonJS({
-  "node_modules/has-symbols/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/index.js"(exports, module) {
     "use strict";
     var origSymbol = typeof Symbol !== "undefined" && Symbol;
     var hasSymbolSham = require_shams();
@@ -14303,26 +14303,26 @@ var require_has_symbols = __commonJS({
   }
 });
 
-// node_modules/get-proto/Reflect.getPrototypeOf.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Reflect.getPrototypeOf.js
 var require_Reflect_getPrototypeOf = __commonJS({
-  "node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect.getPrototypeOf || null;
   }
 });
 
-// node_modules/get-proto/Object.getPrototypeOf.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Object.getPrototypeOf.js
 var require_Object_getPrototypeOf = __commonJS({
-  "node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
     "use strict";
     var $Object = require_es_object_atoms();
     module.exports = $Object.getPrototypeOf || null;
   }
 });
 
-// node_modules/function-bind/implementation.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/implementation.js
 var require_implementation = __commonJS({
-  "node_modules/function-bind/implementation.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/implementation.js"(exports, module) {
     "use strict";
     var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
     var toStr = Object.prototype.toString;
@@ -14396,42 +14396,42 @@ var require_implementation = __commonJS({
   }
 });
 
-// node_modules/function-bind/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/index.js
 var require_function_bind = __commonJS({
-  "node_modules/function-bind/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/index.js"(exports, module) {
     "use strict";
     var implementation = require_implementation();
     module.exports = Function.prototype.bind || implementation;
   }
 });
 
-// node_modules/call-bind-apply-helpers/functionCall.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionCall.js
 var require_functionCall = __commonJS({
-  "node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.call;
   }
 });
 
-// node_modules/call-bind-apply-helpers/functionApply.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionApply.js
 var require_functionApply = __commonJS({
-  "node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.apply;
   }
 });
 
-// node_modules/call-bind-apply-helpers/reflectApply.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/reflectApply.js
 var require_reflectApply = __commonJS({
-  "node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect && Reflect.apply;
   }
 });
 
-// node_modules/call-bind-apply-helpers/actualApply.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/actualApply.js
 var require_actualApply = __commonJS({
-  "node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
     "use strict";
     var bind2 = require_function_bind();
     var $apply = require_functionApply();
@@ -14441,9 +14441,9 @@ var require_actualApply = __commonJS({
   }
 });
 
-// node_modules/call-bind-apply-helpers/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/index.js
 var require_call_bind_apply_helpers = __commonJS({
-  "node_modules/call-bind-apply-helpers/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/index.js"(exports, module) {
     "use strict";
     var bind2 = require_function_bind();
     var $TypeError = require_type();
@@ -14458,9 +14458,9 @@ var require_call_bind_apply_helpers = __commonJS({
   }
 });
 
-// node_modules/dunder-proto/get.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/dunder-proto/get.js
 var require_get = __commonJS({
-  "node_modules/dunder-proto/get.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/dunder-proto/get.js"(exports, module) {
     "use strict";
     var callBind = require_call_bind_apply_helpers();
     var gOPD = require_gopd();
@@ -14473,14 +14473,14 @@ var require_get = __commonJS({
         throw e;
       }
     }
-    var desc3 = !!hasProtoAccessor && gOPD && gOPD(
+    var desc4 = !!hasProtoAccessor && gOPD && gOPD(
       Object.prototype,
       /** @type {keyof typeof Object.prototype} */
       "__proto__"
     );
     var $Object = Object;
     var $getPrototypeOf = $Object.getPrototypeOf;
-    module.exports = desc3 && typeof desc3.get === "function" ? callBind([desc3.get]) : typeof $getPrototypeOf === "function" ? (
+    module.exports = desc4 && typeof desc4.get === "function" ? callBind([desc4.get]) : typeof $getPrototypeOf === "function" ? (
       /** @type {import('./get')} */
       function getDunder(value) {
         return $getPrototypeOf(value == null ? value : $Object(value));
@@ -14489,9 +14489,9 @@ var require_get = __commonJS({
   }
 });
 
-// node_modules/get-proto/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/index.js
 var require_get_proto = __commonJS({
-  "node_modules/get-proto/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/index.js"(exports, module) {
     "use strict";
     var reflectGetProto = require_Reflect_getPrototypeOf();
     var originalGetProto = require_Object_getPrototypeOf();
@@ -14509,9 +14509,9 @@ var require_get_proto = __commonJS({
   }
 });
 
-// node_modules/hasown/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/hasown/index.js
 var require_hasown = __commonJS({
-  "node_modules/hasown/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/hasown/index.js"(exports, module) {
     "use strict";
     var call = Function.prototype.call;
     var $hasOwn = Object.prototype.hasOwnProperty;
@@ -14520,9 +14520,9 @@ var require_hasown = __commonJS({
   }
 });
 
-// node_modules/get-intrinsic/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-intrinsic/index.js
 var require_get_intrinsic = __commonJS({
-  "node_modules/get-intrinsic/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-intrinsic/index.js"(exports, module) {
     "use strict";
     var undefined2;
     var $Object = require_es_object_atoms();
@@ -14830,10 +14830,10 @@ var require_get_intrinsic = __commonJS({
             return void undefined2;
           }
           if ($gOPD && i + 1 >= parts.length) {
-            var desc3 = $gOPD(value, part);
-            isOwn = !!desc3;
-            if (isOwn && "get" in desc3 && !("originalValue" in desc3.get)) {
-              value = desc3.get;
+            var desc4 = $gOPD(value, part);
+            isOwn = !!desc4;
+            if (isOwn && "get" in desc4 && !("originalValue" in desc4.get)) {
+              value = desc4.get;
             } else {
               value = value[part];
             }
@@ -14851,9 +14851,9 @@ var require_get_intrinsic = __commonJS({
   }
 });
 
-// node_modules/has-tostringtag/shams.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-tostringtag/shams.js
 var require_shams2 = __commonJS({
-  "node_modules/has-tostringtag/shams.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-tostringtag/shams.js"(exports, module) {
     "use strict";
     var hasSymbols = require_shams();
     module.exports = function hasToStringTagShams() {
@@ -14862,9 +14862,9 @@ var require_shams2 = __commonJS({
   }
 });
 
-// node_modules/es-set-tostringtag/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-set-tostringtag/index.js
 var require_es_set_tostringtag = __commonJS({
-  "node_modules/es-set-tostringtag/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-set-tostringtag/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var $defineProperty = GetIntrinsic("%Object.defineProperty%", true);
@@ -14894,9 +14894,9 @@ var require_es_set_tostringtag = __commonJS({
   }
 });
 
-// node_modules/form-data/lib/populate.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/populate.js
 var require_populate = __commonJS({
-  "node_modules/form-data/lib/populate.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/populate.js"(exports, module) {
     "use strict";
     module.exports = function(dst, src) {
       Object.keys(src).forEach(function(prop) {
@@ -14907,9 +14907,9 @@ var require_populate = __commonJS({
   }
 });
 
-// node_modules/form-data/lib/form_data.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/form_data.js
 var require_form_data = __commonJS({
-  "node_modules/form-data/lib/form_data.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/form_data.js"(exports, module) {
     "use strict";
     var CombinedStream = require_combined_stream();
     var util3 = __require("util");
@@ -15226,9 +15226,9 @@ var require_form_data = __commonJS({
   }
 });
 
-// node_modules/proxy-from-env/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/proxy-from-env/index.js
 var require_proxy_from_env = __commonJS({
-  "node_modules/proxy-from-env/index.js"(exports) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/proxy-from-env/index.js"(exports) {
     "use strict";
     var parseUrl = __require("url").parse;
     var DEFAULT_PORTS = {
@@ -15296,9 +15296,9 @@ var require_proxy_from_env = __commonJS({
   }
 });
 
-// node_modules/ms/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/ms/index.js
 var require_ms = __commonJS({
-  "node_modules/ms/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/ms/index.js"(exports, module) {
     var s = 1e3;
     var m = s * 60;
     var h = m * 60;
@@ -15412,9 +15412,9 @@ var require_ms = __commonJS({
   }
 });
 
-// node_modules/debug/src/common.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/common.js
 var require_common = __commonJS({
-  "node_modules/debug/src/common.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/common.js"(exports, module) {
     function setup(env) {
       createDebug.debug = createDebug;
       createDebug.default = createDebug;
@@ -15575,9 +15575,9 @@ var require_common = __commonJS({
   }
 });
 
-// node_modules/debug/src/browser.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "node_modules/debug/src/browser.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save;
     exports.load = load;
@@ -15745,9 +15745,9 @@ var require_browser = __commonJS({
   }
 });
 
-// node_modules/debug/src/node.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "node_modules/debug/src/node.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/node.js"(exports, module) {
     var tty = __require("tty");
     var util3 = __require("util");
     exports.init = init;
@@ -15919,9 +15919,9 @@ var require_node = __commonJS({
   }
 });
 
-// node_modules/debug/src/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "node_modules/debug/src/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/index.js"(exports, module) {
     if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
       module.exports = require_browser();
     } else {
@@ -15930,9 +15930,9 @@ var require_src = __commonJS({
   }
 });
 
-// node_modules/follow-redirects/debug.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/debug.js
 var require_debug = __commonJS({
-  "node_modules/follow-redirects/debug.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/debug.js"(exports, module) {
     var debug;
     module.exports = function() {
       if (!debug) {
@@ -15950,9 +15950,9 @@ var require_debug = __commonJS({
   }
 });
 
-// node_modules/follow-redirects/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/index.js
 var require_follow_redirects = __commonJS({
-  "node_modules/follow-redirects/index.js"(exports, module) {
+  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/index.js"(exports, module) {
     var url2 = __require("url");
     var URL2 = url2.URL;
     var http3 = __require("http");
@@ -16449,13 +16449,13 @@ var require_follow_redirects = __commonJS({
 // server/index.ts
 import express from "express";
 
-// server/auth.ts
-import session from "express-session";
+// server/rewards.ts
+import { randomInt, timingSafeEqual } from "node:crypto";
 
 // server/db.ts
 import { drizzle } from "drizzle-orm/node-postgres";
 
-// node_modules/pg/esm/index.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/esm/index.mjs
 var import_lib = __toESM(require_lib2(), 1);
 var Client = import_lib.default.Client;
 var Pool = import_lib.default.Pool;
@@ -16480,23 +16480,19 @@ __export(schema_exports, {
   driveAssets: () => driveAssets,
   driveFiles: () => driveFiles,
   events: () => events,
-  gamificationProfiles: () => gamificationProfiles,
+  financeEntries: () => financeEntries,
   groupMessages: () => groupMessages,
-  hunterLeads: () => hunterLeads,
   insertAiChatHistorySchema: () => insertAiChatHistorySchema,
   insertAuthLogSchema: () => insertAuthLogSchema,
   insertEventSchema: () => insertEventSchema,
-  insertGamificationProfileSchema: () => insertGamificationProfileSchema,
+  insertFinanceEntrySchema: () => insertFinanceEntrySchema,
   insertGroupMessageSchema: () => insertGroupMessageSchema,
-  insertHunterLeadSchema: () => insertHunterLeadSchema,
   insertModelSchema: () => insertModelSchema,
   insertOrderSchema: () => insertOrderSchema,
   insertProfileSchema: () => insertProfileSchema,
   insertResourceSchema: () => insertResourceSchema,
   insertTaskSchema: () => insertTaskSchema,
   insertTicketSchema: () => insertTicketSchema,
-  insertWorkSessionSchema: () => insertWorkSessionSchema,
-  insertXpActivityLogSchema: () => insertXpActivityLogSchema,
   messages: () => messages,
   modelStats: () => modelStats,
   models: () => models,
@@ -16506,11 +16502,9 @@ __export(schema_exports, {
   resources: () => resources,
   tasks: () => tasks,
   tickets: () => tickets,
-  users: () => users,
-  workSessions: () => workSessions,
-  xpActivityLog: () => xpActivityLog
+  users: () => users
 });
-import { pgTable, text, serial, integer, boolean, timestamp, doublePrecision } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, uuid, doublePrecision } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 var users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -16518,8 +16512,8 @@ var users = pgTable("users", {
   role: text("role", { enum: ["admin", "model", "staff"] }).default("model").notNull()
 });
 var authLogs = pgTable("auth_logs", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("user_id").notNull(),
   eventType: text("event_type").notNull(),
   // LOGIN, LOGOUT
   reason: text("reason").notNull(),
@@ -16527,12 +16521,15 @@ var authLogs = pgTable("auth_logs", {
   createdAt: timestamp("created_at").defaultNow()
 });
 var profiles = pgTable("profiles", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  id: text("id").primaryKey(),
+  // UUID from Supabase auth.users
+  userId: integer("user_id"),
   username: text("username").notNull(),
   role: text("role", { enum: ["admin", "model", "staff"] }).default("model").notNull(),
   bio: text("bio"),
   avatarUrl: text("avatar_url"),
+  isOnline: boolean("is_online").default(false),
+  googleCalendarSrc: text("google_calendar_src"),
   createdAt: timestamp("created_at").defaultNow()
 });
 var insertAuthLogSchema = createInsertSchema(authLogs);
@@ -16552,12 +16549,9 @@ var insertModelSchema = createInsertSchema(models).omit({ id: true, createdAt: t
 var tasks = pgTable("tasks", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
-  description: text("description"),
   isDone: boolean("is_done").default(false).notNull(),
-  priority: text("priority", { enum: ["low", "medium", "high"] }).default("medium").notNull(),
-  assignedTo: integer("assigned_to"),
-  modelId: integer("model_id"),
-  dueDate: timestamp("due_date"),
+  priority: text("priority", { enum: ["low", "normal", "high", "urgent"] }).default("normal").notNull(),
+  assignedTo: text("assigned_to"),
   createdAt: timestamp("created_at").defaultNow()
 });
 var insertTaskSchema = createInsertSchema(tasks).omit({ id: true, createdAt: true });
@@ -16680,51 +16674,16 @@ var groupMessages = pgTable("group_messages", {
   createdAt: timestamp("created_at").defaultNow()
 });
 var insertGroupMessageSchema = createInsertSchema(groupMessages).omit({ id: true, createdAt: true });
-var gamificationProfiles = pgTable("gamification_profiles", {
+var financeEntries = pgTable("finance_entries", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull().unique(),
-  username: text("username"),
-  xpTotal: integer("xp_total").default(0).notNull(),
-  level: integer("level").default(1).notNull(),
-  currentStreak: integer("current_streak").default(0).notNull(),
-  roleMultiplier: doublePrecision("role_multiplier").default(1).notNull(),
-  badges: text("badges").array().default([]),
-  lastActiveAt: timestamp("last_active_at"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow()
-});
-var insertGamificationProfileSchema = createInsertSchema(gamificationProfiles).omit({ id: true, createdAt: true, updatedAt: true });
-var hunterLeads = pgTable("hunter_leads", {
-  id: serial("id").primaryKey(),
-  clientUsername: text("client_username").notNull(),
-  platform: text("platform").notNull(),
-  finderId: integer("finder_id").notNull(),
-  status: text("status", { enum: ["pending", "approved", "rejected"] }).default("pending").notNull(),
-  xpAwarded: integer("xp_awarded").default(0),
-  createdAt: timestamp("created_at").defaultNow(),
-  validatedAt: timestamp("validated_at")
-});
-var insertHunterLeadSchema = createInsertSchema(hunterLeads).omit({ id: true, createdAt: true, validatedAt: true, xpAwarded: true });
-var workSessions = pgTable("work_sessions", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
-  startTime: timestamp("start_time").notNull(),
-  endTime: timestamp("end_time"),
-  durationMinutes: integer("duration_minutes").default(0),
-  pointsEarned: integer("points_earned").default(0),
-  isActive: boolean("is_active").default(true).notNull(),
+  month: text("month").notNull(),
+  label: text("label").notNull(),
+  ca: doublePrecision("ca").notNull().default(0),
+  factures: doublePrecision("factures").notNull().default(0),
+  retards: integer("retards").notNull().default(0),
   createdAt: timestamp("created_at").defaultNow()
 });
-var insertWorkSessionSchema = createInsertSchema(workSessions).omit({ id: true, createdAt: true, endTime: true, durationMinutes: true, pointsEarned: true });
-var xpActivityLog = pgTable("xp_activity_log", {
-  id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
-  actionType: text("action_type").notNull(),
-  xpGained: integer("xp_gained").notNull(),
-  description: text("description").notNull(),
-  createdAt: timestamp("created_at").defaultNow()
-});
-var insertXpActivityLogSchema = createInsertSchema(xpActivityLog).omit({ id: true, createdAt: true });
+var insertFinanceEntrySchema = createInsertSchema(financeEntries).omit({ id: true, createdAt: true });
 
 // server/db.ts
 var { Pool: Pool2 } = esm_default;
@@ -16735,530 +16694,484 @@ if (!process.env.DATABASE_URL) {
 }
 var pool = new Pool2({
   connectionString: process.env.DATABASE_URL,
+  connectionTimeoutMillis: 1e4,
+  idleTimeoutMillis: 3e4,
+  max: 5,
   ssl: true ? { rejectUnauthorized: false } : false
 });
 var db = drizzle(pool, { schema: schema_exports });
-async function safeQuery(client, label, sqlText) {
-  try {
-    await client.query(sqlText);
-  } catch (error) {
-    console.warn(`[DB] ${label} skipped: ${error.message}`);
-  }
-}
-async function initializeDatabase() {
-  const client = await pool.connect();
-  try {
-    console.log("[DB] Starting database initialization...");
-    await safeQuery(client, "users", `
-      CREATE TABLE IF NOT EXISTS users (
-        id SERIAL PRIMARY KEY,
-        username TEXT NOT NULL UNIQUE,
-        role TEXT NOT NULL DEFAULT 'model' CHECK (role IN ('admin', 'model', 'staff'))
-      )
-    `);
-    await safeQuery(client, "users~role_check", `
-      ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check
-    `);
-    await safeQuery(client, "users~role_check_new", `
-      ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'model', 'staff'))
-    `);
-    await safeQuery(client, "auth_logs", `
-      CREATE TABLE IF NOT EXISTS auth_logs (
-        id SERIAL PRIMARY KEY,
-        user_id INTEGER NOT NULL,
-        event_type TEXT NOT NULL,
-        reason TEXT NOT NULL,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "profiles", `
-      CREATE TABLE IF NOT EXISTS profiles (
-        id SERIAL PRIMARY KEY,
-        user_id INTEGER,
-        username TEXT,
-        role TEXT DEFAULT 'model',
-        bio TEXT,
-        avatar_url TEXT,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "profiles+user_id", `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS user_id INTEGER`);
-    await safeQuery(client, "profiles+username", `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS username TEXT`);
-    await safeQuery(client, "profiles+role", `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS role TEXT DEFAULT 'model'`);
-    await safeQuery(client, "profiles+bio", `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS bio TEXT`);
-    await safeQuery(client, "profiles+avatar_url", `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS avatar_url TEXT`);
-    await safeQuery(client, "profiles~role_check", `ALTER TABLE profiles DROP CONSTRAINT IF EXISTS profiles_role_check`);
-    await safeQuery(client, "profiles~role_check_new", `ALTER TABLE profiles ADD CONSTRAINT profiles_role_check CHECK (role IN ('admin', 'model', 'staff'))`);
-    await safeQuery(client, "models", `
-      CREATE TABLE IF NOT EXISTS models (
-        id SERIAL PRIMARY KEY,
-        name TEXT NOT NULL,
-        email TEXT,
-        instagram_handle TEXT,
-        onlyfans_handle TEXT,
-        status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'pending')),
-        profile_image TEXT,
-        manager_id INTEGER,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "tasks", `
-      CREATE TABLE IF NOT EXISTS tasks (
-        id SERIAL PRIMARY KEY,
-        title TEXT NOT NULL,
-        description TEXT,
-        is_done BOOLEAN NOT NULL DEFAULT FALSE,
-        priority TEXT NOT NULL DEFAULT 'medium' CHECK (priority IN ('low', 'medium', 'high')),
-        assigned_to INTEGER,
-        model_id INTEGER,
-        due_date TIMESTAMP,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "agency_stats", `
-      CREATE TABLE IF NOT EXISTS agency_stats (
-        id SERIAL PRIMARY KEY,
-        month TEXT NOT NULL,
-        revenue INTEGER DEFAULT 0,
-        new_subscribers INTEGER DEFAULT 0,
-        churn_rate INTEGER DEFAULT 0,
-        updated_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "prospects", `
-      CREATE TABLE IF NOT EXISTS prospects (
-        id SERIAL PRIMARY KEY,
-        name TEXT NOT NULL,
-        email TEXT NOT NULL,
-        source TEXT,
-        status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'qualified', 'rejected')),
-        notes TEXT,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "messages", `
-      CREATE TABLE IF NOT EXISTS messages (
-        id SERIAL PRIMARY KEY,
-        sender_id TEXT NOT NULL,
-        receiver_id TEXT,
-        channel_id TEXT,
-        content TEXT NOT NULL,
-        is_read BOOLEAN DEFAULT FALSE,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "drive_assets", `
-      CREATE TABLE IF NOT EXISTS drive_assets (
-        id SERIAL PRIMARY KEY,
-        name TEXT NOT NULL,
-        url TEXT NOT NULL,
-        size INTEGER,
-        type TEXT,
-        owner_id TEXT NOT NULL,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "drive_files", `
-      CREATE TABLE IF NOT EXISTS drive_files (
-        id SERIAL PRIMARY KEY,
-        name TEXT NOT NULL,
-        url TEXT NOT NULL,
-        size INTEGER,
-        type TEXT,
-        folder_id INTEGER,
-        owner_id INTEGER NOT NULL,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "client_requests", `
-      CREATE TABLE IF NOT EXISTS client_requests (
-        id SERIAL PRIMARY KEY,
-        client_name TEXT NOT NULL,
-        service_type TEXT NOT NULL,
-        price INTEGER NOT NULL,
-        status TEXT NOT NULL DEFAULT 'pending_payment',
-        notes TEXT,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "orders", `
-      CREATE TABLE IF NOT EXISTS orders (
-        id SERIAL PRIMARY KEY,
-        client_name TEXT NOT NULL,
-        service_type TEXT NOT NULL DEFAULT 'Custom',
-        amount INTEGER NOT NULL,
-        status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('paid', 'pending', 'cancelled')),
-        created_by INTEGER,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "model_stats", `
-      CREATE TABLE IF NOT EXISTS model_stats (
-        id SERIAL PRIMARY KEY,
-        is_online BOOLEAN NOT NULL DEFAULT FALSE,
-        current_price INTEGER NOT NULL DEFAULT 60,
-        strip_score INTEGER DEFAULT 0,
-        favorites INTEGER DEFAULT 0,
-        subscribers INTEGER DEFAULT 0,
-        hourly_revenue DOUBLE PRECISION DEFAULT 0,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "tickets", `
-      CREATE TABLE IF NOT EXISTS tickets (
-        id SERIAL PRIMARY KEY,
-        subject TEXT NOT NULL,
-        message TEXT NOT NULL,
-        priority TEXT NOT NULL DEFAULT 'normal' CHECK (priority IN ('normal', 'urgent')),
-        status TEXT NOT NULL DEFAULT 'pending',
-        created_by INTEGER,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "resources", `
-      CREATE TABLE IF NOT EXISTS resources (
-        id SERIAL PRIMARY KEY,
-        title TEXT NOT NULL,
-        content TEXT NOT NULL,
-        category TEXT,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "events", `
-      CREATE TABLE IF NOT EXISTS events (
-        id SERIAL PRIMARY KEY,
-        title TEXT NOT NULL,
-        description TEXT,
-        date TIMESTAMP NOT NULL,
-        time TEXT,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "ai_chat_history", `
-      CREATE TABLE IF NOT EXISTS ai_chat_history (
-        id SERIAL PRIMARY KEY,
-        user_message TEXT NOT NULL,
-        ai_response TEXT NOT NULL,
-        has_image BOOLEAN DEFAULT FALSE,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "group_messages", `
-      CREATE TABLE IF NOT EXISTS group_messages (
-        id SERIAL PRIMARY KEY,
-        sender_id INTEGER NOT NULL,
-        sender_username TEXT NOT NULL,
-        content TEXT NOT NULL,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "gamification_profiles", `
-      CREATE TABLE IF NOT EXISTS gamification_profiles (
-        id SERIAL PRIMARY KEY,
-        user_id INTEGER NOT NULL UNIQUE,
-        username TEXT,
-        xp_total INTEGER NOT NULL DEFAULT 0,
-        level INTEGER NOT NULL DEFAULT 1,
-        current_streak INTEGER NOT NULL DEFAULT 0,
-        role_multiplier DOUBLE PRECISION NOT NULL DEFAULT 1.0,
-        badges TEXT[] DEFAULT '{}',
-        last_active_at TIMESTAMP,
-        created_at TIMESTAMP DEFAULT NOW(),
-        updated_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "gamification_profiles+id", `ALTER TABLE gamification_profiles ADD COLUMN IF NOT EXISTS id SERIAL`);
-    await safeQuery(client, "gamification_profiles+username", `ALTER TABLE gamification_profiles ADD COLUMN IF NOT EXISTS username TEXT`);
-    await safeQuery(client, "gamification_profiles+badges", `ALTER TABLE gamification_profiles ADD COLUMN IF NOT EXISTS badges TEXT[] DEFAULT '{}'`);
-    await safeQuery(client, "gamification_profiles+last_active_at", `ALTER TABLE gamification_profiles ADD COLUMN IF NOT EXISTS last_active_at TIMESTAMP`);
-    await safeQuery(client, "gamification_profiles+updated_at", `ALTER TABLE gamification_profiles ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT NOW()`);
-    await safeQuery(client, "gamification_profiles~username_nullable", `ALTER TABLE gamification_profiles ALTER COLUMN username DROP NOT NULL`);
-    await safeQuery(client, "hunter_leads", `
-      CREATE TABLE IF NOT EXISTS hunter_leads (
-        id SERIAL PRIMARY KEY,
-        client_username TEXT NOT NULL,
-        platform TEXT NOT NULL,
-        finder_id INTEGER NOT NULL,
-        status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
-        xp_awarded INTEGER DEFAULT 0,
-        created_at TIMESTAMP DEFAULT NOW(),
-        validated_at TIMESTAMP
-      )
-    `);
-    await safeQuery(client, "work_sessions", `
-      CREATE TABLE IF NOT EXISTS work_sessions (
-        id SERIAL PRIMARY KEY,
-        user_id INTEGER NOT NULL,
-        start_time TIMESTAMP NOT NULL,
-        end_time TIMESTAMP,
-        duration_minutes INTEGER DEFAULT 0,
-        points_earned INTEGER DEFAULT 0,
-        is_active BOOLEAN NOT NULL DEFAULT TRUE,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "xp_activity_log", `
-      CREATE TABLE IF NOT EXISTS xp_activity_log (
-        id SERIAL PRIMARY KEY,
-        user_id INTEGER NOT NULL,
-        action_type TEXT NOT NULL,
-        xp_gained INTEGER NOT NULL,
-        description TEXT NOT NULL,
-        created_at TIMESTAMP DEFAULT NOW()
-      )
-    `);
-    await safeQuery(client, "gamification_leaderboard_view", `
-      CREATE OR REPLACE VIEW gamification_leaderboard_view AS
-      SELECT
-        gp.id,
-        gp.user_id,
-        gp.username,
-        gp.xp_total,
-        gp.level,
-        gp.current_streak,
-        gp.role_multiplier,
-        gp.badges,
-        gp.last_active_at,
-        gp.created_at,
-        gp.updated_at,
-        u.role,
-        EXTRACT(EPOCH FROM (NOW() - gp.last_active_at))::INTEGER AS seconds_since_active,
-        CASE
-          WHEN gp.last_active_at IS NULL THEN FALSE
-          WHEN EXTRACT(EPOCH FROM (NOW() - gp.last_active_at)) < 900 THEN TRUE
-          ELSE FALSE
-        END AS is_online
-      FROM gamification_profiles gp
-      LEFT JOIN users u ON u.id = gp.user_id
-      ORDER BY gp.xp_total DESC
-    `);
-    await safeQuery(client, "cleanup:orphan_profiles", `
-      DELETE FROM gamification_profiles
-      WHERE user_id NOT IN (1, 2, 3)
-    `);
-    await safeQuery(client, "seed:users:benjamin", `
-      INSERT INTO users (id, username, role) VALUES (1, 'Benjamin', 'admin')
-      ON CONFLICT (id) DO UPDATE SET username = 'Benjamin', role = 'admin'
-    `);
-    await safeQuery(client, "seed:users:laura", `
-      INSERT INTO users (id, username, role) VALUES (2, 'Laura', 'model')
-      ON CONFLICT (id) DO UPDATE SET username = 'Laura', role = 'model'
-    `);
-    await safeQuery(client, "seed:users:nico", `
-      INSERT INTO users (id, username, role) VALUES (3, 'Nico', 'staff')
-      ON CONFLICT (id) DO UPDATE SET username = 'Nico', role = 'staff'
-    `);
-    await safeQuery(client, "link:profiles:benjamin", `
-      UPDATE profiles SET user_id = 1 WHERE username = 'Benjamin' AND (user_id IS NULL OR user_id != 1)
-    `);
-    await safeQuery(client, "link:profiles:laura", `
-      UPDATE profiles SET user_id = 2 WHERE username = 'Laura' AND (user_id IS NULL OR user_id != 2)
-    `);
-    await safeQuery(client, "link:profiles:nico", `
-      UPDATE profiles SET user_id = 3 WHERE username = 'Nico' AND (user_id IS NULL OR user_id != 3)
-    `);
-    await safeQuery(client, "seed:gamification:benjamin", `
-      INSERT INTO gamification_profiles (user_id, username, xp_total, level, role_multiplier)
-      VALUES (1, 'Benjamin', 0, 1, 2.0)
-      ON CONFLICT (user_id) DO UPDATE SET username = 'Benjamin'
-    `);
-    await safeQuery(client, "seed:gamification:laura", `
-      INSERT INTO gamification_profiles (user_id, username, xp_total, level, role_multiplier)
-      VALUES (2, 'Laura', 0, 1, 1.0)
-      ON CONFLICT (user_id) DO UPDATE SET username = 'Laura'
-    `);
-    await safeQuery(client, "seed:gamification:nico", `
-      INSERT INTO gamification_profiles (user_id, username, xp_total, level, role_multiplier)
-      VALUES (3, 'Nico', 0, 1, 2.0)
-      ON CONFLICT (user_id) DO UPDATE SET username = 'Nico'
-    `);
-    console.log("[DB] Database initialization complete");
-  } catch (error) {
-    console.error("[DB] Fatal error during initialization:", error);
-  } finally {
-    client.release();
-  }
-}
 
 // server/auth.ts
 import { eq } from "drizzle-orm";
-var MOCK_USERS = {
-  1: {
-    id: "mock-admin-uuid-001",
-    numericId: 1,
-    username: "Benjamin",
-    email: "admin@sb-digital.fr",
-    role: "admin",
-    firstName: "Benjamin",
-    lastName: "Admin",
-    tenantId: "sb-tenant"
-  },
-  2: {
-    id: "mock-model-uuid-002",
-    numericId: 2,
-    username: "Laura",
-    email: "laura@sb-digital.fr",
-    role: "model",
-    firstName: "Laura",
-    lastName: "Model",
-    tenantId: "sb-tenant"
-  },
-  3: {
-    id: "mock-staff-uuid-003",
-    numericId: 3,
-    username: "Nico",
-    email: "nico@sb-digital.fr",
-    role: "staff",
-    firstName: "Nico",
-    lastName: "Staff",
-    tenantId: "sb-tenant"
-  }
-};
-function parseCookieUserId(req) {
-  const cookieHeader = req.headers.cookie;
-  if (!cookieHeader) return null;
-  const match = cookieHeader.match(/sb-user-id=(\d+)/);
-  return match ? parseInt(match[1], 10) : null;
-}
-function getMockUserById(id) {
-  return MOCK_USERS[id] || null;
-}
-function isMockAuthEnabled() {
-  return process.env.MOCK_AUTH === "true" || true;
-}
-function mockAuthMiddleware(req, _res, next) {
-  if (isMockAuthEnabled()) {
-    const cookieUserId = parseCookieUserId(req);
-    const mockUser = cookieUserId ? getMockUserById(cookieUserId) : null;
-    if (mockUser) {
-      req.user = mockUser;
-      req.isAuthenticated = () => true;
-    }
-  }
-  next();
-}
-function requireAuth(req, res) {
-  if (isMockAuthEnabled()) {
-    if (req.user) return true;
-    res.status(401).json({ error: "Not authenticated" });
-    return false;
-  }
-  if (!req.isAuthenticated || !req.isAuthenticated()) {
-    res.status(401).json({ error: "Not authenticated" });
-    return false;
-  }
-  return true;
-}
 function getCurrentUser(req) {
-  if (isMockAuthEnabled()) {
-    if (req.user) return req.user;
-    const cookieUserId = parseCookieUserId(req);
-    if (cookieUserId) {
-      const user = getMockUserById(cookieUserId);
-      if (user) return user;
-    }
-    return MOCK_USERS[1];
-  }
-  return req.user || req.session?.user || MOCK_USERS[1];
+  if (!req.user) throw Object.assign(new Error("Connexion requise"), { status: 401 });
+  return req.user;
 }
 function getUserNumericId(req) {
-  const user = getCurrentUser(req);
-  if (user.numericId) {
-    return user.numericId;
-  }
-  const parsed = parseInt(String(user.id), 10);
-  return isNaN(parsed) ? 1 : parsed;
+  return getCurrentUser(req).numericId;
+}
+function requireAuth(req, res) {
+  if (req.user) return true;
+  res.status(401).json({ error: "Connexion requise" });
+  return false;
 }
 function setupAuth(app2) {
-  app2.use(
-    session({
-      secret: process.env.SESSION_SECRET || "demo-secret-key",
-      resave: false,
-      saveUninitialized: false,
-      cookie: {
-        secure: false,
-        // Allow cookies on HTTP too (Vercel handles HTTPS)
-        sameSite: "lax"
+  app2.use("/api", async (req, res, next) => {
+    res.set("Cache-Control", "private, no-store");
+    const token = req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1];
+    if (!token) return res.status(401).json({ error: "Connexion requise" });
+    const url2 = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+    const key = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+    if (!url2 || !key) return res.status(503).json({ error: "Service de connexion non configur\xE9" });
+    try {
+      const verified = await fetch(`${url2}/auth/v1/user`, {
+        headers: { apikey: key, Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(1e4)
+      });
+      if (!verified.ok) return res.status(verified.status >= 500 ? 503 : 401).json({ error: "Session expir\xE9e ou service de connexion indisponible" });
+      const identity = await verified.json();
+      const [profile] = await db.select().from(profiles).where(eq(profiles.id, identity.id));
+      if (!profile || !profile.userId || !["admin", "model", "staff"].includes(profile.role)) {
+        return res.status(403).json({ error: "Votre compte doit \xEAtre associ\xE9 \xE0 un profil par l\u2019administrateur." });
       }
-    })
-  );
-  app2.use(mockAuthMiddleware);
-  app2.post("/api/login-demo", (_req, res) => {
-    const { userId } = _req.body;
-    const numId = typeof userId === "number" ? userId : parseInt(String(userId), 10);
-    const user = getMockUserById(numId);
-    if (!user) {
-      return res.status(400).json({ error: "Invalid user ID" });
-    }
-    res.cookie("sb-user-id", String(numId), {
-      httpOnly: false,
-      // Accessible from JS for client-side checks
-      secure: false,
-      sameSite: "lax",
-      maxAge: 30 * 24 * 60 * 60 * 1e3,
-      // 30 days
-      path: "/"
-    });
-    res.json(user);
-  });
-  app2.get("/api/user", async (req, res) => {
-    if (isMockAuthEnabled()) {
-      const cookieUserId = parseCookieUserId(req);
-      if (!cookieUserId) {
-        return res.status(401).json({ message: "Not logged in" });
+      req.user = {
+        id: identity.id,
+        numericId: profile.userId,
+        user_id: profile.userId,
+        username: profile.username,
+        firstName: profile.username,
+        email: identity.email,
+        role: profile.role,
+        avatarUrl: profile.avatarUrl,
+        avatar_url: profile.avatarUrl
+      };
+      const adminOnly = /^(\/admin\/|\/auth-logs|\/model-stats)/.test(req.path);
+      if (adminOnly && profile.role !== "admin") return res.status(403).json({ error: "Acc\xE8s administrateur requis" });
+      if (req.method !== "GET" && req.body?.userId != null && Number(req.body.userId) !== profile.userId && profile.role !== "admin") {
+        return res.status(403).json({ error: "Vous ne pouvez modifier que votre propre activit\xE9." });
       }
-      const user = getMockUserById(cookieUserId);
-      if (!user) {
-        return res.status(401).json({ message: "Not logged in" });
-      }
-      try {
-        const [profile] = await db.select().from(profiles).where(eq(profiles.userId, user.numericId));
-        if (profile) {
-          return res.json({
-            ...user,
-            avatarUrl: profile.avatarUrl,
-            avatar_url: profile.avatarUrl
-          });
-        }
-      } catch (e) {
-      }
-      return res.json(user);
-    }
-    if (req.session.user) {
-      res.json(req.session.user);
-    } else {
-      res.status(401).json({ message: "Not logged in" });
+      next();
+    } catch (error) {
+      console.error("Authentication unavailable", error instanceof Error ? error.name : "unknown");
+      res.status(503).json({ error: "Connexion temporairement indisponible. R\xE9essayez dans quelques instants." });
     }
   });
-  app2.get("/api/users/available", (_req, res) => {
-    const users2 = Object.values(MOCK_USERS).map((u) => ({
-      numericId: u.numericId,
-      username: u.username,
-      role: u.role,
-      email: u.email
-    }));
-    res.json(users2);
-  });
+  app2.get("/api/user", (req, res) => res.json(req.user));
   app2.post("/api/logout", (_req, res) => {
-    res.cookie("sb-user-id", "", {
-      httpOnly: false,
-      secure: false,
-      sameSite: "lax",
-      maxAge: 0,
-      path: "/"
-    });
+    res.clearCookie("sb-user-id", { path: "/" });
     res.json({ success: true });
   });
 }
 
-// node_modules/axios/lib/helpers/bind.js
+// shared/rewards.ts
+var REWARD_RULES_VERSION = 1;
+var PRIZES = [
+  { id: "paye", label: "Prime hebdomadaire \xE0 valider", threshold: 2e3, weight: 20 },
+  { id: "uno", label: "Une partie de Uno", threshold: 3e3, weight: 15 },
+  { id: "cafe", label: "Un caf\xE9", threshold: 5e3, weight: 15 },
+  { id: "moto", label: "Balade \xE0 moto", threshold: 9e3, weight: 15 },
+  { id: "restaurant", label: "Restaurant ensemble", threshold: 14e3, weight: 12 },
+  { id: "bisou", label: "Un bisou", threshold: 24e3, weight: 7 },
+  { id: "calin", label: "Un c\xE2lin", threshold: 27e3, weight: 5 },
+  { id: "surprise", label: "Surprise \xE0 choisir ensemble", threshold: 3e4, weight: 2 },
+  { id: "hotel", label: "H\xF4tel et restaurant", threshold: 4e4, weight: 1 }
+];
+var MILESTONES = [
+  { id: "breakfast", threshold: 5e3, label: "Petit-d\xE9jeuner offert" },
+  { id: "giftcard", threshold: 1e4, label: "Carte cadeau de 20 \u20AC" },
+  { id: "bonus", threshold: 3e4, label: "Prime de 100 \u20AC" }
+];
+function eligiblePrizes(tokens) {
+  return PRIZES.filter((p) => tokens >= p.threshold);
+}
+function totalWeight(prizes) {
+  return prizes.reduce((n, p) => n + p.weight, 0);
+}
+function selectReward(tokens, ticket) {
+  const pool2 = eligiblePrizes(tokens), total = totalWeight(pool2);
+  if (!Number.isSafeInteger(tokens) || tokens < 0 || !Number.isInteger(ticket) || ticket < 0 || ticket >= total) throw new RangeError("Invalid reward input");
+  let edge = 0;
+  for (const prize of pool2) {
+    edge += prize.weight;
+    if (ticket < edge) return prize;
+  }
+  throw new RangeError("No eligible reward");
+}
+function parisDate(date = /* @__PURE__ */ new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  return `${parts.find((p) => p.type === "year").value}-${parts.find((p) => p.type === "month").value}-${parts.find((p) => p.type === "day").value}`;
+}
+function shiftDate(day, days) {
+  const d = /* @__PURE__ */ new Date(`${day}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+function weekKey(date = /* @__PURE__ */ new Date()) {
+  const day = parisDate(date), weekday = (/* @__PURE__ */ new Date(`${day}T12:00:00Z`)).getUTCDay();
+  return shiftDate(day, -((weekday + 6) % 7));
+}
+function validWeek(value) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && (/* @__PURE__ */ new Date(`${value}T12:00:00Z`)).getUTCDay() === 1 && (/* @__PURE__ */ new Date(`${value}T12:00:00Z`)).toISOString().slice(0, 10) === value;
+}
+
+// server/rewards.ts
+async function finalizeWeeklyReport(id, now = /* @__PURE__ */ new Date()) {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await client.query("SELECT *,week_start::text AS week FROM sb_weekly_reports WHERE id=$1 FOR UPDATE", [id]);
+    const report = result.rows[0];
+    if (!report || report.processed_at || report.status !== "approved" || report.week >= weekKey(now)) {
+      await client.query("ROLLBACK");
+      return false;
+    }
+    const prizes = eligiblePrizes(report.tokens);
+    if (prizes.length) {
+      const prize = selectReward(report.tokens, randomInt(totalWeight(prizes)));
+      await client.query(
+        `INSERT INTO sb_weekly_draws(user_id,week_start,report_id,tokens,prize_id,prize_label,rules_version,eligible_prizes)
+    VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(user_id,week_start) DO NOTHING`,
+        [report.user_id, report.week, id, report.tokens, prize.id, prize.label, REWARD_RULES_VERSION, JSON.stringify(prizes)]
+      );
+      const draw = await client.query("SELECT prize_id,prize_label FROM sb_weekly_draws WHERE user_id=$1 AND week_start=$2", [report.user_id, report.week]);
+      await client.query(`INSERT INTO sb_reward_claims(user_id,week_start,reward_key,label) VALUES($1,$2,'wheel',$3) ON CONFLICT DO NOTHING`, [report.user_id, report.week, draw.rows[0].prize_label]);
+    }
+    for (const milestone of MILESTONES) {
+      if (report.tokens < milestone.threshold) continue;
+      await client.query("INSERT INTO sb_reward_claims(user_id,week_start,reward_key,label) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING", [report.user_id, report.week, `milestone:${milestone.id}`, milestone.label]);
+    }
+    await client.query("UPDATE sb_weekly_reports SET processed_at=NOW() WHERE id=$1", [id]);
+    await client.query("COMMIT");
+    return true;
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {
+    });
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+function registerRewardCron(app2) {
+  app2.get("/api/cron/weekly-rewards", async (req, res) => {
+    res.set("Cache-Control", "private, no-store");
+    const secret = process.env.CRON_SECRET, actual = req.headers.authorization || "";
+    const expected = secret ? `Bearer ${secret}` : "";
+    if (!secret || Buffer.byteLength(actual) !== Buffer.byteLength(expected) || !timingSafeEqual(Buffer.from(actual), Buffer.from(expected))) return res.status(401).json({ error: "Unauthorized" });
+    try {
+      const pending = await pool.query("SELECT id FROM sb_weekly_reports WHERE status='approved' AND processed_at IS NULL AND week_start<$1::date ORDER BY week_start LIMIT 100", [weekKey()]);
+      let completed = 0;
+      for (const row of pending.rows) if (await finalizeWeeklyReport(Number(row.id))) completed++;
+      res.json({ completed });
+    } catch {
+      res.status(503).json({ error: "Weekly processing incomplete; retry is safe" });
+    }
+  });
+}
+async function modelFor(user) {
+  if (user.role === "model") return { id: user.id, username: user.username };
+  const result = await pool.query("SELECT id,username FROM profiles WHERE role='model' ORDER BY created_at,id LIMIT 1");
+  return result.rows[0] || null;
+}
+function registerRewardRoutes(app2) {
+  app2.get("/api/rewards", async (req, res) => {
+    try {
+      const user = getCurrentUser(req), model = await modelFor(user), currentWeek = weekKey();
+      if (!model) return res.status(409).json({ error: "Associez un profil mod\xE8le \xE0 cet espace." });
+      const [reports, draws, claims] = await Promise.all([
+        pool.query("SELECT *,week_start::text AS week FROM sb_weekly_reports WHERE user_id=$1 ORDER BY week_start DESC LIMIT 26", [model.id]),
+        pool.query("SELECT *,week_start::text AS week FROM sb_weekly_draws WHERE user_id=$1 ORDER BY week_start DESC LIMIT 26", [model.id]),
+        pool.query("SELECT *,week_start::text AS week FROM sb_reward_claims WHERE user_id=$1 ORDER BY week_start DESC,id DESC LIMIT 100", [model.id])
+      ]);
+      res.json({ model, currentWeek, previousWeek: shiftDate(currentWeek, -7), reports: reports.rows, draws: draws.rows, claims: claims.rows, prizes: PRIZES, milestones: MILESTONES, source: "manual", timezone: "Europe/Paris" });
+    } catch {
+      res.status(503).json({ error: "Vos objectifs sont temporairement indisponibles." });
+    }
+  });
+  app2.put("/api/rewards/report", async (req, res) => {
+    try {
+      const user = getCurrentUser(req), model = await modelFor(user), { week, tokens } = req.body;
+      if (!model) return res.status(409).json({ error: "Profil mod\xE8le manquant." });
+      if (typeof week !== "string" || !validWeek(week) || week > weekKey() || week < shiftDate(weekKey(), -182) || !Number.isSafeInteger(tokens) || tokens < 0 || tokens > 1e9) return res.status(400).json({ error: "Indiquez une semaine valide et un total entier de jetons, positif ou nul." });
+      const result = await pool.query(`INSERT INTO sb_weekly_reports(user_id,week_start,tokens,status) VALUES($1,$2,$3,'submitted')
+    ON CONFLICT(user_id,week_start) DO UPDATE SET tokens=$3,status='submitted',submitted_at=NOW()
+    WHERE sb_weekly_reports.status<>'approved' AND sb_weekly_reports.processed_at IS NULL RETURNING *`, [model.id, week, tokens]);
+      if (!result.rows.length) return res.status(409).json({ error: "Ce bilan est d\xE9j\xE0 valid\xE9. Son r\xE9sultat est conserv\xE9." });
+      res.json(result.rows[0]);
+    } catch {
+      res.status(503).json({ error: "Le bilan n\u2019a pas pu \xEAtre enregistr\xE9." });
+    }
+  });
+  app2.post("/api/admin/rewards/reports/:id/approve", async (req, res) => {
+    try {
+      const user = getCurrentUser(req), id = Number(req.params.id);
+      if (user.role !== "admin") return res.status(403).json({ error: "Acc\xE8s administrateur requis" });
+      if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: "Bilan invalide" });
+      const approved = await pool.query(`UPDATE sb_weekly_reports SET status='approved',approved_at=NOW(),approved_by=$2
+    WHERE id=$1 AND status='submitted' AND week_start<$3::date RETURNING id`, [id, user.id, weekKey()]);
+      if (!approved.rows.length) {
+        const existing = await pool.query("SELECT id FROM sb_weekly_reports WHERE id=$1 AND status='approved' AND week_start<$2::date", [id, weekKey()]);
+        if (!existing.rows.length) return res.status(409).json({ error: "Attendez la fin de la semaine avant de valider ce bilan." });
+      }
+      await finalizeWeeklyReport(id);
+      res.json({ success: true });
+    } catch {
+      res.status(503).json({ error: "Traitement incomplet. R\xE9essayez : aucun second tirage ne sera cr\xE9\xE9." });
+    }
+  });
+  app2.patch("/api/admin/rewards/claims/:id", async (req, res) => {
+    try {
+      const user = getCurrentUser(req), id = Number(req.params.id), { status } = req.body;
+      if (user.role !== "admin") return res.status(403).json({ error: "Acc\xE8s administrateur requis" });
+      if (!Number.isSafeInteger(id) || !["approved", "delivered", "rejected"].includes(status)) return res.status(400).json({ error: "D\xE9cision invalide" });
+      const allowed = status === "delivered" ? "approved" : "pending";
+      const result = await pool.query("UPDATE sb_reward_claims SET status=$1,reviewed_by=$2,reviewed_at=NOW() WHERE id=$3 AND status=$4 RETURNING id", [status, user.id, id, allowed]);
+      if (!result.rows.length) return res.status(409).json({ error: "Cette r\xE9compense a d\xE9j\xE0 \xE9t\xE9 trait\xE9e." });
+      res.json({ success: true });
+    } catch {
+      res.status(503).json({ error: "D\xE9cision non enregistr\xE9e." });
+    }
+  });
+}
+
+// server/chatgptReadApi.ts
+import { createHash, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
+import { desc, sql } from "drizzle-orm";
+import { z } from "zod";
+var limitSchema = z.coerce.number().int().min(1).max(50).default(20);
+var daysSchema = z.coerce.number().int().min(1).max(30).default(7);
+function fingerprint(value) {
+  return createHash("sha256").update(value).digest();
+}
+function isValidCrmReadKey(provided, expected) {
+  if (!provided || !expected || expected.length < 32) return false;
+  return timingSafeEqual2(fingerprint(provided), fingerprint(expected));
+}
+function bearer(req) {
+  const value = req.header("authorization") || "";
+  return value.toLowerCase().startsWith("bearer ") ? value.slice(7).trim() : "";
+}
+function secureJson(res) {
+  res.set({
+    "Cache-Control": "private, no-store",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    Vary: "Authorization"
+  });
+  return res;
+}
+function authorize(req, res) {
+  const expected = process.env.CRM_READ_API_KEY || "";
+  if (expected.length < 32) {
+    secureJson(res).status(503).json({ error: "CRM read integration is not configured." });
+    return false;
+  }
+  if (!isValidCrmReadKey(bearer(req), expected)) {
+    secureJson(res).status(401).set("WWW-Authenticate", "Bearer").json({ error: "Unauthorized." });
+    return false;
+  }
+  return true;
+}
+var envelope = (resource, data) => ({
+  source: "SB-TEAM CRM",
+  resource,
+  readOnly: true,
+  generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+  data
+});
+var numberValue = (value) => Number(value || 0);
+async function commercialSummary() {
+  const [financeTotals, latestFinanceEntries, orderTotals, requestTotals] = await Promise.all([
+    db.execute(sql`
+      SELECT count(*)::integer AS "entryCount",
+        coalesce(sum(ca::numeric), 0) AS "totalRevenue",
+        coalesce(sum(factures::numeric), 0) AS "totalInvoices",
+        coalesce(sum(retards::numeric), 0)::integer AS "totalDelays"
+      FROM finance_entries
+    `),
+    db.select({
+      month: financeEntries.month,
+      label: financeEntries.label,
+      revenue: financeEntries.ca,
+      invoices: financeEntries.factures,
+      delays: financeEntries.retards,
+      createdAt: financeEntries.createdAt
+    }).from(financeEntries).orderBy(desc(financeEntries.createdAt)).limit(6),
+    db.execute(sql`
+      SELECT count(*)::integer AS "orderCount",
+        count(*) FILTER (WHERE status = 'paid')::integer AS "paidOrderCount",
+        count(*) FILTER (WHERE status = 'pending')::integer AS "pendingOrderCount",
+        coalesce(sum(amount::numeric), 0) AS "totalOrderAmount",
+        coalesce(sum(amount::numeric) FILTER (WHERE status = 'paid'), 0) AS "paidOrderAmount",
+        coalesce(sum(amount::numeric) FILTER (WHERE status = 'pending'), 0) AS "pendingOrderAmount"
+      FROM orders
+    `),
+    db.execute(sql`
+      SELECT coalesce(sum(status_count), 0)::integer AS "requestCount",
+        coalesce(sum(status_amount), 0) AS "totalRequestedAmount",
+        coalesce(jsonb_object_agg(status, status_count), '{}'::jsonb) AS "countByStatus"
+      FROM (
+        SELECT status, count(*)::integer AS status_count, coalesce(sum(price::numeric), 0) AS status_amount
+        FROM client_requests
+        GROUP BY status
+      ) grouped_requests
+    `)
+  ]);
+  const finance = financeTotals.rows[0] || {};
+  const orders2 = orderTotals.rows[0] || {};
+  const requests = requestTotals.rows[0] || {};
+  return {
+    finance: {
+      entryCount: numberValue(finance.entryCount),
+      totalRevenue: numberValue(finance.totalRevenue),
+      totalInvoices: numberValue(finance.totalInvoices),
+      totalDelays: numberValue(finance.totalDelays),
+      latestEntries: latestFinanceEntries
+    },
+    orders: {
+      orderCount: numberValue(orders2.orderCount),
+      paidOrderCount: numberValue(orders2.paidOrderCount),
+      pendingOrderCount: numberValue(orders2.pendingOrderCount),
+      totalOrderAmount: numberValue(orders2.totalOrderAmount),
+      paidOrderAmount: numberValue(orders2.paidOrderAmount),
+      pendingOrderAmount: numberValue(orders2.pendingOrderAmount)
+    },
+    requests: {
+      requestCount: numberValue(requests.requestCount),
+      totalRequestedAmount: numberValue(requests.totalRequestedAmount),
+      countByStatus: requests.countByStatus || {}
+    }
+  };
+}
+function safeMessageContent(content) {
+  const text2 = String(content || "").trim();
+  if (/^\[IMG\][\s\S]*\[\/IMG\]$/.test(text2)) return "[Image jointe \u2014 ouvrir le CRM pour la consulter]";
+  const file = text2.match(/^\[FILE:(.+?)\][\s\S]*\[\/FILE\]$/);
+  if (file) return `[Fichier joint : ${file[1]} \u2014 ouvrir le CRM pour le consulter]`;
+  return text2.slice(0, 1200);
+}
+async function modelMessages(days, limit2) {
+  const since = new Date(Date.now() - days * 864e5);
+  const result = await db.execute(sql`
+    WITH model_messages AS (
+      SELECT m.id::text AS id, 'direct'::text AS channel,
+        coalesce(p.username, 'Modèle') AS "senderName", m.content,
+        coalesce(m.is_read, false) AS "isRead", m.created_at AS "createdAt"
+      FROM messages m
+      JOIN profiles p ON p.id::text = m.sender_id::text
+      WHERE lower(coalesce(p.role, '')) = 'model' AND m.created_at >= ${since}
+
+      UNION ALL
+
+      SELECT gm.id::text AS id, 'group'::text AS channel,
+        coalesce(p.username, gm.sender_username, 'Modèle') AS "senderName", gm.content,
+        true AS "isRead", gm.created_at AS "createdAt"
+      FROM group_messages gm
+      JOIN profiles p ON p.id::text = gm.sender_id::text OR p.user_id::text = gm.sender_id::text
+      WHERE lower(coalesce(p.role, '')) = 'model' AND gm.created_at >= ${since}
+    )
+    SELECT * FROM model_messages
+    ORDER BY "isRead" ASC, "createdAt" DESC
+    LIMIT ${limit2}
+  `);
+  const messages2 = result.rows.map((row) => ({
+    id: row.id,
+    channel: row.channel,
+    senderName: row.senderName,
+    content: safeMessageContent(row.content),
+    isRead: Boolean(row.isRead),
+    important: row.channel === "direct" && !row.isRead,
+    createdAt: row.createdAt
+  }));
+  return {
+    since: since.toISOString(),
+    unreadCount: messages2.filter((message) => !message.isRead).length,
+    count: messages2.length,
+    messages: messages2
+  };
+}
+async function previousDayModelOrders() {
+  const result = await db.execute(sql`
+    WITH report_day AS (
+      SELECT ((current_timestamp AT TIME ZONE 'Europe/Paris')::date - 1) AS day
+    )
+    SELECT p.username AS "modelName", report_day.day::text AS date,
+      count(o.id)::integer AS "orderCount",
+      coalesce(sum(o.amount::numeric), 0) AS "totalAmount",
+      count(o.id) FILTER (WHERE o.status = 'paid')::integer AS "paidCount",
+      count(o.id) FILTER (WHERE o.status = 'pending')::integer AS "pendingCount",
+      count(o.id) FILTER (WHERE o.status = 'cancelled')::integer AS "cancelledCount",
+      coalesce(
+        jsonb_agg(
+          jsonb_build_object(
+            'clientName', o.client_name,
+            'serviceType', o.service_type,
+            'amount', o.amount,
+            'status', o.status,
+            'createdAt', o.created_at
+          ) ORDER BY o.created_at
+        ) FILTER (WHERE o.id IS NOT NULL),
+        '[]'::jsonb
+      ) AS orders
+    FROM profiles p
+    CROSS JOIN report_day
+    LEFT JOIN orders o ON o.created_by = p.user_id
+      AND (o.created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Paris')::date = report_day.day
+    WHERE lower(coalesce(p.role, '')) = 'model'
+    GROUP BY p.username, report_day.day
+    ORDER BY p.username
+  `);
+  return result.rows.map((row) => ({
+    modelName: row.modelName,
+    date: row.date,
+    orderCount: numberValue(row.orderCount),
+    totalAmount: numberValue(row.totalAmount),
+    paidCount: numberValue(row.paidCount),
+    pendingCount: numberValue(row.pendingCount),
+    cancelledCount: numberValue(row.cancelledCount),
+    orders: row.orders || []
+  }));
+}
+function parseOr400(res, schema, input) {
+  const result = schema.safeParse(input);
+  if (!result.success) {
+    secureJson(res).status(400).json({ error: "Invalid query parameters.", details: result.error.flatten().fieldErrors });
+    return null;
+  }
+  return result.data;
+}
+function registerChatgptReadRoutes(app2) {
+  app2.use("/api/integrations/chatgpt", (req, res, next) => {
+    if (!authorize(req, res)) return;
+    next();
+  });
+  app2.get("/api/integrations/chatgpt/commercial", async (_req, res) => {
+    secureJson(res).json(envelope("commercial", await commercialSummary()));
+  });
+  app2.get("/api/integrations/chatgpt/model-messages", async (req, res) => {
+    const query = parseOr400(res, z.object({ days: daysSchema, limit: limitSchema }), req.query);
+    if (!query) return;
+    secureJson(res).json(envelope("model-messages", await modelMessages(query.days, query.limit)));
+  });
+  app2.get("/api/integrations/chatgpt/daily-brief", async (req, res) => {
+    const query = parseOr400(res, z.object({ days: daysSchema, limit: limitSchema }), req.query);
+    if (!query) return;
+    const [commercial, messages2, modelOrdersYesterday] = await Promise.all([
+      commercialSummary(),
+      modelMessages(query.days, query.limit),
+      previousDayModelOrders()
+    ]);
+    secureJson(res).json(envelope("daily-brief", { commercial, modelOrdersYesterday, modelMessages: messages2 }));
+  });
+}
+
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/bind.js
 function bind(fn, thisArg) {
   return function wrap() {
     return fn.apply(thisArg, arguments);
   };
 }
 
-// node_modules/axios/lib/utils.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/utils.js
 var { toString } = Object.prototype;
 var { getPrototypeOf } = Object;
 var { iterator, toStringTag } = Symbol;
@@ -17658,7 +17571,7 @@ var utils_default = {
   isIterable
 };
 
-// node_modules/axios/lib/core/AxiosError.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/AxiosError.js
 var AxiosError = class _AxiosError extends Error {
   static from(error, code, config, request, response, customProps) {
     const axiosError = new _AxiosError(error.message, code || error.code, config, request, response);
@@ -17724,11 +17637,11 @@ AxiosError.ERR_NOT_SUPPORT = "ERR_NOT_SUPPORT";
 AxiosError.ERR_INVALID_URL = "ERR_INVALID_URL";
 var AxiosError_default = AxiosError;
 
-// node_modules/axios/lib/platform/node/classes/FormData.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/classes/FormData.js
 var import_form_data = __toESM(require_form_data(), 1);
 var FormData_default = import_form_data.default;
 
-// node_modules/axios/lib/helpers/toFormData.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/toFormData.js
 function isVisitable(thing) {
   return utils_default.isPlainObject(thing) || utils_default.isArray(thing);
 }
@@ -17843,7 +17756,7 @@ function toFormData(obj, formData, options) {
 }
 var toFormData_default = toFormData;
 
-// node_modules/axios/lib/helpers/AxiosURLSearchParams.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/AxiosURLSearchParams.js
 function encode(str2) {
   const charMap = {
     "!": "%21",
@@ -17876,7 +17789,7 @@ prototype.toString = function toString2(encoder) {
 };
 var AxiosURLSearchParams_default = AxiosURLSearchParams;
 
-// node_modules/axios/lib/helpers/buildURL.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/buildURL.js
 function encode2(val) {
   return encodeURIComponent(val).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+");
 }
@@ -17905,7 +17818,7 @@ function buildURL(url2, params, options) {
   return url2;
 }
 
-// node_modules/axios/lib/core/InterceptorManager.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/InterceptorManager.js
 var InterceptorManager = class {
   constructor() {
     this.handlers = [];
@@ -17970,21 +17883,21 @@ var InterceptorManager = class {
 };
 var InterceptorManager_default = InterceptorManager;
 
-// node_modules/axios/lib/defaults/transitional.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/defaults/transitional.js
 var transitional_default = {
   silentJSONParsing: true,
   forcedJSONParsing: true,
   clarifyTimeoutError: false
 };
 
-// node_modules/axios/lib/platform/node/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/index.js
 import crypto2 from "crypto";
 
-// node_modules/axios/lib/platform/node/classes/URLSearchParams.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/classes/URLSearchParams.js
 import url from "url";
 var URLSearchParams_default = url.URLSearchParams;
 
-// node_modules/axios/lib/platform/node/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/index.js
 var ALPHA = "abcdefghijklmnopqrstuvwxyz";
 var DIGIT = "0123456789";
 var ALPHABET = {
@@ -18014,7 +17927,7 @@ var node_default = {
   protocols: ["http", "https", "file", "data"]
 };
 
-// node_modules/axios/lib/platform/common/utils.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/common/utils.js
 var utils_exports = {};
 __export(utils_exports, {
   hasBrowserEnv: () => hasBrowserEnv,
@@ -18032,13 +17945,13 @@ var hasStandardBrowserWebWorkerEnv = (() => {
 })();
 var origin = hasBrowserEnv && window.location.href || "http://localhost";
 
-// node_modules/axios/lib/platform/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/index.js
 var platform_default = {
   ...utils_exports,
   ...node_default
 };
 
-// node_modules/axios/lib/helpers/toURLEncodedForm.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/toURLEncodedForm.js
 function toURLEncodedForm(data, options) {
   return toFormData_default(data, new platform_default.classes.URLSearchParams(), {
     visitor: function(value, key, path2, helpers) {
@@ -18052,7 +17965,7 @@ function toURLEncodedForm(data, options) {
   });
 }
 
-// node_modules/axios/lib/helpers/formDataToJSON.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/formDataToJSON.js
 function parsePropPath(name) {
   return utils_default.matchAll(/\w+|\[(\w*)]/g, name).map((match) => {
     return match[0] === "[]" ? "" : match[1] || match[0];
@@ -18105,7 +18018,7 @@ function formDataToJSON(formData) {
 }
 var formDataToJSON_default = formDataToJSON;
 
-// node_modules/axios/lib/defaults/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/defaults/index.js
 function stringifySafely(rawValue, parser, encoder) {
   if (utils_default.isString(rawValue)) {
     try {
@@ -18214,7 +18127,7 @@ utils_default.forEach(["delete", "get", "head", "post", "put", "patch"], (method
 });
 var defaults_default = defaults2;
 
-// node_modules/axios/lib/helpers/parseHeaders.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/parseHeaders.js
 var ignoreDuplicateOf = utils_default.toObjectSet([
   "age",
   "authorization",
@@ -18259,7 +18172,7 @@ var parseHeaders_default = (rawHeaders) => {
   return parsed;
 };
 
-// node_modules/axios/lib/core/AxiosHeaders.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/AxiosHeaders.js
 var $internals = Symbol("internals");
 function normalizeHeader(header) {
   return header && String(header).trim().toLowerCase();
@@ -18488,7 +18401,7 @@ utils_default.reduceDescriptors(AxiosHeaders.prototype, ({ value }, key) => {
 utils_default.freezeMethods(AxiosHeaders);
 var AxiosHeaders_default = AxiosHeaders;
 
-// node_modules/axios/lib/core/transformData.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/transformData.js
 function transformData(fns, response) {
   const config = this || defaults_default;
   const context = response || config;
@@ -18501,12 +18414,12 @@ function transformData(fns, response) {
   return data;
 }
 
-// node_modules/axios/lib/cancel/isCancel.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/cancel/isCancel.js
 function isCancel(value) {
   return !!(value && value.__CANCEL__);
 }
 
-// node_modules/axios/lib/cancel/CanceledError.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/cancel/CanceledError.js
 var CanceledError = class extends AxiosError_default {
   /**
    * A `CanceledError` is an object that is thrown when an operation is canceled.
@@ -18525,7 +18438,7 @@ var CanceledError = class extends AxiosError_default {
 };
 var CanceledError_default = CanceledError;
 
-// node_modules/axios/lib/core/settle.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/settle.js
 function settle(resolve, reject, response) {
   const validateStatus2 = response.config.validateStatus;
   if (!response.status || !validateStatus2 || validateStatus2(response.status)) {
@@ -18541,17 +18454,17 @@ function settle(resolve, reject, response) {
   }
 }
 
-// node_modules/axios/lib/helpers/isAbsoluteURL.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/isAbsoluteURL.js
 function isAbsoluteURL(url2) {
   return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url2);
 }
 
-// node_modules/axios/lib/helpers/combineURLs.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/combineURLs.js
 function combineURLs(baseURL, relativeURL) {
   return relativeURL ? baseURL.replace(/\/?\/$/, "") + "/" + relativeURL.replace(/^\/+/, "") : baseURL;
 }
 
-// node_modules/axios/lib/core/buildFullPath.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/buildFullPath.js
 function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls) {
   let isRelativeUrl = !isAbsoluteURL(requestedURL);
   if (baseURL && (isRelativeUrl || allowAbsoluteUrls == false)) {
@@ -18560,7 +18473,7 @@ function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls) {
   return requestedURL;
 }
 
-// node_modules/axios/lib/adapters/http.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
 var import_proxy_from_env = __toESM(require_proxy_from_env(), 1);
 var import_follow_redirects = __toESM(require_follow_redirects(), 1);
 import http from "http";
@@ -18569,16 +18482,16 @@ import http2 from "http2";
 import util2 from "util";
 import zlib from "zlib";
 
-// node_modules/axios/lib/env/data.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/env/data.js
 var VERSION = "1.13.4";
 
-// node_modules/axios/lib/helpers/parseProtocol.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/parseProtocol.js
 function parseProtocol(url2) {
   const match = /^([-+\w]{1,25})(:?\/\/|:)/.exec(url2);
   return match && match[1] || "";
 }
 
-// node_modules/axios/lib/helpers/fromDataURI.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/fromDataURI.js
 var DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
 function fromDataURI(uri, asBlob, options) {
   const _Blob = options && options.Blob || platform_default.classes.Blob;
@@ -18607,10 +18520,10 @@ function fromDataURI(uri, asBlob, options) {
   throw new AxiosError_default("Unsupported protocol " + protocol, AxiosError_default.ERR_NOT_SUPPORT);
 }
 
-// node_modules/axios/lib/adapters/http.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
 import stream3 from "stream";
 
-// node_modules/axios/lib/helpers/AxiosTransformStream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/AxiosTransformStream.js
 import stream from "stream";
 var kInternals = Symbol("internals");
 var AxiosTransformStream = class extends stream.Transform {
@@ -18725,14 +18638,14 @@ var AxiosTransformStream = class extends stream.Transform {
 };
 var AxiosTransformStream_default = AxiosTransformStream;
 
-// node_modules/axios/lib/adapters/http.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
 import { EventEmitter } from "events";
 
-// node_modules/axios/lib/helpers/formDataToStream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/formDataToStream.js
 import util from "util";
 import { Readable } from "stream";
 
-// node_modules/axios/lib/helpers/readBlob.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/readBlob.js
 var { asyncIterator } = Symbol;
 var readBlob = async function* (blob) {
   if (blob.stream) {
@@ -18747,7 +18660,7 @@ var readBlob = async function* (blob) {
 };
 var readBlob_default = readBlob;
 
-// node_modules/axios/lib/helpers/formDataToStream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/formDataToStream.js
 var BOUNDARY_ALPHABET = platform_default.ALPHABET.ALPHA_DIGIT + "-_";
 var textEncoder = typeof TextEncoder === "function" ? new TextEncoder() : new util.TextEncoder();
 var CRLF = "\r\n";
@@ -18826,7 +18739,7 @@ var formDataToStream = (form, headersHandler, options) => {
 };
 var formDataToStream_default = formDataToStream;
 
-// node_modules/axios/lib/helpers/ZlibHeaderTransformStream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/ZlibHeaderTransformStream.js
 import stream2 from "stream";
 var ZlibHeaderTransformStream = class extends stream2.Transform {
   __transform(chunk, encoding, callback) {
@@ -18848,7 +18761,7 @@ var ZlibHeaderTransformStream = class extends stream2.Transform {
 };
 var ZlibHeaderTransformStream_default = ZlibHeaderTransformStream;
 
-// node_modules/axios/lib/helpers/callbackify.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/callbackify.js
 var callbackify = (fn, reducer) => {
   return utils_default.isAsyncFn(fn) ? function(...args) {
     const cb = args.pop();
@@ -18863,7 +18776,7 @@ var callbackify = (fn, reducer) => {
 };
 var callbackify_default = callbackify;
 
-// node_modules/axios/lib/helpers/speedometer.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/speedometer.js
 function speedometer(samplesCount, min) {
   samplesCount = samplesCount || 10;
   const bytes = new Array(samplesCount);
@@ -18899,7 +18812,7 @@ function speedometer(samplesCount, min) {
 }
 var speedometer_default = speedometer;
 
-// node_modules/axios/lib/helpers/throttle.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/throttle.js
 function throttle(fn, freq) {
   let timestamp2 = 0;
   let threshold = 1e3 / freq;
@@ -18934,7 +18847,7 @@ function throttle(fn, freq) {
 }
 var throttle_default = throttle;
 
-// node_modules/axios/lib/helpers/progressEventReducer.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/progressEventReducer.js
 var progressEventReducer = (listener, isDownloadStream, freq = 3) => {
   let bytesNotified = 0;
   const _speedometer = speedometer_default(50, 250);
@@ -18969,7 +18882,7 @@ var progressEventDecorator = (total, throttled) => {
 };
 var asyncDecorator = (fn) => (...args) => utils_default.asap(() => fn(...args));
 
-// node_modules/axios/lib/helpers/estimateDataURLDecodedBytes.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/estimateDataURLDecodedBytes.js
 function estimateDataURLDecodedBytes(url2) {
   if (!url2 || typeof url2 !== "string") return 0;
   if (!url2.startsWith("data:")) return 0;
@@ -19020,7 +18933,7 @@ function estimateDataURLDecodedBytes(url2) {
   return Buffer.byteLength(body, "utf8");
 }
 
-// node_modules/axios/lib/adapters/http.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
 var zlibOptions = {
   flush: zlib.constants.Z_SYNC_FLUSH,
   finishFlush: zlib.constants.Z_SYNC_FLUSH
@@ -19057,7 +18970,7 @@ var Http2Sessions = class {
         }
       }
     }
-    const session2 = http2.connect(authority, options);
+    const session = http2.connect(authority, options);
     let removed;
     const removeSession = () => {
       if (removed) {
@@ -19066,7 +18979,7 @@ var Http2Sessions = class {
       removed = true;
       let entries = authoritySessions, len = entries.length, i = len;
       while (i--) {
-        if (entries[i][0] === session2) {
+        if (entries[i][0] === session) {
           if (len === 1) {
             delete this.sessions[authority];
           } else {
@@ -19076,12 +18989,12 @@ var Http2Sessions = class {
         }
       }
     };
-    const originalRequestFn = session2.request;
+    const originalRequestFn = session.request;
     const { sessionTimeout } = options;
     if (sessionTimeout != null) {
       let timer;
       let streamsCount = 0;
-      session2.request = function() {
+      session.request = function() {
         const stream4 = originalRequestFn.apply(this, arguments);
         streamsCount++;
         if (timer) {
@@ -19099,13 +19012,13 @@ var Http2Sessions = class {
         return stream4;
       };
     }
-    session2.once("close", removeSession);
+    session.once("close", removeSession);
     let entry = [
-      session2,
+      session,
       options
     ];
     authoritySessions ? authoritySessions.push(entry) : authoritySessions = this.sessions[authority] = [entry];
-    return session2;
+    return session;
   }
 };
 var http2Sessions = new Http2Sessions();
@@ -19188,7 +19101,7 @@ var http2Transport = {
   request(options, cb) {
     const authority = options.protocol + "//" + options.hostname + ":" + (options.port || (options.protocol === "https:" ? 443 : 80));
     const { http2Options, headers } = options;
-    const session2 = http2Sessions.getSession(authority, http2Options);
+    const session = http2Sessions.getSession(authority, http2Options);
     const {
       HTTP2_HEADER_SCHEME,
       HTTP2_HEADER_METHOD,
@@ -19203,7 +19116,7 @@ var http2Transport = {
     utils_default.forEach(headers, (header, name) => {
       name.charAt(0) !== ":" && (http2Headers[name] = header);
     });
-    const req = session2.request(http2Headers);
+    const req = session.request(http2Headers);
     req.once("response", (responseHeaders) => {
       const response = req;
       responseHeaders = Object.assign({}, responseHeaders);
@@ -19665,7 +19578,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
   });
 };
 
-// node_modules/axios/lib/helpers/isURLSameOrigin.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/isURLSameOrigin.js
 var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PURE__ */ ((origin2, isMSIE) => (url2) => {
   url2 = new URL(url2, platform_default.origin);
   return origin2.protocol === url2.protocol && origin2.host === url2.host && (isMSIE || origin2.port === url2.port);
@@ -19674,7 +19587,7 @@ var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PUR
   platform_default.navigator && /(msie|trident)/i.test(platform_default.navigator.userAgent)
 ) : () => true;
 
-// node_modules/axios/lib/helpers/cookies.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/cookies.js
 var cookies_default = platform_default.hasStandardBrowserEnv ? (
   // Standard browser envs support document.cookie
   {
@@ -19720,7 +19633,7 @@ var cookies_default = platform_default.hasStandardBrowserEnv ? (
   }
 );
 
-// node_modules/axios/lib/core/mergeConfig.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/mergeConfig.js
 var headersToObject = (thing) => thing instanceof AxiosHeaders_default ? { ...thing } : thing;
 function mergeConfig(config1, config2) {
   config2 = config2 || {};
@@ -19800,7 +19713,7 @@ function mergeConfig(config1, config2) {
   return config;
 }
 
-// node_modules/axios/lib/helpers/resolveConfig.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/resolveConfig.js
 var resolveConfig_default = (config) => {
   const newConfig = mergeConfig({}, config);
   let { data, withXSRFToken, xsrfHeaderName, xsrfCookieName, headers, auth } = newConfig;
@@ -19837,7 +19750,7 @@ var resolveConfig_default = (config) => {
   return newConfig;
 };
 
-// node_modules/axios/lib/adapters/xhr.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/xhr.js
 var isXHRAdapterSupported = typeof XMLHttpRequest !== "undefined";
 var xhr_default = isXHRAdapterSupported && function(config) {
   return new Promise(function dispatchXhrRequest(resolve, reject) {
@@ -19967,7 +19880,7 @@ var xhr_default = isXHRAdapterSupported && function(config) {
   });
 };
 
-// node_modules/axios/lib/helpers/composeSignals.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/composeSignals.js
 var composeSignals = (signals, timeout) => {
   const { length } = signals = signals ? signals.filter(Boolean) : [];
   if (timeout || length) {
@@ -20003,7 +19916,7 @@ var composeSignals = (signals, timeout) => {
 };
 var composeSignals_default = composeSignals;
 
-// node_modules/axios/lib/helpers/trackStream.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/trackStream.js
 var streamChunk = function* (chunk, chunkSize) {
   let len = chunk.byteLength;
   if (!chunkSize || len < chunkSize) {
@@ -20080,7 +19993,7 @@ var trackStream = (stream4, chunkSize, onProgress, onFinish) => {
   });
 };
 
-// node_modules/axios/lib/adapters/fetch.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/fetch.js
 var DEFAULT_CHUNK_SIZE = 64 * 1024;
 var { isFunction: isFunction2 } = utils_default;
 var globalFetchAPI = (({ Request, Response: Response3 }) => ({
@@ -20289,7 +20202,7 @@ var getFetch = (config) => {
 };
 var adapter = getFetch();
 
-// node_modules/axios/lib/adapters/adapters.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/adapters.js
 var knownAdapters = {
   http: http_default,
   xhr: xhr_default,
@@ -20354,7 +20267,7 @@ var adapters_default = {
   adapters: knownAdapters
 };
 
-// node_modules/axios/lib/core/dispatchRequest.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/dispatchRequest.js
 function throwIfCancellationRequested(config) {
   if (config.cancelToken) {
     config.cancelToken.throwIfRequested();
@@ -20399,7 +20312,7 @@ function dispatchRequest(config) {
   });
 }
 
-// node_modules/axios/lib/helpers/validator.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/validator.js
 var validators = {};
 ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i) => {
   validators[type] = function validator(thing) {
@@ -20408,8 +20321,8 @@ var validators = {};
 });
 var deprecatedWarnings = {};
 validators.transitional = function transitional(validator, version, message) {
-  function formatMessage(opt, desc3) {
-    return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc3 + (message ? ". " + message : "");
+  function formatMessage(opt, desc4) {
+    return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc4 + (message ? ". " + message : "");
   }
   return (value, opt, opts) => {
     if (validator === false) {
@@ -20463,7 +20376,7 @@ var validator_default = {
   validators
 };
 
-// node_modules/axios/lib/core/Axios.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/Axios.js
 var validators2 = validator_default.validators;
 var Axios = class {
   constructor(instanceConfig) {
@@ -20635,7 +20548,7 @@ utils_default.forEach(["post", "put", "patch"], function forEachMethodWithData(m
 });
 var Axios_default = Axios;
 
-// node_modules/axios/lib/cancel/CancelToken.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/cancel/CancelToken.js
 var CancelToken = class _CancelToken {
   constructor(executor) {
     if (typeof executor !== "function") {
@@ -20733,19 +20646,19 @@ var CancelToken = class _CancelToken {
 };
 var CancelToken_default = CancelToken;
 
-// node_modules/axios/lib/helpers/spread.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/spread.js
 function spread(callback) {
   return function wrap(arr) {
     return callback.apply(null, arr);
   };
 }
 
-// node_modules/axios/lib/helpers/isAxiosError.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/isAxiosError.js
 function isAxiosError(payload) {
   return utils_default.isObject(payload) && payload.isAxiosError === true;
 }
 
-// node_modules/axios/lib/helpers/HttpStatusCode.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/HttpStatusCode.js
 var HttpStatusCode = {
   Continue: 100,
   SwitchingProtocols: 101,
@@ -20822,7 +20735,7 @@ Object.entries(HttpStatusCode).forEach(([key, value]) => {
 });
 var HttpStatusCode_default = HttpStatusCode;
 
-// node_modules/axios/lib/axios.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/axios.js
 function createInstance(defaultConfig) {
   const context = new Axios_default(defaultConfig);
   const instance = bind(Axios_default.prototype.request, context);
@@ -20855,7 +20768,7 @@ axios.HttpStatusCode = HttpStatusCode_default;
 axios.default = axios;
 var axios_default = axios;
 
-// node_modules/axios/index.js
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/index.js
 var {
   Axios: Axios2,
   AxiosError: AxiosError2,
@@ -20876,14 +20789,14 @@ var {
 } = axios_default;
 
 // server/routes.ts
-import { desc as desc2, gte, eq as eq3, ne as ne2, sql, and } from "drizzle-orm";
+import { desc as desc3, gte, eq as eq3, ne as ne2 } from "drizzle-orm";
 
 // server/storage.ts
-import { eq as eq2, desc, ne } from "drizzle-orm";
+import { eq as eq2, desc as desc2, ne } from "drizzle-orm";
 var DatabaseStorage = class {
   // Profiles
   async getProfile(id) {
-    const [profile] = await db.select().from(profiles).where(eq2(profiles.id, parseInt(id)));
+    const [profile] = await db.select().from(profiles).where(eq2(profiles.id, id));
     return profile;
   }
   async createProfile(profile) {
@@ -20891,7 +20804,7 @@ var DatabaseStorage = class {
     return newProfile;
   }
   async updateProfile(id, updates) {
-    const [updated] = await db.update(profiles).set(updates).where(eq2(profiles.id, parseInt(id))).returning();
+    const [updated] = await db.update(profiles).set(updates).where(eq2(profiles.id, id)).returning();
     return updated;
   }
   // Models
@@ -20918,7 +20831,7 @@ var DatabaseStorage = class {
     return await db.select().from(tasks);
   }
   async getRecentTasks(limit2) {
-    return await db.select().from(tasks).where(ne(tasks.isDone, true)).orderBy(desc(tasks.createdAt)).limit(limit2);
+    return await db.select().from(tasks).where(ne(tasks.isDone, true)).orderBy(desc2(tasks.createdAt)).limit(limit2);
   }
   async updateTaskStatus(id, status) {
     const isDone = status === "completed";
@@ -20942,10 +20855,10 @@ var DatabaseStorage = class {
   }
   // Orders
   async getRecentOrders(limit2) {
-    return await db.select().from(orders).orderBy(desc(orders.createdAt)).limit(limit2);
+    return await db.select().from(orders).orderBy(desc2(orders.createdAt)).limit(limit2);
   }
   async getAllOrders() {
-    return await db.select().from(orders).orderBy(desc(orders.createdAt));
+    return await db.select().from(orders).orderBy(desc2(orders.createdAt));
   }
   async createOrder(order) {
     const [newOrder] = await db.insert(orders).values(order).returning();
@@ -20961,7 +20874,7 @@ var DatabaseStorage = class {
 };
 var storage = new DatabaseStorage();
 
-// node_modules/openai/internal/tslib.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/tslib.mjs
 function __classPrivateFieldSet(receiver, state, value, kind, f) {
   if (kind === "m")
     throw new TypeError("Private method is not writable");
@@ -20979,7 +20892,7 @@ function __classPrivateFieldGet(receiver, state, kind, f) {
   return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
 }
 
-// node_modules/openai/internal/utils/uuid.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/uuid.mjs
 var uuid4 = function() {
   const { crypto: crypto3 } = globalThis;
   if (crypto3?.randomUUID) {
@@ -20991,7 +20904,7 @@ var uuid4 = function() {
   return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ randomByte() & 15 >> +c / 4).toString(16));
 };
 
-// node_modules/openai/internal/errors.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/errors.mjs
 function isAbortError(err) {
   return typeof err === "object" && err !== null && // Spec-compliant fetch implementations
   ("name" in err && err.name === "AbortError" || // Expo fetch
@@ -21022,7 +20935,7 @@ var castToError = (err) => {
   return new Error(err);
 };
 
-// node_modules/openai/core/error.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/error.mjs
 var OpenAIError = class extends Error {
 };
 var APIError = class _APIError extends OpenAIError {
@@ -21131,7 +21044,7 @@ var InvalidWebhookSignatureError = class extends Error {
   }
 };
 
-// node_modules/openai/internal/utils/values.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/values.mjs
 var startsWithSchemeRegexp = /^[a-z][a-z0-9+.-]*:/i;
 var isAbsoluteURL2 = (url2) => {
   return startsWithSchemeRegexp.test(url2);
@@ -21174,13 +21087,13 @@ var safeJSON = (text2) => {
   }
 };
 
-// node_modules/openai/internal/utils/sleep.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/sleep.mjs
 var sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// node_modules/openai/version.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/version.mjs
 var VERSION3 = "6.17.0";
 
-// node_modules/openai/internal/detect-platform.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/detect-platform.mjs
 var isRunningInBrowser = () => {
   return (
     // @ts-ignore
@@ -21314,7 +21227,7 @@ var getPlatformHeaders = () => {
   return _platformHeaders ?? (_platformHeaders = getPlatformProperties());
 };
 
-// node_modules/openai/internal/shims.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/shims.mjs
 function getDefaultFetch() {
   if (typeof fetch !== "undefined") {
     return fetch;
@@ -21386,7 +21299,7 @@ async function CancelReadableStream(stream4) {
   await cancelPromise;
 }
 
-// node_modules/openai/internal/request-options.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/request-options.mjs
 var FallbackEncoder = ({ headers, body }) => {
   return {
     bodyHeaders: {
@@ -21396,7 +21309,7 @@ var FallbackEncoder = ({ headers, body }) => {
   };
 };
 
-// node_modules/openai/internal/qs/formats.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/qs/formats.mjs
 var default_format = "RFC3986";
 var default_formatter = (v) => String(v);
 var formatters = {
@@ -21405,7 +21318,7 @@ var formatters = {
 };
 var RFC1738 = "RFC1738";
 
-// node_modules/openai/internal/qs/utils.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/qs/utils.mjs
 var has = (obj, key) => (has = Object.hasOwn ?? Function.prototype.call.bind(Object.prototype.hasOwnProperty), has(obj, key));
 var hex_table = /* @__PURE__ */ (() => {
   const array = [];
@@ -21484,7 +21397,7 @@ function maybe_map(val, fn) {
   return fn(val);
 }
 
-// node_modules/openai/internal/qs/stringify.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/qs/stringify.mjs
 var array_prefix_generators = {
   brackets(prefix) {
     return String(prefix) + "[]";
@@ -21762,7 +21675,7 @@ function stringify(object, opts = {}) {
   return joined.length > 0 ? prefix + joined : "";
 }
 
-// node_modules/openai/internal/utils/bytes.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/bytes.mjs
 function concatBytes(buffers) {
   let length = 0;
   for (const buffer of buffers) {
@@ -21787,7 +21700,7 @@ function decodeUTF8(bytes) {
   return (decodeUTF8_ ?? (decoder = new globalThis.TextDecoder(), decodeUTF8_ = decoder.decode.bind(decoder)))(bytes);
 }
 
-// node_modules/openai/internal/decoders/line.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/decoders/line.mjs
 var _LineDecoder_buffer;
 var _LineDecoder_carriageReturnIndex;
 var LineDecoder = class {
@@ -21864,7 +21777,7 @@ function findDoubleNewlineIndex(buffer) {
   return -1;
 }
 
-// node_modules/openai/internal/utils/log.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/log.mjs
 var levelNumbers = {
   off: 0,
   error: 200,
@@ -21937,7 +21850,7 @@ var formatRequestDetails = (details) => {
   return details;
 };
 
-// node_modules/openai/core/streaming.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/streaming.mjs
 var _Stream_client;
 var Stream = class _Stream {
   constructor(iterator2, controller, client) {
@@ -22195,7 +22108,7 @@ function partition(str2, delimiter) {
   return [str2, "", ""];
 }
 
-// node_modules/openai/internal/parse.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/parse.mjs
 async function defaultParseResponse(client, props) {
   const { response, requestLogID, retryOfRequestLogID, startTime } = props;
   const body = await (async () => {
@@ -22241,7 +22154,7 @@ function addRequestID(value, response) {
   });
 }
 
-// node_modules/openai/core/api-promise.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/api-promise.mjs
 var _APIPromise_client;
 var APIPromise = class _APIPromise extends Promise {
   constructor(client, responsePromise, parseResponse2 = defaultParseResponse) {
@@ -22304,7 +22217,7 @@ var APIPromise = class _APIPromise extends Promise {
 };
 _APIPromise_client = /* @__PURE__ */ new WeakMap();
 
-// node_modules/openai/core/pagination.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/pagination.mjs
 var _AbstractPage_client;
 var AbstractPage = class {
   constructor(client, response, body, options) {
@@ -22435,7 +22348,7 @@ var ConversationCursorPage = class extends AbstractPage {
   }
 };
 
-// node_modules/openai/internal/uploads.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/uploads.mjs
 var checkFileSupport = () => {
   if (typeof File === "undefined") {
     const { process: process2 } = globalThis;
@@ -22526,7 +22439,7 @@ var addFormValue = async (form, key, value) => {
   }
 };
 
-// node_modules/openai/internal/to-file.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/to-file.mjs
 var isBlobLike = (value) => value != null && typeof value === "object" && typeof value.size === "number" && typeof value.type === "string" && typeof value.text === "function" && typeof value.slice === "function" && typeof value.arrayBuffer === "function";
 var isFileLike = (value) => value != null && typeof value === "object" && typeof value.name === "string" && typeof value.lastModified === "number" && isBlobLike(value);
 var isResponseLike = (value) => value != null && typeof value === "object" && typeof value.url === "string" && typeof value.blob === "function";
@@ -22578,14 +22491,14 @@ function propsForError(value) {
   return `; props: [${props.map((p) => `"${p}"`).join(", ")}]`;
 }
 
-// node_modules/openai/core/resource.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/resource.mjs
 var APIResource = class {
   constructor(client) {
     this._client = client;
   }
 };
 
-// node_modules/openai/internal/utils/path.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/path.mjs
 function encodeURIPath(str2) {
   return str2.replace(/[^A-Za-z0-9\-._~!$&'()*+,;=:@]+/g, encodeURIComponent);
 }
@@ -22640,7 +22553,7 @@ ${underline}`);
 };
 var path = /* @__PURE__ */ createPathTagFunction(encodeURIPath);
 
-// node_modules/openai/resources/chat/completions/messages.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/chat/completions/messages.mjs
 var Messages = class extends APIResource {
   /**
    * Get the messages in a stored chat completion. Only Chat Completions that have
@@ -22661,7 +22574,7 @@ var Messages = class extends APIResource {
   }
 };
 
-// node_modules/openai/lib/parser.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/parser.mjs
 function isChatCompletionFunctionTool(tool) {
   return tool !== void 0 && "function" in tool && tool.function !== void 0;
 }
@@ -22768,7 +22681,7 @@ function validateInputTools(tools) {
   }
 }
 
-// node_modules/openai/lib/chatCompletionUtils.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/chatCompletionUtils.mjs
 var isAssistantMessage = (message) => {
   return message?.role === "assistant";
 };
@@ -22776,7 +22689,7 @@ var isToolMessage = (message) => {
   return message?.role === "tool";
 };
 
-// node_modules/openai/lib/EventStream.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/EventStream.mjs
 var _EventStream_instances;
 var _EventStream_connectedPromise;
 var _EventStream_resolveConnectedPromise;
@@ -22965,12 +22878,12 @@ _EventStream_connectedPromise = /* @__PURE__ */ new WeakMap(), _EventStream_reso
   return this._emit("error", new OpenAIError(String(error)));
 };
 
-// node_modules/openai/lib/RunnableFunction.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/RunnableFunction.mjs
 function isRunnableFunctionWithParse(fn) {
   return typeof fn.parse === "function";
 }
 
-// node_modules/openai/lib/AbstractChatCompletionRunner.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/AbstractChatCompletionRunner.mjs
 var _AbstractChatCompletionRunner_instances;
 var _AbstractChatCompletionRunner_getFinalContent;
 var _AbstractChatCompletionRunner_getFinalMessage;
@@ -23240,7 +23153,7 @@ _AbstractChatCompletionRunner_instances = /* @__PURE__ */ new WeakSet(), _Abstra
   return typeof rawContent === "string" ? rawContent : rawContent === void 0 ? "undefined" : JSON.stringify(rawContent);
 };
 
-// node_modules/openai/lib/ChatCompletionRunner.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ChatCompletionRunner.mjs
 var ChatCompletionRunner = class _ChatCompletionRunner extends AbstractChatCompletionRunner {
   static runTools(client, params, options) {
     const runner = new _ChatCompletionRunner();
@@ -23259,7 +23172,7 @@ var ChatCompletionRunner = class _ChatCompletionRunner extends AbstractChatCompl
   }
 };
 
-// node_modules/openai/_vendor/partial-json-parser/parser.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/_vendor/partial-json-parser/parser.mjs
 var STR = 1;
 var NUM = 2;
 var ARR = 4;
@@ -23471,7 +23384,7 @@ var _parseJSON = (jsonString, allow) => {
 };
 var partialParse = (input) => parseJSON(input, Allow.ALL ^ Allow.NUM);
 
-// node_modules/openai/lib/ChatCompletionStream.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ChatCompletionStream.mjs
 var _ChatCompletionStream_instances;
 var _ChatCompletionStream_params;
 var _ChatCompletionStream_choiceEventStates;
@@ -23951,7 +23864,7 @@ function assertIsEmpty(obj) {
 function assertNever(_x) {
 }
 
-// node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
 var ChatCompletionStreamingRunner = class _ChatCompletionStreamingRunner extends ChatCompletionStream {
   static fromReadableStream(stream4) {
     const runner = new _ChatCompletionStreamingRunner(null);
@@ -23972,7 +23885,7 @@ var ChatCompletionStreamingRunner = class _ChatCompletionStreamingRunner extends
   }
 };
 
-// node_modules/openai/resources/chat/completions/completions.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/chat/completions/completions.mjs
 var Completions = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24063,7 +23976,7 @@ var Completions = class extends APIResource {
 };
 Completions.Messages = Messages;
 
-// node_modules/openai/resources/chat/chat.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/chat/chat.mjs
 var Chat = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24072,7 +23985,7 @@ var Chat = class extends APIResource {
 };
 Chat.Completions = Completions;
 
-// node_modules/openai/internal/headers.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/headers.mjs
 var brand_privateNullableHeaders = /* @__PURE__ */ Symbol("brand.privateNullableHeaders");
 function* iterateHeaders(headers) {
   if (!headers)
@@ -24135,7 +24048,7 @@ var buildHeaders = (newHeaders) => {
   return { [brand_privateNullableHeaders]: true, values: targetHeaders, nulls: nullHeaders };
 };
 
-// node_modules/openai/resources/audio/speech.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/speech.mjs
 var Speech = class extends APIResource {
   /**
    * Generates audio from the input text.
@@ -24162,7 +24075,7 @@ var Speech = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/audio/transcriptions.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/transcriptions.mjs
 var Transcriptions = class extends APIResource {
   create(body, options) {
     return this._client.post("/audio/transcriptions", multipartFormRequestOptions({
@@ -24174,14 +24087,14 @@ var Transcriptions = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/audio/translations.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/translations.mjs
 var Translations = class extends APIResource {
   create(body, options) {
     return this._client.post("/audio/translations", multipartFormRequestOptions({ body, ...options, __metadata: { model: body.model } }, this._client));
   }
 };
 
-// node_modules/openai/resources/audio/audio.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/audio.mjs
 var Audio = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24194,7 +24107,7 @@ Audio.Transcriptions = Transcriptions;
 Audio.Translations = Translations;
 Audio.Speech = Speech;
 
-// node_modules/openai/resources/batches.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/batches.mjs
 var Batches = class extends APIResource {
   /**
    * Creates and executes a batch from an uploaded file of requests
@@ -24224,7 +24137,7 @@ var Batches = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/beta/assistants.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/assistants.mjs
 var Assistants = class extends APIResource {
   /**
    * Create an assistant with a model and instructions.
@@ -24286,7 +24199,7 @@ var Assistants = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/beta/realtime/sessions.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/realtime/sessions.mjs
 var Sessions = class extends APIResource {
   /**
    * Create an ephemeral API token for use in client-side applications with the
@@ -24312,7 +24225,7 @@ var Sessions = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
 var TranscriptionSessions = class extends APIResource {
   /**
    * Create an ephemeral API token for use in client-side applications with the
@@ -24338,7 +24251,7 @@ var TranscriptionSessions = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/beta/realtime/realtime.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/realtime/realtime.mjs
 var Realtime = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24349,7 +24262,7 @@ var Realtime = class extends APIResource {
 Realtime.Sessions = Sessions;
 Realtime.TranscriptionSessions = TranscriptionSessions;
 
-// node_modules/openai/resources/beta/chatkit/sessions.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/chatkit/sessions.mjs
 var Sessions2 = class extends APIResource {
   /**
    * Create a ChatKit session
@@ -24387,7 +24300,7 @@ var Sessions2 = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/beta/chatkit/threads.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/chatkit/threads.mjs
 var Threads = class extends APIResource {
   /**
    * Retrieve a ChatKit thread
@@ -24456,7 +24369,7 @@ var Threads = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/beta/chatkit/chatkit.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/chatkit/chatkit.mjs
 var ChatKit = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24467,7 +24380,7 @@ var ChatKit = class extends APIResource {
 ChatKit.Sessions = Sessions2;
 ChatKit.Threads = Threads;
 
-// node_modules/openai/resources/beta/threads/messages.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/messages.mjs
 var Messages2 = class extends APIResource {
   /**
    * Create a message.
@@ -24532,7 +24445,7 @@ var Messages2 = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/beta/threads/runs/steps.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/runs/steps.mjs
 var Steps = class extends APIResource {
   /**
    * Retrieves a run step.
@@ -24562,7 +24475,7 @@ var Steps = class extends APIResource {
   }
 };
 
-// node_modules/openai/internal/utils/base64.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/base64.mjs
 var toFloat32Array = (base64Str) => {
   if (typeof Buffer !== "undefined") {
     const buf = Buffer.from(base64Str, "base64");
@@ -24578,7 +24491,7 @@ var toFloat32Array = (base64Str) => {
   }
 };
 
-// node_modules/openai/internal/utils/env.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/env.mjs
 var readEnv = (env) => {
   if (typeof globalThis.process !== "undefined") {
     return globalThis.process.env?.[env]?.trim() ?? void 0;
@@ -24589,7 +24502,7 @@ var readEnv = (env) => {
   return void 0;
 };
 
-// node_modules/openai/lib/AssistantStream.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/AssistantStream.mjs
 var _AssistantStream_instances;
 var _a;
 var _AssistantStream_events;
@@ -25128,7 +25041,7 @@ _a = AssistantStream, _AssistantStream_addEvent = function _AssistantStream_addE
 function assertNever2(_x) {
 }
 
-// node_modules/openai/resources/beta/threads/runs/runs.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/runs/runs.mjs
 var Runs = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25293,7 +25206,7 @@ var Runs = class extends APIResource {
 };
 Runs.Steps = Steps;
 
-// node_modules/openai/resources/beta/threads/threads.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/threads.mjs
 var Threads2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25373,7 +25286,7 @@ var Threads2 = class extends APIResource {
 Threads2.Runs = Runs;
 Threads2.Messages = Messages2;
 
-// node_modules/openai/resources/beta/beta.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/beta.mjs
 var Beta = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25388,14 +25301,14 @@ Beta.ChatKit = ChatKit;
 Beta.Assistants = Assistants;
 Beta.Threads = Threads2;
 
-// node_modules/openai/resources/completions.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/completions.mjs
 var Completions2 = class extends APIResource {
   create(body, options) {
     return this._client.post("/completions", { body, ...options, stream: body.stream ?? false });
   }
 };
 
-// node_modules/openai/resources/containers/files/content.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/containers/files/content.mjs
 var Content = class extends APIResource {
   /**
    * Retrieve Container File Content
@@ -25410,7 +25323,7 @@ var Content = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/containers/files/files.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/containers/files/files.mjs
 var Files = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25454,7 +25367,7 @@ var Files = class extends APIResource {
 };
 Files.Content = Content;
 
-// node_modules/openai/resources/containers/containers.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/containers/containers.mjs
 var Containers = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25490,7 +25403,7 @@ var Containers = class extends APIResource {
 };
 Containers.Files = Files;
 
-// node_modules/openai/resources/conversations/items.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/conversations/items.mjs
 var Items = class extends APIResource {
   /**
    * Create items in a conversation with the given ID.
@@ -25525,7 +25438,7 @@ var Items = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/conversations/conversations.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/conversations/conversations.mjs
 var Conversations = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25558,7 +25471,7 @@ var Conversations = class extends APIResource {
 };
 Conversations.Items = Items;
 
-// node_modules/openai/resources/embeddings.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/embeddings.mjs
 var Embeddings = class extends APIResource {
   /**
    * Creates an embedding vector representing the input text.
@@ -25601,7 +25514,7 @@ var Embeddings = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/evals/runs/output-items.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/evals/runs/output-items.mjs
 var OutputItems = class extends APIResource {
   /**
    * Get an evaluation run output item by ID.
@@ -25619,7 +25532,7 @@ var OutputItems = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/evals/runs/runs.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/evals/runs/runs.mjs
 var Runs2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25666,7 +25579,7 @@ var Runs2 = class extends APIResource {
 };
 Runs2.OutputItems = OutputItems;
 
-// node_modules/openai/resources/evals/evals.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/evals/evals.mjs
 var Evals = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25710,7 +25623,7 @@ var Evals = class extends APIResource {
 };
 Evals.Runs = Runs2;
 
-// node_modules/openai/resources/files.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/files.mjs
 var Files2 = class extends APIResource {
   /**
    * Upload a file that can be used across various endpoints. Individual files can be
@@ -25785,11 +25698,11 @@ var Files2 = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/fine-tuning/methods.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/methods.mjs
 var Methods = class extends APIResource {
 };
 
-// node_modules/openai/resources/fine-tuning/alpha/graders.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/alpha/graders.mjs
 var Graders = class extends APIResource {
   /**
    * Run a grader.
@@ -25833,7 +25746,7 @@ var Graders = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
 var Alpha = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25842,7 +25755,7 @@ var Alpha = class extends APIResource {
 };
 Alpha.Graders = Graders;
 
-// node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
 var Permissions = class extends APIResource {
   /**
    * **NOTE:** Calling this endpoint requires an [admin API key](../admin-api-keys).
@@ -25908,7 +25821,7 @@ var Permissions = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
 var Checkpoints = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25917,7 +25830,7 @@ var Checkpoints = class extends APIResource {
 };
 Checkpoints.Permissions = Permissions;
 
-// node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
 var Checkpoints2 = class extends APIResource {
   /**
    * List checkpoints for a fine-tuning job.
@@ -25937,7 +25850,7 @@ var Checkpoints2 = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
 var Jobs = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26050,7 +25963,7 @@ var Jobs = class extends APIResource {
 };
 Jobs.Checkpoints = Checkpoints2;
 
-// node_modules/openai/resources/fine-tuning/fine-tuning.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/fine-tuning.mjs
 var FineTuning = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26065,11 +25978,11 @@ FineTuning.Jobs = Jobs;
 FineTuning.Checkpoints = Checkpoints;
 FineTuning.Alpha = Alpha;
 
-// node_modules/openai/resources/graders/grader-models.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/graders/grader-models.mjs
 var GraderModels = class extends APIResource {
 };
 
-// node_modules/openai/resources/graders/graders.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/graders/graders.mjs
 var Graders2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26078,7 +25991,7 @@ var Graders2 = class extends APIResource {
 };
 Graders2.GraderModels = GraderModels;
 
-// node_modules/openai/resources/images.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/images.mjs
 var Images = class extends APIResource {
   /**
    * Creates a variation of a given image. This endpoint only supports `dall-e-2`.
@@ -26101,7 +26014,7 @@ var Images = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/models.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/models.mjs
 var Models = class extends APIResource {
   /**
    * Retrieves a model instance, providing basic information about the model such as
@@ -26126,7 +26039,7 @@ var Models = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/moderations.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/moderations.mjs
 var Moderations = class extends APIResource {
   /**
    * Classifies if text and/or image inputs are potentially harmful. Learn more in
@@ -26137,7 +26050,7 @@ var Moderations = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/realtime/calls.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/realtime/calls.mjs
 var Calls = class extends APIResource {
   /**
    * Accept an incoming SIP call and configure the realtime session that will handle
@@ -26205,7 +26118,7 @@ var Calls = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/realtime/client-secrets.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/realtime/client-secrets.mjs
 var ClientSecrets = class extends APIResource {
   /**
    * Create a Realtime client secret with an associated session configuration.
@@ -26221,7 +26134,7 @@ var ClientSecrets = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/realtime/realtime.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/realtime/realtime.mjs
 var Realtime2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26232,7 +26145,7 @@ var Realtime2 = class extends APIResource {
 Realtime2.ClientSecrets = ClientSecrets;
 Realtime2.Calls = Calls;
 
-// node_modules/openai/lib/ResponsesParser.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ResponsesParser.mjs
 function maybeParseResponse(response, params) {
   if (!params || !hasAutoParseableInput2(params)) {
     return {
@@ -26353,7 +26266,7 @@ function addOutputText(rsp) {
   rsp.output_text = texts.join("");
 }
 
-// node_modules/openai/lib/responses/ResponseStream.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/responses/ResponseStream.mjs
 var _ResponseStream_instances;
 var _ResponseStream_params;
 var _ResponseStream_currentResponseSnapshot;
@@ -26615,7 +26528,7 @@ function finalizeResponse(snapshot, params) {
   return maybeParseResponse(snapshot, params);
 }
 
-// node_modules/openai/resources/responses/input-items.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/responses/input-items.mjs
 var InputItems = class extends APIResource {
   /**
    * Returns a list of input items for a given response.
@@ -26635,7 +26548,7 @@ var InputItems = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/responses/input-tokens.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/responses/input-tokens.mjs
 var InputTokens = class extends APIResource {
   /**
    * Get input token counts
@@ -26650,7 +26563,7 @@ var InputTokens = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/responses/responses.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/responses/responses.mjs
 var Responses = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26734,7 +26647,7 @@ var Responses = class extends APIResource {
 Responses.InputItems = InputItems;
 Responses.InputTokens = InputTokens;
 
-// node_modules/openai/resources/uploads/parts.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/uploads/parts.mjs
 var Parts = class extends APIResource {
   /**
    * Adds a
@@ -26754,7 +26667,7 @@ var Parts = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/uploads/uploads.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/uploads/uploads.mjs
 var Uploads = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26811,7 +26724,7 @@ var Uploads = class extends APIResource {
 };
 Uploads.Parts = Parts;
 
-// node_modules/openai/lib/Util.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/Util.mjs
 var allSettledWithThrow = async (promises) => {
   const results = await Promise.allSettled(promises);
   const rejected = results.filter((result) => result.status === "rejected");
@@ -26830,7 +26743,7 @@ var allSettledWithThrow = async (promises) => {
   return values;
 };
 
-// node_modules/openai/resources/vector-stores/file-batches.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/vector-stores/file-batches.mjs
 var FileBatches = class extends APIResource {
   /**
    * Create a vector store file batch.
@@ -26947,7 +26860,7 @@ var FileBatches = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/vector-stores/files.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/vector-stores/files.mjs
 var Files3 = class extends APIResource {
   /**
    * Create a vector store file by attaching a
@@ -27079,7 +26992,7 @@ var Files3 = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/vector-stores/vector-stores.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/vector-stores/vector-stores.mjs
 var VectorStores = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -27150,7 +27063,7 @@ var VectorStores = class extends APIResource {
 VectorStores.Files = Files3;
 VectorStores.FileBatches = FileBatches;
 
-// node_modules/openai/resources/videos.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/videos.mjs
 var Videos = class extends APIResource {
   /**
    * Create a video
@@ -27195,7 +27108,7 @@ var Videos = class extends APIResource {
   }
 };
 
-// node_modules/openai/resources/webhooks.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/webhooks.mjs
 var _Webhooks_instances;
 var _Webhooks_validateSecret;
 var _Webhooks_getRequiredHeader;
@@ -27274,7 +27187,7 @@ _Webhooks_instances = /* @__PURE__ */ new WeakSet(), _Webhooks_validateSecret = 
   return value;
 };
 
-// node_modules/openai/client.mjs
+// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/client.mjs
 var _OpenAI_instances;
 var _a2;
 var _OpenAI_encoder;
@@ -27749,88 +27662,11 @@ OpenAI.Containers = Containers;
 OpenAI.Videos = Videos;
 
 // server/routes.ts
-import { z } from "zod";
-var XP_PER_LEAD = 150;
-var XP_PER_PRESENCE = 1;
-var XP_PER_ORDER_CREATE = 75;
-var XP_PER_ORDER_PAID = 75;
-var XP_LOGIN_BONUS = 50;
-var NIGHT_OWL_BONUS = 50;
-function calculateLevel(xp) {
-  return Math.floor(xp / 100) + 1;
-}
-function isNightOwlTime(date) {
-  const checkDate = date || /* @__PURE__ */ new Date();
-  const hour = checkDate.getHours();
-  return hour >= 0 && hour < 6;
-}
-async function awardXP(userId, xpAmount, actionType, description) {
-  const profile = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, userId)).limit(1);
-  if (!profile.length) return null;
-  const newXpTotal = (profile[0].xpTotal || 0) + xpAmount;
-  const newLevel = calculateLevel(newXpTotal);
-  const oldLevel = profile[0].level;
-  await db.update(gamificationProfiles).set({
-    xpTotal: newXpTotal,
-    level: newLevel,
-    updatedAt: /* @__PURE__ */ new Date()
-  }).where(eq3(gamificationProfiles.userId, userId));
-  await db.insert(xpActivityLog).values({
-    userId,
-    actionType,
-    xpGained: xpAmount,
-    description
-  });
-  return { newXpTotal, newLevel, leveledUp: newLevel > oldLevel };
-}
 async function registerRoutes(_httpServer, app2) {
-  app2.post("/api/dev/reset-season", async (req, res) => {
-    try {
-      const { userId, username } = req.body;
-      console.log("[RESET] Tentative par:", userId, username);
-      let isAdmin = false;
-      if (username) {
-        const result = await db.execute(
-          sql`SELECT role FROM profiles WHERE username = ${username} LIMIT 1`
-        );
-        if (result.rows?.length && result.rows[0].role === "admin") {
-          isAdmin = true;
-        }
-        if (username === "Benjamin") {
-          isAdmin = true;
-        }
-      }
-      if (!isAdmin && userId) {
-        const numId = typeof userId === "number" ? userId : parseInt(String(userId), 10);
-        if (!isNaN(numId)) {
-          const result = await db.execute(
-            sql`SELECT role FROM users WHERE id = ${numId} LIMIT 1`
-          );
-          if (result.rows?.length && result.rows[0].role === "admin") {
-            isAdmin = true;
-          }
-        }
-      }
-      if (!isAdmin) {
-        return res.status(403).json({ error: "Interdit. Tu n'es pas admin." });
-      }
-      await db.update(gamificationProfiles).set({ xpTotal: 0, level: 1, currentStreak: 0 }).where(sql`1=1`);
-      await db.delete(xpActivityLog).where(sql`1=1`);
-      await db.delete(hunterLeads).where(sql`1=1`);
-      await db.delete(workSessions).where(sql`1=1`);
-      await db.execute(sql`
-        DELETE FROM gamification_profiles
-        WHERE user_id NOT IN (1, 2, 3)
-      `);
-      console.log("[RESET] Season reset by:", username || userId);
-      return res.json({ success: true, message: `Saison Reset par ${username || "Admin"}!` });
-    } catch (error) {
-      console.error("[RESET] Error:", error);
-      console.error("Season reset error:", error);
-      return res.json({ success: false, message: "Reset failed" });
-    }
-  });
+  registerChatgptReadRoutes(app2);
+  registerRewardCron(app2);
   setupAuth(app2);
+  registerRewardRoutes(app2);
   app2.get("/api/activities/orders", async (req, res) => {
     try {
       const recentOrders = await storage.getRecentOrders(5);
@@ -27851,7 +27687,7 @@ async function registerRoutes(_httpServer, app2) {
   });
   app2.get("/api/activities/tasks", async (req, res) => {
     try {
-      const recentTasks = await db.select().from(tasks).where(ne2(tasks.isDone, true)).orderBy(desc2(tasks.createdAt)).limit(5);
+      const recentTasks = await db.select().from(tasks).where(ne2(tasks.isDone, true)).orderBy(desc3(tasks.createdAt)).limit(5);
       res.json(recentTasks);
     } catch (error) {
       console.error("Activities tasks error:", error);
@@ -27874,30 +27710,6 @@ async function registerRoutes(_httpServer, app2) {
       const creatorId = rawCreatorId ? typeof rawCreatorId === "number" ? rawCreatorId : parseInt(String(rawCreatorId), 10) : null;
       const orderData = { ...req.body, createdBy: creatorId || null };
       const order = await storage.createOrder(orderData);
-      if (creatorId && !isNaN(creatorId)) {
-        let [profile] = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, creatorId));
-        if (!profile) {
-          [profile] = await db.insert(gamificationProfiles).values({
-            userId: creatorId,
-            username: currentUser?.username || "Utilisateur",
-            xpTotal: 0,
-            level: 1,
-            currentStreak: 0,
-            roleMultiplier: 1,
-            badges: []
-          }).returning();
-        }
-        const xpGained = XP_PER_ORDER_CREATE;
-        const newXp = profile.xpTotal + xpGained;
-        const newLevel = calculateLevel(newXp);
-        await db.update(gamificationProfiles).set({ xpTotal: newXp, level: newLevel }).where(eq3(gamificationProfiles.userId, creatorId));
-        await db.insert(xpActivityLog).values({
-          userId: creatorId,
-          actionType: "order_created",
-          xpGained,
-          description: `a initi\xE9 une commande pour ${order.clientName}`
-        });
-      }
       res.json(order);
     } catch (error) {
       console.error("Order create error:", error);
@@ -27910,31 +27722,6 @@ async function registerRoutes(_httpServer, app2) {
       const orderId = parseInt(req.params.id);
       const [currentOrder] = await db.select().from(orders).where(eq3(orders.id, orderId));
       const order = await storage.updateOrderStatus(orderId, status);
-      if (status === "paid" && currentOrder && currentOrder.status !== "paid" && currentOrder.createdBy) {
-        const creatorId = currentOrder.createdBy;
-        let [profile] = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, creatorId));
-        if (!profile) {
-          [profile] = await db.insert(gamificationProfiles).values({
-            userId: creatorId,
-            username: "Utilisateur",
-            xpTotal: 0,
-            level: 1,
-            currentStreak: 0,
-            roleMultiplier: 1,
-            badges: []
-          }).returning();
-        }
-        const xpGained = XP_PER_ORDER_PAID;
-        const newXp = profile.xpTotal + xpGained;
-        const newLevel = calculateLevel(newXp);
-        await db.update(gamificationProfiles).set({ xpTotal: newXp, level: newLevel }).where(eq3(gamificationProfiles.userId, creatorId));
-        await db.insert(xpActivityLog).values({
-          userId: creatorId,
-          actionType: "order_paid",
-          xpGained,
-          description: `Commande ${currentOrder.clientName} pay\xE9e ! Jackpot +${XP_PER_ORDER_PAID} XP`
-        });
-      }
       res.json(order);
     } catch (error) {
       console.error("Order status update error:", error);
@@ -27960,55 +27747,23 @@ async function registerRoutes(_httpServer, app2) {
       res.json({ success: false });
     }
   });
-  app2.get("/api/monitor/wildgirl", async (req, res) => {
+  app2.get("/api/monitor/wildgirl", async (_req, res) => {
     try {
-      const username = "WildgirlShow";
-      let liveData = null;
-      try {
-        const directRes = await axios_default.get(
-          `https://stripchat.com/api/front/v2/models/username/${username}/cam`,
-          { timeout: 8e3, headers: { "User-Agent": "Mozilla/5.0 (compatible)" } }
-        );
-        if (directRes.data) liveData = directRes.data;
-      } catch {
-        try {
-          const proxyRes = await axios_default.get(
-            `https://api.allorigins.win/get?url=${encodeURIComponent(`https://stripchat.com/api/front/v2/models/username/${username}/cam`)}`,
-            { timeout: 8e3 }
-          );
-          if (proxyRes.data?.contents) liveData = JSON.parse(proxyRes.data.contents);
-        } catch {
-        }
-      }
-      if (liveData) {
-        const isOnline = liveData.cam?.isLive || liveData.user?.status === "public" || false;
-        const stripScore = liveData.user?.stripScore || liveData.model?.stripScore || 0;
-        const favorites = liveData.user?.favoritesCount || liveData.model?.favoritesCount || 0;
-        const viewersCount = liveData.cam?.viewersCount || 0;
-        const currentPrice = liveData.cam?.viewPrivatePrice || 60;
-        const subscribers = liveData.user?.subscribersCount || 0;
-        const roomTitle = liveData.cam?.topic || "";
-        if (isOnline) {
-          try {
-            const lastStats = await db.select().from(modelStats).orderBy(desc2(modelStats.createdAt)).limit(1);
-            const lastRevenue = lastStats[0]?.hourlyRevenue || 0;
-            await db.insert(modelStats).values({
-              isOnline: true,
-              currentPrice,
-              stripScore,
-              favorites,
-              subscribers,
-              hourlyRevenue: lastRevenue
-            });
-          } catch {
-          }
-        }
-        return res.json({ isOnline, currentPrice, stripScore, favorites, viewersCount, subscribers, roomTitle });
-      }
-      res.json({ isOnline: false, currentPrice: 60, stripScore: 0, favorites: 0, viewersCount: 0, subscribers: 0, roomTitle: "" });
-    } catch (error) {
-      console.error("Monitor error:", error);
-      res.json({ isOnline: false, currentPrice: 60, stripScore: 0, favorites: 0, viewersCount: 0, subscribers: 0, roomTitle: "" });
+      const { data } = await axios_default.get("https://stripchat.com/api/front/v2/models/username/WildgirlShow/cam", { timeout: 8e3 });
+      if (!data?.user && !data?.cam) throw new Error("Unavailable");
+      res.json({
+        isOnline: typeof data.cam?.isLive === "boolean" ? data.cam.isLive : null,
+        stripScore: data.user?.stripScore ?? data.model?.stripScore ?? null,
+        favorites: data.user?.favoritesCount ?? null,
+        viewersCount: data.cam?.viewersCount ?? null,
+        currentPrice: data.cam?.viewPrivatePrice ?? null,
+        subscribers: data.user?.subscribersCount ?? null,
+        roomTitle: data.cam?.topic ?? null,
+        source: "public-room",
+        checkedAt: (/* @__PURE__ */ new Date()).toISOString()
+      });
+    } catch {
+      res.status(503).json({ error: "Les informations publiques Stripchat sont indisponibles." });
     }
   });
   app2.post("/api/model-stats", async (req, res) => {
@@ -28031,8 +27786,8 @@ async function registerRoutes(_httpServer, app2) {
   app2.get("/api/auth-logs", async (req, res) => {
     try {
       if (!requireAuth(req, res)) return;
-      const logs = await db.select().from(authLogs).orderBy(desc2(authLogs.createdAt)).limit(100);
-      const allUsers = await db.select().from(users);
+      const logs = await db.select().from(authLogs).orderBy(desc3(authLogs.createdAt)).limit(100);
+      const allUsers = await db.select().from(profiles);
       const logsWithUser = logs.map((log2) => {
         const user = allUsers.find((u) => u.id === log2.userId);
         return {
@@ -28051,7 +27806,7 @@ async function registerRoutes(_httpServer, app2) {
       const { eventType, reason } = req.body;
       const numericId = getUserNumericId(req);
       const [log2] = await db.insert(authLogs).values({
-        userId: numericId,
+        userId: getCurrentUser(req).id,
         eventType,
         reason
       }).returning();
@@ -28085,9 +27840,6 @@ async function registerRoutes(_httpServer, app2) {
         return res.status(400).json({ error: "Nothing to update" });
       }
       await db.update(profiles).set(updateData).where(eq3(profiles.userId, numericId));
-      if (username) {
-        await db.update(gamificationProfiles).set({ username }).where(eq3(gamificationProfiles.userId, numericId));
-      }
       res.json({ success: true });
     } catch (error) {
       console.error("Profile update error:", error);
@@ -28096,7 +27848,7 @@ async function registerRoutes(_httpServer, app2) {
   });
   app2.get("/api/model-stats/latest", async (req, res) => {
     try {
-      const lastStatsArr = await db.select().from(modelStats).orderBy(desc2(modelStats.createdAt)).limit(1);
+      const lastStatsArr = await db.select().from(modelStats).orderBy(desc3(modelStats.createdAt)).limit(1);
       res.json(lastStatsArr[0] || null);
     } catch (error) {
       console.error("Model stats latest error:", error);
@@ -28115,7 +27867,7 @@ async function registerRoutes(_httpServer, app2) {
   });
   app2.get("/api/ai/chat/history", async (req, res) => {
     try {
-      const chatHistory = await db.select().from(aiChatHistory).orderBy(desc2(aiChatHistory.createdAt)).limit(10);
+      const chatHistory = await db.select().from(aiChatHistory).orderBy(desc3(aiChatHistory.createdAt)).limit(10);
       res.json(chatHistory.reverse());
     } catch (error) {
       console.error("AI chat history error:", error);
@@ -28143,7 +27895,7 @@ async function registerRoutes(_httpServer, app2) {
       const openai = new OpenAI({
         apiKey: process.env.OPENAI_API_KEY
       });
-      const recentOrders = await db.select().from(orders).orderBy(desc2(orders.createdAt)).limit(5);
+      const recentOrders = await db.select().from(orders).orderBy(desc3(orders.createdAt)).limit(5);
       const today = /* @__PURE__ */ new Date();
       today.setHours(0, 0, 0, 0);
       const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -28151,11 +27903,11 @@ async function registerRoutes(_httpServer, app2) {
       const todayRevenue = allPaidOrders.filter((o) => o.createdAt && new Date(o.createdAt) >= today).reduce((sum, o) => sum + (o.amount || 0), 0);
       const monthRevenue = allPaidOrders.filter((o) => o.createdAt && new Date(o.createdAt) >= firstDayOfMonth).reduce((sum, o) => sum + (o.amount || 0), 0);
       const allModels = await db.select().from(models);
-      const latestStats = await db.select().from(modelStats).orderBy(desc2(modelStats.createdAt)).limit(1);
+      const latestStats = await db.select().from(modelStats).orderBy(desc3(modelStats.createdAt)).limit(1);
       const ordersContext = recentOrders.length > 0 ? recentOrders.map((o) => `- ${o.clientName}: ${o.serviceType} (${o.amount}\u20AC, ${o.status})`).join("\n") : "Aucune commande r\xE9cente";
       const modelsContext = allModels.length > 0 ? allModels.map((m) => `- ${m.name}: ${m.status}`).join("\n") : "Aucun mod\xE8le enregistr\xE9";
       const statsContext = latestStats[0] ? `En ligne: ${latestStats[0].isOnline ? "Oui" : "Non"}, Revenus/h: ${latestStats[0].hourlyRevenue}\u20AC, Abonn\xE9s: ${latestStats[0].subscribers}` : "Pas de stats disponibles";
-      const dbChatHistory = await db.select().from(aiChatHistory).orderBy(desc2(aiChatHistory.createdAt)).limit(10);
+      const dbChatHistory = await db.select().from(aiChatHistory).orderBy(desc3(aiChatHistory.createdAt)).limit(10);
       let userName = "Boss";
       let userRole = "admin";
       try {
@@ -28331,527 +28083,6 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       res.json({ suggestions: ["Contenu temporairement indisponible. R\xE9essayez plus tard."] });
     }
   });
-  app2.get("/api/gamification/leaderboard", async (req, res) => {
-    try {
-      const TEAM_MEMBERS = {
-        1: { name: "Benjamin", role: "admin" },
-        2: { name: "Laura", role: "model" },
-        3: { name: "Nico", role: "staff" }
-      };
-      const allProfiles = await db.select().from(gamificationProfiles).orderBy(desc2(gamificationProfiles.xpTotal));
-      const now = Date.now();
-      const leaderboard = allProfiles.filter((p) => TEAM_MEMBERS[p.userId] !== void 0).map((p) => {
-        const teamMember = TEAM_MEMBERS[p.userId];
-        const lastActive = p.lastActiveAt ? new Date(p.lastActiveAt).getTime() : 0;
-        const secondsSinceLastPing = p.lastActiveAt ? Math.floor((now - lastActive) / 1e3) : null;
-        return {
-          ...p,
-          username: teamMember.name,
-          role: teamMember.role,
-          secondsSinceLastPing
-          // TIMEAGO: Frontend judges < 300 = online
-        };
-      });
-      res.json(leaderboard);
-    } catch (error) {
-      console.error("Leaderboard error:", error);
-      res.json([]);
-    }
-  });
-  app2.get("/api/gamification/leaderboard-view", async (req, res) => {
-    try {
-      const result = await db.execute(sql`SELECT * FROM gamification_leaderboard_view`);
-      res.json(result.rows);
-    } catch (error) {
-      console.error("Leaderboard view error:", error);
-      res.json([]);
-    }
-  });
-  app2.post("/api/gamification/ping", async (req, res) => {
-    try {
-      const schema = z.object({
-        userId: z.number(),
-        username: z.string().optional()
-      });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body" });
-      }
-      const { userId, username } = result.data;
-      const now = /* @__PURE__ */ new Date();
-      const upsertUsername = username || "Utilisateur";
-      await db.execute(sql`
-        INSERT INTO gamification_profiles (user_id, username, xp_total, level, current_streak, role_multiplier, last_active_at, updated_at)
-        VALUES (${userId}, ${upsertUsername}, 0, 1, 0, 2.0, NOW(), NOW())
-        ON CONFLICT (user_id) DO UPDATE SET
-          last_active_at = NOW(),
-          updated_at = NOW(),
-          username = COALESCE(NULLIF(${upsertUsername}, 'Utilisateur'), gamification_profiles.username)
-      `);
-      await db.execute(sql`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
-      await awardXP(userId, XP_PER_PRESENCE, "presence", `Pr\xE9sence active +${XP_PER_PRESENCE} XP`);
-      res.json({ success: true, timestamp: now.toISOString() });
-    } catch (error) {
-      console.error("Ping error:", error);
-      res.json({ success: false, timestamp: (/* @__PURE__ */ new Date()).toISOString() });
-    }
-  });
-  app2.get("/api/gamification/profile/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      const profile = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, userId)).limit(1);
-      if (!profile.length) {
-        const userProfile = await db.select().from(profiles).where(eq3(profiles.id, userId)).limit(1);
-        let userRole = userProfile.length ? userProfile[0].role?.toLowerCase() : null;
-        if (!userRole) {
-          const currentUser = getCurrentUser(req);
-          userRole = currentUser?.role?.toLowerCase();
-        }
-        const roleMultiplier = userRole === "admin" || userRole === "staff" ? 2 : 1;
-        const newProfile = await db.insert(gamificationProfiles).values({
-          userId,
-          username: "Utilisateur",
-          xpTotal: 0,
-          level: 1,
-          currentStreak: 0,
-          roleMultiplier
-        }).returning();
-        return res.json(newProfile[0]);
-      }
-      res.json(profile[0]);
-    } catch (error) {
-      console.error("Gamification profile error:", error);
-      res.json({ userId: parseInt(req.params.userId), xpTotal: 0, level: 1 });
-    }
-  });
-  app2.get("/api/gamification/activity", async (req, res) => {
-    try {
-      const activitiesResult = await db.execute(sql`
-        SELECT
-          xal.id,
-          xal.user_id as "userId",
-          xal.action_type as "actionType",
-          xal.xp_gained as "xpGained",
-          xal.description,
-          xal.created_at as "createdAt",
-          COALESCE(gp.username, 'Utilisateur Inconnu') as username
-        FROM xp_activity_log xal
-        LEFT JOIN gamification_profiles gp ON xal.user_id = gp.user_id
-        ORDER BY xal.created_at DESC
-        LIMIT 20
-      `);
-      res.json(activitiesResult.rows);
-    } catch (error) {
-      console.error("Activity error:", error);
-      res.json([]);
-    }
-  });
-  app2.post("/api/gamification/shift/start", async (req, res) => {
-    try {
-      const schema = z.object({ userId: z.number() });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body", details: result.error });
-      }
-      const { userId } = result.data;
-      const activeSession = await db.select().from(workSessions).where(and(
-        eq3(workSessions.userId, userId),
-        eq3(workSessions.isActive, true)
-      )).limit(1);
-      if (activeSession.length) {
-        return res.status(400).json({ error: "Shift already active" });
-      }
-      const session2 = await db.insert(workSessions).values({
-        userId,
-        startTime: /* @__PURE__ */ new Date(),
-        isActive: true
-      }).returning();
-      res.json(session2[0]);
-    } catch (error) {
-      console.error("Shift start error:", error);
-      res.json({ error: "Failed to start shift" });
-    }
-  });
-  app2.post("/api/gamification/shift/stop", async (req, res) => {
-    try {
-      const schema = z.object({ userId: z.number() });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body", details: result.error });
-      }
-      const { userId } = result.data;
-      const activeSession = await db.select().from(workSessions).where(and(
-        eq3(workSessions.userId, userId),
-        eq3(workSessions.isActive, true)
-      )).limit(1);
-      if (!activeSession.length) {
-        return res.status(400).json({ error: "No active shift" });
-      }
-      const session2 = activeSession[0];
-      const endTime = /* @__PURE__ */ new Date();
-      const durationMinutes = Math.floor((endTime.getTime() - new Date(session2.startTime).getTime()) / 6e4);
-      const profile = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, userId)).limit(1);
-      const multiplier = profile.length ? profile[0].roleMultiplier : 1;
-      let pointsEarned = Math.floor(durationMinutes / 10) * XP_PER_PRESENCE * multiplier;
-      const shiftStartTime = new Date(session2.startTime);
-      if (isNightOwlTime(shiftStartTime)) {
-        pointsEarned += NIGHT_OWL_BONUS;
-      }
-      await db.update(workSessions).set({
-        endTime,
-        durationMinutes,
-        pointsEarned: Math.floor(pointsEarned),
-        isActive: false
-      }).where(eq3(workSessions.id, session2.id));
-      if (pointsEarned > 0) {
-        const hours = Math.floor(durationMinutes / 60);
-        const mins = durationMinutes % 60;
-        await awardXP(userId, Math.floor(pointsEarned), "work_session", `Session de travail: ${hours}h${mins}m`);
-      }
-      res.json({
-        durationMinutes,
-        pointsEarned: Math.floor(pointsEarned),
-        nightOwlBonus: isNightOwlTime()
-      });
-    } catch (error) {
-      console.error("Shift stop error:", error);
-      res.json({ durationMinutes: 0, pointsEarned: 0 });
-    }
-  });
-  app2.get("/api/gamification/shift/active/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      const activeSession = await db.select().from(workSessions).where(and(
-        eq3(workSessions.userId, userId),
-        eq3(workSessions.isActive, true)
-      )).limit(1);
-      res.json(activeSession.length ? activeSession[0] : null);
-    } catch (error) {
-      console.error("Active session error:", error);
-      res.json(null);
-    }
-  });
-  app2.post("/api/gamification/heartbeat", async (req, res) => {
-    try {
-      const schema = z.object({
-        userId: z.number(),
-        username: z.string().optional()
-      });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body" });
-      }
-      const { userId, username } = result.data;
-      let profile = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, userId)).limit(1);
-      if (!profile.length) {
-        const currentUser = getCurrentUser(req);
-        const userRole = currentUser?.role?.toLowerCase() || "staff";
-        const roleMultiplier = userRole === "admin" || userRole === "staff" ? 2 : 1;
-        await db.execute(sql`
-          INSERT INTO gamification_profiles (user_id, username, xp_total, level, current_streak, role_multiplier)
-          VALUES (${userId}, ${username || "Utilisateur"}, 0, 1, 0, ${roleMultiplier})
-          ON CONFLICT (user_id) DO NOTHING
-        `);
-        profile = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, userId)).limit(1);
-      }
-      const now = /* @__PURE__ */ new Date();
-      const updateData = { lastActiveAt: now, updatedAt: now };
-      if (username) {
-        updateData.username = username;
-      }
-      await db.update(gamificationProfiles).set(updateData).where(eq3(gamificationProfiles.userId, userId));
-      await db.execute(sql`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
-      const today = /* @__PURE__ */ new Date();
-      today.setHours(0, 0, 0, 0);
-      const todayLoginCheck = await db.select().from(xpActivityLog).where(and(
-        eq3(xpActivityLog.userId, userId),
-        eq3(xpActivityLog.actionType, "daily_login"),
-        gte(xpActivityLog.createdAt, today)
-      )).limit(1);
-      let loginBonusAwarded = false;
-      if (!todayLoginCheck.length) {
-        await awardXP(userId, XP_LOGIN_BONUS, "daily_login", `Bonus connexion quotidienne +${XP_LOGIN_BONUS} XP`);
-        loginBonusAwarded = true;
-      }
-      const xpGained = XP_PER_PRESENCE;
-      const multiplier = profile[0].roleMultiplier || 1;
-      const finalXp = Math.floor(xpGained * multiplier);
-      await awardXP(userId, finalXp, "presence", `Pr\xE9sence active +${finalXp} XP`);
-      const todayDate = /* @__PURE__ */ new Date();
-      todayDate.setHours(0, 0, 0, 0);
-      const todayAutoSession = await db.select().from(workSessions).where(and(
-        eq3(workSessions.userId, userId),
-        gte(workSessions.startTime, todayDate),
-        eq3(workSessions.isActive, false),
-        sql`${workSessions.pointsEarned} = -1`
-      )).limit(1);
-      if (!todayAutoSession.length) {
-        await db.insert(workSessions).values({
-          userId,
-          startTime: /* @__PURE__ */ new Date(),
-          endTime: /* @__PURE__ */ new Date(),
-          durationMinutes: 5,
-          pointsEarned: -1,
-          // Marker for auto-tracking session
-          isActive: false
-        });
-      } else {
-        await db.update(workSessions).set({
-          durationMinutes: sql`${workSessions.durationMinutes} + 5`,
-          endTime: /* @__PURE__ */ new Date()
-        }).where(eq3(workSessions.id, todayAutoSession[0].id));
-      }
-      res.json({ xpGained: finalXp, message: "Heartbeat recorded" });
-    } catch (error) {
-      console.error("Heartbeat error:", error);
-      res.json({ xpGained: 0, message: "Heartbeat failed silently" });
-    }
-  });
-  app2.post("/api/user/ping", async (req, res) => {
-    try {
-      const schema = z.object({ userId: z.number() });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body" });
-      }
-      const { userId } = result.data;
-      console.log(`\u2705 Ping re\xE7u pour user ${userId}`);
-      const currentUser = getCurrentUser(req);
-      const userRole = currentUser?.role?.toLowerCase() || "staff";
-      const roleMultiplier = userRole === "admin" || userRole === "staff" ? 2 : 1;
-      await db.execute(sql`
-        INSERT INTO gamification_profiles (user_id, username, xp_total, level, current_streak, role_multiplier, last_active_at, updated_at)
-        VALUES (${userId}, 'Utilisateur', 0, 1, 0, ${roleMultiplier}, NOW(), NOW())
-        ON CONFLICT (user_id) DO UPDATE SET
-          last_active_at = NOW(),
-          updated_at = NOW()
-      `);
-      res.json({ success: true, timestamp: (/* @__PURE__ */ new Date()).toISOString() });
-    } catch (error) {
-      console.error("Ping error:", error);
-      res.json({ success: false });
-    }
-  });
-  app2.post("/api/user/offline", async (req, res) => {
-    try {
-      const schema = z.object({ userId: z.number() });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body" });
-      }
-      const { userId } = result.data;
-      const offlineDate = new Date(Date.now() - 20 * 60 * 1e3);
-      await db.update(gamificationProfiles).set({ lastActiveAt: offlineDate }).where(eq3(gamificationProfiles.userId, userId));
-      await db.execute(sql`UPDATE profiles SET is_online = false WHERE user_id = ${userId}`);
-      res.json({ success: true, status: "offline" });
-    } catch (error) {
-      console.error("Offline status error:", error);
-      res.json({ success: false });
-    }
-  });
-  app2.get("/api/user/presence/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      const profile = await db.select({ lastActiveAt: gamificationProfiles.lastActiveAt }).from(gamificationProfiles).where(eq3(gamificationProfiles.userId, userId)).limit(1);
-      if (!profile.length) {
-        return res.json({ userId, lastActiveAt: null, isOnline: false });
-      }
-      const lastActiveAt = profile[0].lastActiveAt;
-      const ONLINE_THRESHOLD_MS = 5 * 60 * 1e3;
-      const isOnline = lastActiveAt ? Date.now() - new Date(lastActiveAt).getTime() < ONLINE_THRESHOLD_MS : false;
-      res.json({ userId, lastActiveAt, isOnline });
-    } catch (error) {
-      console.error("Presence error:", error);
-      res.json({ userId: parseInt(req.params.userId), lastActiveAt: null, isOnline: false });
-    }
-  });
-  app2.get("/api/user/presence-all", async (req, res) => {
-    try {
-      await db.execute(sql`
-        UPDATE profiles SET is_online = false
-        WHERE user_id IN (
-          SELECT user_id FROM gamification_profiles
-          WHERE last_active_at < NOW() - INTERVAL '5 minutes'
-        ) AND is_online = true
-      `);
-      const allProfiles = await db.select({
-        userId: gamificationProfiles.userId,
-        lastActiveAt: gamificationProfiles.lastActiveAt
-      }).from(gamificationProfiles);
-      const presenceMap = allProfiles.reduce((acc, profile) => {
-        let secondsSinceLastPing = null;
-        if (profile.lastActiveAt) {
-          const lastActiveTime = new Date(profile.lastActiveAt).getTime();
-          const now = Date.now();
-          secondsSinceLastPing = Math.floor((now - lastActiveTime) / 1e3);
-        }
-        acc[profile.userId] = {
-          lastActiveAt: profile.lastActiveAt,
-          secondsSinceLastPing
-          // Frontend will judge: < 300 = online
-        };
-        return acc;
-      }, {});
-      console.log("\u{1F4CA} Presence map:", JSON.stringify(presenceMap));
-      res.json(presenceMap);
-    } catch (error) {
-      console.error("Presence all error:", error);
-      res.json({});
-    }
-  });
-  app2.get("/api/gamification/today-time/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      const today = /* @__PURE__ */ new Date();
-      today.setHours(0, 0, 0, 0);
-      const sessions = await db.select().from(workSessions).where(and(
-        eq3(workSessions.userId, userId),
-        gte(workSessions.startTime, today),
-        sql`${workSessions.pointsEarned} = -1`
-      ));
-      const totalMinutes = sessions.reduce((acc, s) => acc + (s.durationMinutes || 0), 0);
-      res.json({
-        userId,
-        todayMinutes: totalMinutes,
-        formatted: `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`
-      });
-    } catch (error) {
-      console.error("Today time error:", error);
-      res.json({ userId: parseInt(req.params.userId), todayMinutes: 0, formatted: "0h 0m" });
-    }
-  });
-  app2.post("/api/gamification/leads", async (req, res) => {
-    try {
-      const schema = insertHunterLeadSchema.extend({
-        clientUsername: z.string().min(1, "Client username required"),
-        platform: z.string().min(1, "Platform required"),
-        finderId: z.number()
-      });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body", details: result.error });
-      }
-      const { clientUsername, platform, finderId } = result.data;
-      const lead = await db.insert(hunterLeads).values({
-        clientUsername,
-        platform,
-        finderId,
-        status: "pending"
-      }).returning();
-      res.json(lead[0]);
-    } catch (error) {
-      console.error("Lead submit error:", error);
-      res.json({ id: 0, error: "Failed to submit lead" });
-    }
-  });
-  app2.get("/api/gamification/leads/pending", async (req, res) => {
-    try {
-      const pendingLeads = await db.select().from(hunterLeads).where(eq3(hunterLeads.status, "pending")).orderBy(desc2(hunterLeads.createdAt));
-      res.json(pendingLeads);
-    } catch (error) {
-      console.error("Pending leads error:", error);
-      res.json([]);
-    }
-  });
-  app2.patch("/api/gamification/leads/:id/validate", async (req, res) => {
-    try {
-      const leadId = parseInt(req.params.id);
-      const schema = z.object({ approved: z.boolean() });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body", details: result.error });
-      }
-      const { approved } = result.data;
-      const lead = await db.select().from(hunterLeads).where(eq3(hunterLeads.id, leadId)).limit(1);
-      if (!lead.length) {
-        return res.status(404).json({ error: "Lead not found" });
-      }
-      if (approved) {
-        const profile = await db.select().from(gamificationProfiles).where(eq3(gamificationProfiles.userId, lead[0].finderId)).limit(1);
-        const multiplier = profile.length ? profile[0].roleMultiplier : 1;
-        let xpAwarded = XP_PER_LEAD * multiplier;
-        const leadCreatedAt = lead[0].createdAt ? new Date(lead[0].createdAt) : /* @__PURE__ */ new Date();
-        if (isNightOwlTime(leadCreatedAt)) {
-          xpAwarded += NIGHT_OWL_BONUS;
-        }
-        await db.update(hunterLeads).set({
-          status: "approved",
-          xpAwarded: Math.floor(xpAwarded),
-          validatedAt: /* @__PURE__ */ new Date()
-        }).where(eq3(hunterLeads.id, leadId));
-        await awardXP(
-          lead[0].finderId,
-          Math.floor(xpAwarded),
-          "lead_approved",
-          `Lead valid\xE9: @${lead[0].clientUsername} (${lead[0].platform})`
-        );
-        res.json({ status: "approved", xpAwarded: Math.floor(xpAwarded) });
-      } else {
-        await db.update(hunterLeads).set({ status: "rejected", validatedAt: /* @__PURE__ */ new Date() }).where(eq3(hunterLeads.id, leadId));
-        res.json({ status: "rejected", xpAwarded: 0 });
-      }
-    } catch (error) {
-      console.error("Lead validate error:", error);
-      res.json({ status: "error", xpAwarded: 0 });
-    }
-  });
-  app2.get("/api/gamification/leads/user/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      const leads = await db.select().from(hunterLeads).where(eq3(hunterLeads.finderId, userId)).orderBy(desc2(hunterLeads.createdAt));
-      res.json(leads);
-    } catch (error) {
-      console.error("User leads error:", error);
-      res.json([]);
-    }
-  });
-  app2.post("/api/gamification/reset", async (req, res) => {
-    try {
-      const currentUser = getCurrentUser(req);
-      const userId = currentUser?.id ? String(currentUser.id) : null;
-      const userRole = currentUser?.role?.toLowerCase() || null;
-      console.log(`[ADMIN] Reset attempt - userId: ${userId}, role: ${userRole}, mockAuth: ${isMockAuthEnabled()}`);
-      if (!userId) {
-        return res.status(401).json({ error: "Non authentifi\xE9. Veuillez vous reconnecter." });
-      }
-      let finalRole = userRole;
-      if (!isMockAuthEnabled()) {
-        const profileResult = await db.execute(sql`
-          SELECT role FROM profiles WHERE id = ${userId}
-        `);
-        finalRole = profileResult.rows?.[0]?.role?.toLowerCase() || null;
-      }
-      console.log(`[ADMIN] DB role check - userId: ${userId}, dbRole: ${finalRole}`);
-      if (finalRole !== "admin") {
-        return res.status(403).json({
-          error: "Acc\xE8s refus\xE9. Seuls les administrateurs peuvent r\xE9initialiser la saison.",
-          debug: { userId, finalRole }
-        });
-      }
-      const cleanupResult = await db.execute(sql`
-        DELETE FROM gamification_profiles 
-        WHERE user_id NOT IN (SELECT CAST(id AS INTEGER) FROM profiles WHERE id ~ '^[0-9]+$')
-        AND (username IS NULL OR username = '')
-      `);
-      console.log(`[ADMIN] Cleaned up orphaned profiles`);
-      await db.update(gamificationProfiles).set({
-        xpTotal: 0,
-        level: 1,
-        currentStreak: 0
-      });
-      await db.delete(xpActivityLog);
-      await db.delete(hunterLeads);
-      await db.delete(workSessions);
-      console.log(`[ADMIN] Season reset completed by admin (userId: ${userId})`);
-      res.json({
-        success: true,
-        message: "Saison r\xE9initialis\xE9e avec succ\xE8s. Tous les XP, niveaux, historiques et profils orphelins ont \xE9t\xE9 nettoy\xE9s."
-      });
-    } catch (error) {
-      console.error("[ADMIN] Reset season error:", error);
-      res.json({ success: false, error: "Reset failed" });
-    }
-  });
   app2.get("/api/group-messages", async (req, res) => {
     try {
       const messages2 = await db.select().from(groupMessages).orderBy(groupMessages.createdAt).limit(100);
@@ -28863,7 +28094,9 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   });
   app2.post("/api/group-messages", async (req, res) => {
     try {
-      const { senderId, senderUsername, content } = req.body;
+      const { content } = req.body;
+      const sender = getCurrentUser(req);
+      const senderId = sender.numericId, senderUsername = sender.username;
       if (!senderId || !senderUsername || !content?.trim()) {
         return res.status(400).json({ error: "Missing required fields" });
       }
@@ -28884,9 +28117,6 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
 import { createServer } from "http";
 var app = express();
 var httpServer = createServer(app);
-if (process.env.MOCK_AUTH === "true" || true) {
-  console.log("\u{1F510} MOCK_AUTH ENABLED \u2014 tenant sb-tenant injected, admin user: Benjamin");
-}
 app.use(
   express.json({
     verify: (req, _res, buf) => {
@@ -28927,7 +28157,6 @@ app.use((req, res, next) => {
 });
 var appReady;
 async function initializeApp() {
-  await initializeDatabase();
   await registerRoutes(httpServer, app);
   app.use((err, _req, res, next) => {
     const status = err.status || err.statusCode || 500;

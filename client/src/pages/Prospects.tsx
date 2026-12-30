@@ -8,7 +8,7 @@ function cn(...classes: any[]) {
 }
 
 const mockProspects = [
-  { id: 1, name: "Clara M.", email: "clara@example.com", source: "Instagram", status: "new" },
+  { id: 1, name: "Contact exemple", email: "contact@example.invalid", source: "Instagram", status: "new" },
   { id: 2, name: "Sophie L.", email: "sophie@example.com", source: "Referral", status: "contacted" },
   { id: 3, name: "Emma B.", email: "emma@example.com", source: "Instagram", status: "qualified" },
   { id: 4, name: "Julie R.", email: "julie@example.com", source: "Direct", status: "new" },

@@ -1,12 +1,13 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
-import { Bell, MessageSquare, ShoppingCart, CheckSquare, AlertCircle, Trophy, X } from "lucide-react";
+import { Bell, MessageSquare, ShoppingCart, CheckSquare, AlertCircle, X } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/hooks/use-auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { motion, AnimatePresence } from "framer-motion";
 
-type NotifType = "message" | "order" | "task" | "ticket" | "xp";
+type NotifType = "message" | "order" | "task" | "ticket";
 
 interface Notification {
   id: string;
@@ -24,7 +25,6 @@ const TYPE_ICONS: Record<NotifType, typeof MessageSquare> = {
   order: ShoppingCart,
   task: CheckSquare,
   ticket: AlertCircle,
-  xp: Trophy,
 };
 
 const TYPE_COLORS: Record<NotifType, string> = {
@@ -32,7 +32,6 @@ const TYPE_COLORS: Record<NotifType, string> = {
   order: "bg-gold/10 border-gold/20 text-gold",
   task: "bg-purple-500/10 border-purple-500/20 text-purple-400",
   ticket: "bg-red-500/10 border-red-500/20 text-red-400",
-  xp: "bg-green-500/10 border-green-500/20 text-green-400",
 };
 
 export function NotificationCenter() {
@@ -135,7 +134,7 @@ export function NotificationCenter() {
 
       // ===== 3. RECENT ORDERS (last 8 via API) =====
       try {
-        const res = await fetch("/api/orders", { credentials: "include" });
+        const res = await apiFetch("/api/orders", { credentials: "include" });
         if (res.ok) {
           const orders = await res.json();
           const recent = (orders || [])
@@ -164,7 +163,7 @@ export function NotificationCenter() {
       try {
         const { data: tasks } = await supabase
           .from("tasks")
-          .select("id, title, priority, is_done, due_date, created_at")
+          .select("id, title, priority, is_done, created_at")
           .eq("is_done", false)
           .order("created_at", { ascending: false })
           .limit(5);
@@ -210,31 +209,6 @@ export function NotificationCenter() {
         } catch (e) {
           console.error("[Notif] Tickets fetch error:", e);
         }
-      }
-
-      // ===== 6. XP / GAMIFICATION ACTIVITY =====
-      try {
-        const res = await fetch("/api/gamification/activity", { credentials: "include" });
-        if (res.ok) {
-          const activities = await res.json();
-          const myActivities = (activities || [])
-            .filter((a: any) => a.user_id === numericUserId)
-            .slice(0, 5);
-
-          myActivities.forEach((a: any) => {
-            notifs.push({
-              id: `xp-${a.id}`,
-              type: "xp",
-              title: `+${a.xp_gained} XP`,
-              body: a.description,
-              time: new Date(a.created_at),
-              link: "/leaderboard",
-              read: true,
-            });
-          });
-        }
-      } catch (e) {
-        console.error("[Notif] XP fetch error:", e);
       }
 
       // Sort by time (most recent first), unread at top

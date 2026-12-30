@@ -111,9 +111,7 @@ export default function Orders() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/gamification/leaderboard"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/gamification/activity"] });
-      toast({ title: "Succès", description: "Commande ajoutée avec succès. +75 XP !" });
+      toast({ title: "Succès", description: "Commande ajoutée avec succès." });
       setIsModalOpen(false);
       form.reset();
     },
@@ -136,9 +134,7 @@ export default function Orders() {
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/gamification/leaderboard"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/gamification/activity"] });
-      const bonusMsg = variables.status === "paid" ? " +75 XP Bonus !" : "";
+      const bonusMsg = "";
       toast({ title: "Statut mis à jour", description: `Le statut de la commande a été modifié.${bonusMsg}` });
     },
   });

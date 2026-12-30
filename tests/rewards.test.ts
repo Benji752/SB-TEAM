@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {PRIZES,eligiblePrizes,totalWeight,selectReward,weekKey,validWeek,rewardRotation} from '../shared/rewards';
+test('thresholds unlock only earned lots',()=>{assert.equal(eligiblePrizes(1999).length,0);for(const p of PRIZES){assert.ok(!eligiblePrizes(p.threshold-1).includes(p));assert.ok(eligiblePrizes(p.threshold).includes(p));}});
+test('all tickets select an eligible lot with exactly its declared weight',()=>{for(const threshold of PRIZES.map(p=>p.threshold)){const pool=eligiblePrizes(threshold),counts=new Map<string,number>();for(let i=0;i<totalWeight(pool);i++){const selected=selectReward(threshold,i);counts.set(selected.id,(counts.get(selected.id)||0)+1);}for(const p of pool)assert.equal(counts.get(p.id),p.weight);}});
+test('invalid tokens and tickets cannot draw',()=>{for(const [tokens,ticket] of [[-1,0],[1999,0],[2000,-1],[2000,20],[2000,0.5],[NaN,0],[Infinity,0]])assert.throws(()=>selectReward(tokens,ticket));});
+test('Paris week boundaries work across year and daylight saving time',()=>{assert.equal(weekKey(new Date('2027-01-03T22:59:59Z')),'2026-12-28');assert.equal(weekKey(new Date('2027-01-03T23:00:00Z')),'2027-01-04');assert.equal(weekKey(new Date('2027-03-28T21:59:59Z')),'2027-03-22');assert.equal(weekKey(new Date('2027-03-28T22:00:00Z')),'2027-03-29');});
+test('only actual Monday calendar dates are valid',()=>{assert.equal(validWeek('2026-12-28'),true);for(const value of ['2026-12-29','2026-02-30','bad','2026-12-28T12:00:00Z'])assert.equal(validWeek(value),false);});
+test('the wheel pointer lands inside each weighted segment',()=>{let start=0;const pool=eligiblePrizes(40000),total=totalWeight(pool);for(const p of pool){const angle=(360-rewardRotation(40000,p.id))%360;assert.ok(angle>=start/total*360 && angle<(start+p.weight)/total*360);start+=p.weight;}});

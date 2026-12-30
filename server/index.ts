@@ -2,15 +2,13 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
-import { initializeDatabase } from "./db";
+
 
 const app = express();
 const httpServer = createServer(app);
 
 // Log MOCK_AUTH status at startup
-if (process.env.MOCK_AUTH === 'true' || process.env.NODE_ENV === 'production') {
-  console.log("🔐 MOCK_AUTH ENABLED — tenant sb-tenant injected, admin user: Benjamin");
-}
+
 
 declare module "http" {
   interface IncomingMessage {
@@ -69,8 +67,7 @@ app.use((req, res, next) => {
 let appReady: Promise<void>;
 
 async function initializeApp() {
-  // Auto-create missing tables and views on startup
-  await initializeDatabase();
+  // Schema changes are applied explicitly through reviewed migrations.
 
   await registerRoutes(httpServer, app);
 

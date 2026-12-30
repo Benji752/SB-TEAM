@@ -1,197 +1,29 @@
 import { useState } from "react";
+import { ArrowRight, ArrowLeft, Eye, EyeOff, Loader2, CheckCircle2 } from "lucide-react";
+import { supabase } from "@/lib/supabaseClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/lib/supabaseClient";
-import { useToast } from "@/hooks/use-toast";
 import { queryClient } from "@/lib/queryClient";
-import { Loader2, ArrowLeft } from "lucide-react";
-
 export default function Landing() {
-  const { toast } = useToast();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [showForgotPassword, setShowForgotPassword] = useState(false);
-  const [resetEmail, setResetEmail] = useState("");
-  const [resetLoading, setResetLoading] = useState(false);
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+  const [email,setEmail]=useState(''), [password,setPassword]=useState('');
+  const [busy,setBusy]=useState(false), [forgot,setForgot]=useState(false), [visible,setVisible]=useState(false);
+  const [error,setError]=useState(''), [sent,setSent]=useState(false);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault(); setBusy(true); setError(''); setSent(false);
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-
-      if (error) throw error;
-
-      // After Supabase login, fetch profile to get user_id and set cookie for server
-      if (data.user) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('user_id')
-          .eq('id', data.user.id)
-          .single();
-
-        if (profile?.user_id) {
-          // Set cookie so Express API knows who we are
-          await fetch("/api/login-demo", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId: profile.user_id }),
-            credentials: "include",
-          });
-        }
+      if (forgot) {
+        const {error}=await supabase.auth.resetPasswordForEmail(email.trim(), {redirectTo:`${window.location.origin}/reset-password`});
+        if(error) throw error; setSent(true);
+      } else {
+        const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
+        if(error) throw error;
+        queryClient.clear(); window.location.assign('/');
       }
-
-      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
-
-      toast({
-        title: "Connexion réussie",
-        description: "Bienvenue sur votre tableau de bord.",
-      });
-
-      window.location.href = "/";
-    } catch (error: any) {
-      toast({
-        title: "Erreur de connexion",
-        description: error.message || "Vérifiez vos identifiants.",
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleForgotPassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!resetEmail) {
-      toast({
-        title: "Email requis",
-        description: "Veuillez entrer votre adresse email.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setResetLoading(true);
-    try {
-      const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
-        redirectTo: `${window.location.origin}/reset-password`,
-      });
-
-      if (error) throw error;
-
-      toast({
-        title: "Email envoyé",
-        description: "Vérifiez votre boîte mail pour réinitialiser votre mot de passe.",
-      });
-      setShowForgotPassword(false);
-      setResetEmail("");
-    } catch (error: any) {
-      toast({
-        title: "Erreur",
-        description: error.message || "Impossible d'envoyer l'email de réinitialisation.",
-        variant: "destructive",
-      });
-    } finally {
-      setResetLoading(false);
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center p-6 bg-[radial-gradient(circle_at_center,_rgba(201,162,77,0.05)_0%,_transparent_70%)]">
-      <div className="w-full max-w-md space-y-10">
-        <div className="text-center space-y-4">
-          <img src="/logo.png" alt="SB Digital" className="h-20 w-20 object-contain mx-auto mb-6 drop-shadow-[0_0_20px_rgba(201,162,77,0.3)]" />
-          <h1 className="text-4xl font-bold tracking-tight text-white">SB <span className="text-gold">Digital</span></h1>
-          <p className="text-muted-foreground/80 text-lg">
-            {showForgotPassword ? "Réinitialisez votre mot de passe." : "Connectez-vous à votre espace luxe."}
-          </p>
-        </div>
-
-        <Card className="glass-card p-8 border-none">
-          {showForgotPassword ? (
-            <>
-              <div className="mb-8">
-                <button
-                  onClick={() => setShowForgotPassword(false)}
-                  className="flex items-center gap-2 text-muted-foreground hover:text-white mb-4 transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  <span className="text-sm">Retour à la connexion</span>
-                </button>
-                <h2 className="text-2xl font-bold text-white mb-2">Mot de passe oublié</h2>
-                <p className="text-sm text-muted-foreground">Entrez votre email pour recevoir un lien de réinitialisation.</p>
-              </div>
-              <form onSubmit={handleForgotPassword} className="space-y-6">
-                <div className="space-y-3">
-                  <Label htmlFor="reset-email" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email</Label>
-                  <Input
-                    id="reset-email"
-                    type="email"
-                    placeholder="votre@email.com"
-                    className="bg-white/[0.03] border-white/[0.08] text-white h-12 rounded-xl focus:ring-gold/30"
-                    value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full luxury-button h-12" disabled={resetLoading}>
-                  {resetLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Envoyer le lien"}
-                </Button>
-              </form>
-            </>
-          ) : (
-            <>
-              <div className="mb-8">
-                <h2 className="text-2xl font-bold text-white mb-2">Connexion</h2>
-                <p className="text-sm text-muted-foreground">Entrez vos identifiants pour continuer.</p>
-              </div>
-              <form onSubmit={handleLogin} className="space-y-6">
-                <div className="space-y-3">
-                  <Label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="admin@agency.com"
-                    className="bg-white/[0.03] border-white/[0.08] text-white h-12 rounded-xl focus:ring-gold/30"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="password" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Mot de passe</Label>
-                    <button
-                      type="button"
-                      onClick={() => setShowForgotPassword(true)}
-                      className="text-xs text-gold hover:text-gold/80 transition-colors"
-                    >
-                      Mot de passe oublié ?
-                    </button>
-                  </div>
-                  <Input
-                    id="password"
-                    type="password"
-                    className="bg-white/[0.03] border-white/[0.08] text-white h-12 rounded-xl focus:ring-gold/30"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full luxury-button h-12" disabled={loading}>
-                  {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Accéder au Dashboard"}
-                </Button>
-              </form>
-            </>
-          )}
-        </Card>
-      </div>
-    </div>
-  );
+    } catch(e:any) {
+      const message = String(e?.message || '');
+      setError(/invalid login|invalid credentials/i.test(message) ? 'L’adresse e-mail ou le mot de passe est incorrect.' : /confirm/i.test(message) ? 'Confirmez votre adresse e-mail avant de vous connecter.' : /rate|too many/i.test(message) ? 'Trop de tentatives. Patientez quelques minutes avant de réessayer.' : 'Le service de connexion ne répond pas. Vos identifiants n’ont pas pu être vérifiés. Réessayez dans quelques instants.');
+    } finally {setBusy(false);}
+  }
+  return <main className="login-page"><section className="login-story"><a href="/" className="brand"><span className="brand-symbol" aria-hidden="true"/><span>SB Digital<small>Votre studio personnel</small></span></a><div className="login-editorial"><p className="eyebrow">VOTRE STUDIO. VOTRE RYTHME.</p><h1>La création,<br/><em>l’esprit libre.</em></h1><p>Votre contenu, vos échanges, vos prochaines étapes.<br className="hidden lg:block"/> Tout ce qu’il faut pour avancer à votre rythme.</p><div className="login-preview" aria-hidden="true"><div className="flex justify-between"><span className="text-sm">Une chose à la fois.</span><span className="text-xs text-muted-foreground">Votre espace</span></div>{['Retrouver mes priorités','Échanger avec l’équipe','Préparer la suite'].map((s,i)=><div key={s} className="preview-line"><span className={i===0?'preview-check checked':'preview-check'}>{i===0?<CheckCircle2 size={17}/>:String(i+1).padStart(2,'0')}</span><span>{s}</span><ArrowRight size={15}/></div>)}</div></div><p className="text-xs text-muted-foreground">Vos objectifs, vos projets, votre rythme.</p></section><section className="login-form-area"><div className="w-full max-w-[360px]"><p className="eyebrow mb-3">BIENVENUE CHEZ VOUS</p><h2 className="text-3xl font-semibold tracking-tight">{forgot?'Retrouver mon accès':'Ravi de vous retrouver.'}</h2><p className="text-sm text-muted-foreground mt-3 mb-8">{forgot?'Recevez un lien pour choisir un nouveau mot de passe.':'Connectez-vous pour retrouver votre espace de travail.'}</p><form onSubmit={submit} className="space-y-5"><div className="space-y-2"><Label htmlFor="email">Adresse e-mail</Label><Input id="email" type="email" autoComplete="username" placeholder="vous@exemple.fr" value={email} onChange={e=>setEmail(e.target.value)} required disabled={busy} className="h-12"/></div>{!forgot&&<div className="space-y-2"><div className="flex justify-between items-center"><Label htmlFor="password">Mot de passe</Label><button type="button" className="text-xs text-gold" onClick={()=>{setForgot(true);setError('');}}>Mot de passe oublié ?</button></div><div className="relative"><Input id="password" type={visible?'text':'password'} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required disabled={busy} className="h-12 pr-12"/><button type="button" className="absolute right-0 top-0 h-12 w-12 grid place-items-center text-muted-foreground" aria-label={visible?'Masquer le mot de passe':'Afficher le mot de passe'} onClick={()=>setVisible(!visible)}>{visible?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></div>}{error&&<p role="alert" className="form-error">{error}</p>}{sent&&<p role="status" className="form-success">Si un compte correspond à cette adresse, un lien de réinitialisation vous sera envoyé.</p>}<Button type="submit" disabled={busy} className="w-full h-12 justify-between">{busy?<><span>Un instant…</span><Loader2 size={18} className="animate-spin"/></>:<><span>{forgot?'Envoyer le lien':'Ouvrir mon espace'}</span><ArrowRight size={18}/></>}</Button>{forgot&&<button type="button" onClick={()=>{setForgot(false);setError('');setSent(false);}} className="text-sm text-muted-foreground flex items-center gap-2"><ArrowLeft size={16}/>Retour à la connexion</button>}</form><p className="text-xs text-muted-foreground mt-8 leading-relaxed">Un problème d’accès ? Contactez votre administrateur SB Digital.</p></div></section></main>;
 }
