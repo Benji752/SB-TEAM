@@ -39,7 +39,7 @@ Références : https://www.developers.snap.com/marketing-api/Public-Profile-API/
 
 - Migration des accès appliquée et vérifiée : accès anonyme refusé sur les sept tables testées, lecture modèle autorisée, modification de rôle bloquée, compte inconnu isolé.
 - Drive passé en privé ; aucun objet existant dans ce bucket. Téléversement et téléchargement d’un nouveau fichier restent à vérifier avec un fichier utilisateur.
-- Déploiement final promu ; domaine public HTTP 200 et nouvelle page de connexion observés. Contrôle connecté final en attente de connexion utilisateur.
+- Déploiement final promu ; domaine public HTTP 200 et nouvelle page de connexion observés. Connexion en production confirmée avec Benjamin : nouvel accueil, cartes de plateformes et calendrier réel chargés.
 - Vérifier le traitement planifié après publication ; aucun vrai gain ni faux bilan n’a été créé pour les tests.
 
 ## Publication et retour arrière
