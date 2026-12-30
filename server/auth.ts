@@ -41,8 +41,7 @@ export function setupAuth(app: Express) {
       req.user = { id: identity.id, numericId: profile.userId, user_id: profile.userId,
         username: profile.username, firstName: profile.username, email: identity.email,
         role: profile.role, avatarUrl: profile.avatarUrl, avatar_url: profile.avatarUrl };
-      const adminOnly = /^(\/dev\/|\/gamification\/reset|\/auth-logs|\/model-stats)/.test(req.path)
-        || (req.method === "PATCH" && /\/leads\/[^/]+\/validate$/.test(req.path));
+      const adminOnly = /^(\/admin\/|\/auth-logs|\/model-stats)/.test(req.path);
       if (adminOnly && profile.role !== "admin") return res.status(403).json({ error: "Accès administrateur requis" });
       if (req.method !== "GET" && req.body?.userId != null && Number(req.body.userId) !== profile.userId && profile.role !== "admin") {
         return res.status(403).json({ error: "Vous ne pouvez modifier que votre propre activité." });

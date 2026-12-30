@@ -1,3 +1,4 @@
+import { DriveAttachment } from "@/components/DriveAttachment";
 import { apiFetch } from "@/lib/apiFetch";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { DashboardLayout } from "@/components/DashboardLayout";
@@ -7,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { MessageSquare, Loader2, Eye, EyeOff, Users, User, ArrowLeft, Send, Paperclip, Image as ImageIcon, X, Download } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
-import { useGamificationData } from "@/hooks/useGamificationData";
+import { usePresence } from "@/hooks/usePresence";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // Notification sound using Web Audio API
@@ -78,7 +79,7 @@ export default function Messages() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const groupFileInputRef = useRef<HTMLInputElement>(null);
 
-  const { isUserOnline } = useGamificationData();
+  const { isUserOnline } = usePresence();
 
   // Keep refs in sync
   useEffect(() => { selectedUserRef.current = selectedUser; }, [selectedUser]);
@@ -110,8 +111,7 @@ export default function Messages() {
 
       if (error) throw error;
 
-      const { data } = supabase.storage.from('sb-drive').getPublicUrl(cleanName);
-      return data.publicUrl;
+      return `sb-drive://${cleanName}`;
     } catch (err: any) {
       console.error("Upload error:", err);
       return null;
@@ -158,48 +158,8 @@ export default function Messages() {
 
   // ========== MESSAGE CONTENT RENDERER ==========
   const renderMessageContent = (content: string, isMe: boolean) => {
-    if (isImageUrl(content)) {
-      const url = extractImageUrl(content);
-      return (
-        <div
-          className="cursor-pointer rounded-xl overflow-hidden max-w-[280px]"
-          onClick={() => setPreviewImage(url)}
-        >
-          <img
-            src={url}
-            alt="Image partagée"
-            className="w-full h-auto max-h-[300px] object-cover hover:opacity-90 transition-opacity"
-            loading="lazy"
-          />
-        </div>
-      );
-    }
-
-    if (isFileUrl(content)) {
-      const { name, url } = extractFileInfo(content);
-      return (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`flex items-center gap-3 p-3 rounded-xl border transition-all hover:scale-[1.02] ${
-            isMe
-              ? 'bg-black/10 border-black/20'
-              : 'bg-white/[0.05] border-white/[0.1]'
-          }`}
-        >
-          <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${
-            isMe ? 'bg-black/20' : 'bg-gold/10'
-          }`}>
-            <Download size={18} className={isMe ? 'text-black/70' : 'text-gold'} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className={`text-sm font-bold truncate ${isMe ? 'text-black' : 'text-white'}`}>{name}</p>
-            <p className={`text-[10px] font-bold uppercase tracking-widest ${isMe ? 'text-black/50' : 'text-white/30'}`}>Fichier partage</p>
-          </div>
-        </a>
-      );
-    }
+    if (isImageUrl(content)) return <DriveAttachment url={extractImageUrl(content)} name="Image partagée" image onPreview={setPreviewImage}/>;
+    if (isFileUrl(content)) {const file=extractFileInfo(content);return <DriveAttachment url={file.url} name={file.name}/>;}
 
     return <div className="font-medium break-words">{content}</div>;
   };

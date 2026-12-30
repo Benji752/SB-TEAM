@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/apiFetch";
-import { Switch, Route, useLocation } from "wouter";
+import { Switch, Route, Redirect, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -26,7 +26,7 @@ const Projects = lazy(() => import("@/pages/Projects"));
 const Landing = lazy(() => import("@/pages/Landing"));
 const ResetPassword = lazy(() => import("@/pages/ResetPassword"));
 const AITools = lazy(() => import("@/pages/AITools"));
-const Leaderboard = lazy(() => import("@/pages/Leaderboard"));
+const Rewards = lazy(() => import("@/pages/Rewards"));
 const Finances = lazy(() => import("@/pages/Finances"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
@@ -293,8 +293,9 @@ export default function App() {
                 <Route path="/logs">
                   <LogsPage />
                 </Route>
-                <Route path="/leaderboard">
-                  <Leaderboard />
+                <Route path="/leaderboard"><Redirect to="/rewards" /></Route>
+                <Route path="/rewards">
+                  <Rewards />
                 </Route>
                 <Route path="/finances">
                   <Finances />

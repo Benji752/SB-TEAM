@@ -5,24 +5,12 @@ import { supabase } from "@/lib/supabaseClient";
 export function useTasks() {
   const queryClient = useQueryClient();
 
-  const { data: tasks = [], isLoading } = useQuery({
+  const { data: tasks = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["tasks"],
     queryFn: async () => {
-      try {
-        const { data, error } = await supabase
-          .from('tasks')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          console.warn("[useTasks] Supabase error:", error.message);
-          return [];
-        }
-        return data || [];
-      } catch (error) {
-        console.error("[useTasks] Error:", error);
-        return [];
-      }
+      const {data,error}=await supabase.from('tasks').select('*').order('created_at',{ascending:false});
+      if(error)throw error;
+      return data||[];
     },
     retry: false,
     refetchOnWindowFocus: false,
@@ -36,6 +24,7 @@ export function useTasks() {
         { event: '*', schema: 'public', table: 'tasks' },
         () => {
           queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-tasks"] });
         }
       )
       .subscribe();
@@ -58,6 +47,7 @@ export function useTasks() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-tasks"] });
     }
   });
 
@@ -71,6 +61,7 @@ export function useTasks() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-tasks"] });
     }
   });
 
@@ -84,6 +75,7 @@ export function useTasks() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-tasks"] });
     }
   });
 
@@ -97,12 +89,15 @@ export function useTasks() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-tasks"] });
     }
   });
 
   return {
     tasks,
     isLoading,
+    isError,
+    refetch,
     createTask,
     toggleTask,
     deleteTask,

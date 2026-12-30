@@ -57,14 +57,21 @@ export default function Drive() {
   const [newFolderName, setNewFolderName] = useState("");
   const [showNewFolder, setShowNewFolder] = useState(false);
 
-  const { data: files, isLoading, refetch } = useQuery({
+  const { data: files, isLoading, isError, refetch } = useQuery({
     queryKey: ["drive-files", currentFolder],
+    staleTime:45*60*1000, refetchInterval:45*60*1000,
     queryFn: async () => {
       const { data: storageFiles, error } = await supabase.storage
         .from('sb-drive')
         .list(currentFolder || '', { sortBy: { column: 'created_at', order: 'desc' } });
       if (error) throw error;
-      return (storageFiles || []).filter(item => item.id !== null || item.name === '.emptyFolderPlaceholder' === false);
+      const visible=(storageFiles||[]).filter(item=>item.name!=='.emptyFolderPlaceholder');
+      const paths=visible.filter(item=>item.id!==null).map(item=>currentFolder?`${currentFolder}/${item.name}`:item.name);
+      if(!paths.length)return visible;
+      const {data:signed,error:signError}=await supabase.storage.from('sb-drive').createSignedUrls(paths,3600);
+      if(signError)throw signError;
+      const urls=new Map((signed||[]).map(item=>[item.path,item.signedUrl]));
+      return visible.map(item=>({...item,signedUrl:urls.get(currentFolder?`${currentFolder}/${item.name}`:item.name)}));
     }
   });
 
@@ -146,11 +153,7 @@ export default function Drive() {
     if (e.dataTransfer.files?.[0]) uploadFile(e.dataTransfer.files[0]);
   };
 
-  const getFileUrl = (file: any) => {
-    const path = currentFolder ? `${currentFolder}/${file.name}` : file.name;
-    const { data } = supabase.storage.from('sb-drive').getPublicUrl(path);
-    return data.publicUrl;
-  };
+  const getFileUrl = (file:any) => file.signedUrl || file.url || '';
 
   const getMimeType = (file: any) => file.metadata?.mimetype || '';
   const isFolder = (file: any) => file.id === null || file.metadata === null;
@@ -375,7 +378,7 @@ export default function Drive() {
         )}
 
         {/* File Grid */}
-        {isLoading ? (
+        {isError ? (<div role="alert" className="surface p-8"><p>Impossible de charger les fichiers.</p><Button variant="outline" onClick={() => refetch()}>Réessayer</Button></div>) : isLoading ? (
           <div className="flex items-center justify-center min-h-[300px]">
             <Loader2 className="h-10 w-10 animate-spin text-gold" />
           </div>

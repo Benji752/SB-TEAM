@@ -10,11 +10,11 @@ DO $$ DECLARE t text; p record; BEGIN
   EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY',t);
   EXECUTE format('REVOKE ALL ON public.%I FROM anon',t);
   FOR p IN SELECT policyname FROM pg_policies WHERE schemaname='public' AND tablename=t LOOP EXECUTE format('DROP POLICY %I ON public.%I',p.policyname,t); END LOOP;
-  IF t IN ('sb_wheel_draws','sb_presence_state') THEN CONTINUE; END IF;
+  IF t IN ('sb_wheel_draws','sb_presence_state','sb_weekly_reports','sb_weekly_draws','sb_reward_claims','gamification_profiles','xp_activity_log','work_sessions','hunter_leads','users') THEN EXECUTE format('REVOKE ALL ON public.%I FROM authenticated',t); CONTINUE; END IF;
   EXECUTE format('CREATE POLICY sb_admin_access ON public.%I FOR ALL TO authenticated USING (public.sb_admin()) WITH CHECK (public.sb_admin())',t);
   IF t IN ('tasks','events','client_requests','orders','projects','resources','savings_goals','prospects','drive_assets','drive_files','ai_chat_history') THEN
    EXECUTE format('CREATE POLICY sb_team_access ON public.%I FOR ALL TO authenticated USING (public.sb_member()) WITH CHECK (public.sb_member())',t);
-  ELSIF t IN ('profiles','gamification_profiles','xp_activity_log','work_sessions','models','stats','group_messages','hunter_leads') THEN
+  ELSIF t IN ('profiles','models','stats','group_messages') THEN
    EXECUTE format('CREATE POLICY sb_team_read ON public.%I FOR SELECT TO authenticated USING (public.sb_member())',t);
   END IF;
  END LOOP;
@@ -39,7 +39,7 @@ CREATE OR REPLACE FUNCTION public.sb_protect_message() RETURNS trigger LANGUAGE 
 DROP TRIGGER IF EXISTS sb_message_guard ON public.messages;
 CREATE TRIGGER sb_message_guard BEFORE UPDATE ON public.messages FOR EACH ROW EXECUTE FUNCTION public.sb_protect_message();
 ALTER VIEW public.gamification_leaderboard_view SET (security_invoker=true);
-REVOKE ALL ON public.gamification_leaderboard_view FROM anon;
+REVOKE ALL ON public.gamification_leaderboard_view FROM anon,authenticated;
 -- Remove existing unauthenticated access to the shared storage bucket.
 DROP POLICY IF EXISTS "Ajouter Fichiers SB Drive" ON storage.objects;
 DROP POLICY IF EXISTS "Public Access" ON storage.objects;

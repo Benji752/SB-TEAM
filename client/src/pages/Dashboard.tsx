@@ -1,65 +1,36 @@
-import { useState } from "react";
-import { Link } from "wouter";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Check, CalendarDays, MessageSquare, ShoppingBag, FolderOpen, Plus, Sparkles, CheckCircle2 } from "lucide-react";
-import { DashboardLayout } from "@/components/DashboardLayout";
-import { Button } from "@/components/ui/button";
-import { supabase } from "@/lib/supabaseClient";
-import { useAuth } from "@/hooks/use-auth";
-import { useGlobalUnread } from "@/hooks/useGlobalUnread";
-import { useGamificationData } from "@/hooks/useGamificationData";
-import { LeadValidation } from "@/components/LeadValidation";
-import { useToast } from "@/hooks/use-toast";
-const statusLabel: Record<string,string> = { pending:'À traiter', in_progress:'En cours', completed:'Terminée', delivered:'Livrée', paid:'Payée', cancelled:'Annulée' };
-function LoadState({query,empty}: {query:any;empty:string}) {
-  if(query.isLoading) return <p role="status" className="empty-copy">Chargement…</p>;
-  if(query.isError) return <div role="alert" className="empty-copy">Impossible de charger ces informations. <button className="text-gold underline" onClick={()=>query.refetch()}>Réessayer</button></div>;
-  if(!query.data?.length) return <p className="empty-copy">{empty}</p>;
-  return null;
+import {Link} from 'wouter';
+import PlatformInbox from '@/components/PlatformInbox';
+import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';
+import {ArrowRight,ArrowUpRight,Check,CalendarDays,MessageSquare,FolderOpen,Plus,Gift,ArrowDown} from 'lucide-react';
+import {DashboardLayout} from '@/components/DashboardLayout';
+import {supabase} from '@/lib/supabaseClient';
+import {useAuth} from '@/hooks/use-auth';
+import {useGlobalUnread} from '@/hooks/useGlobalUnread';
+import {useAgencyCalendar,calendarUrl} from '@/hooks/useAgencyCalendar';
+import {useToast} from '@/hooks/use-toast';
+import {PRIZES} from '@shared/rewards';
+const statusLabel:Record<string,string>={pending:'En attente',paid:'Payée',cancelled:'Annulée'};
+function LoadState({query,empty}:{query:any;empty:string}){
+ if(query.isLoading)return <p role="status" className="empty-copy">Chargement…</p>;
+ if(query.isError)return <p role="alert" className="empty-copy">Informations indisponibles. <button className="text-gold underline" onClick={()=>query.refetch()}>Réessayer</button></p>;
+ if(!query.data?.length)return <p className="empty-copy">{empty}</p>;return null;
 }
-export default function Dashboard() {
-  const { user } = useAuth(), cache = useQueryClient(), {toast} = useToast();
-  const [scope,setScope] = useState('mine');
-  const unread = useGlobalUnread(), team = useGamificationData();
-  const tasks = useQuery({queryKey:['dashboard-tasks',user?.id],enabled:!!user,queryFn:async()=>{
-    const {data,error}=await supabase.from('tasks').select('*').eq('is_done',false).order('created_at',{ascending:false}).limit(100);
-    if(error) throw error; return data || [];
-  }});
-  const events = useQuery({queryKey:['dashboard-events'],queryFn:async()=>{
-    const start=new Date(); start.setHours(0,0,0,0);
-    const {data,error}=await supabase.from('events').select('*').gte('date',start.toISOString()).order('date',{ascending:true}).limit(5);
-    if(error) throw error; return data||[];
-  }});
-  const orders = useQuery({queryKey:['dashboard-orders'],queryFn:async()=>{
-    const {data,error}=await supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(5);
-    if(error) throw error; return data||[];
-  }});
-  const tickets = useQuery({queryKey:['dashboard-tickets-count'],enabled:user?.role==='admin',queryFn:async()=>{
-    const {count,error}=await supabase.from('tickets').select('*',{count:'exact',head:true}).eq('status','pending');
-    if(error) throw error; return count||0;
-  }});
-  const complete = useMutation({mutationFn:async(id:number)=>{const {error}=await supabase.from('tasks').update({is_done:true}).eq('id',id);if(error)throw error;},onSuccess:()=>{
-    cache.invalidateQueries({queryKey:['dashboard-tasks']});cache.invalidateQueries({queryKey:['tasks']});toast({title:'Tâche terminée'});
-  },onError:()=>toast({title:'La tâche n’a pas été modifiée',description:'Réessayez dans quelques instants.',variant:'destructive'})});
-  const visibleTasks = (tasks.data||[]).filter(t=>scope==='all'||!t.assigned_to||[user?.id,user?.username,String(user?.numericId)].includes(String(t.assigned_to)))
-    .sort((a,b)=>{const priority:Record<string,number>={urgent:0,high:1,normal:2,low:3};return (priority[a.priority]??2)-(priority[b.priority]??2);});
-  const today = new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-  return <DashboardLayout><div className="home-page">
-    <div className="home-intro"><div><p className="eyebrow">{today}</p><h1>Bonjour{user?.username?`, ${user.username}`:''}.</h1><p>Votre journée commence ici.</p></div><Link href="/calendar" className="secondary-link"><CalendarDays size={16}/>Mon calendrier<ArrowRight size={15}/></Link></div>
-    <div className="home-overview">
-      <Link href="/tasks"><span>À faire</span><strong>{tasks.isLoading?'…':tasks.isError?'—':visibleTasks.length}</strong><small>tâches à retrouver <ArrowRight size={13}/></small></Link>
-      <Link href="/messages"><span>Messages</span><strong>{unread}</strong><small>non lus <ArrowRight size={13}/></small></Link>
-      <Link href="/calendar"><span>À venir</span><strong>{events.isLoading?'…':events.isError?'—':events.data?.length||0}</strong><small>prochains rendez-vous <ArrowRight size={13}/></small></Link>
-      <Link href={user?.role==='admin'?'/complaints':'/leaderboard'}><span>{user?.role==='admin'?'Réclamations':'Ma progression'}</span><strong>{user?.role==='admin'?(tickets.isError?'—':tickets.data??'…'):(team.leaderboard.find(m=>m.isCurrentUser)?.xp_total??'—')}</strong><small>{user?.role==='admin'?'à traiter':'points enregistrés'} <ArrowRight size={13}/></small></Link>
-    </div>
-    <div className="home-grid"><section className="surface priority-panel"><div className="section-heading"><div><p className="eyebrow">L’essentiel</p><h2>Une priorité après l’autre.</h2></div><Link href="/tasks" className="subtle-link">Tout voir<ArrowRight size={14}/></Link></div><div className="task-scope" role="group" aria-label="Filtrer les tâches"><button aria-pressed={scope==='mine'} onClick={()=>setScope('mine')}>Pour moi et à répartir</button><button aria-pressed={scope==='all'} onClick={()=>setScope('all')}>Toute l’équipe</button></div>
-      <LoadState query={tasks} empty="Aucune tâche ouverte. Vous êtes à jour."/>
-      {!tasks.isLoading&&!tasks.isError&&!visibleTasks.length&&!!tasks.data?.length&&<p className="empty-copy">Aucune tâche pour vous. Consultez celles de l’équipe si besoin.</p>}
-      <ul className="priority-list">{visibleTasks.slice(0,6).map(t=><li key={t.id}><button className="task-check" aria-label={`Terminer : ${t.title}`} disabled={complete.isPending} onClick={()=>complete.mutate(t.id)}><Check size={14}/></button><div className="min-w-0 flex-1"><Link href="/tasks" className="block text-sm font-medium">{t.title}</Link><p className="text-xs text-muted-foreground mt-1">{t.assigned_to===user?.id||t.assigned_to===user?.username?'Pour vous':t.assigned_to?'Assignée à l’équipe':'À répartir'}{t.due_date?` · Échéance ${new Date(t.due_date).toLocaleDateString('fr-FR')}`:''}</p></div>{['urgent','high'].includes(t.priority)&&<span className="priority-tag">{t.priority==='urgent'?'Urgent':'Prioritaire'}</span>}</li>)}</ul><Link href="/tasks" className="add-task"><Plus size={16}/>Ajouter une tâche</Link></section>
-      <aside className="surface agenda-panel"><div className="section-heading"><div><p className="eyebrow">Votre agenda</p><h2>Les prochains moments.</h2></div><CalendarDays size={20} className="text-gold"/></div><LoadState query={events} empty="Rien de prévu pour le moment."/><ul className="agenda-list">{events.data?.map(e=>{const d=new Date(e.date);return <li key={e.id}><div className="date-tile"><strong>{d.getDate()}</strong><small>{d.toLocaleDateString('fr-FR',{month:'short'})}</small></div><div><Link href="/calendar" className="text-sm font-medium">{e.title}</Link><p className="text-xs text-muted-foreground mt-1">{e.time||'Horaire à préciser'}</p>{e.description&&<p className="text-xs text-muted-foreground mt-1 line-clamp-2">{e.description}</p>}</div></li>;})}</ul><Link href="/calendar" className="subtle-link mt-5">Ouvrir mon calendrier<ArrowRight size={14}/></Link></aside>
-    </div>
-    <section className="quick-tools" aria-label="Mes outils">{[{label:'Écrire à l’équipe',hint:'Garder le contact',icon:MessageSquare,href:'/messages'},{label:'Mes fichiers',hint:'Tout au même endroit',icon:FolderOpen,href:'/drive'},{label:'Nouvelle commande',hint:'Passer à l’action',icon:ShoppingBag,href:'/orders'},{label:'IA Studio',hint:'Un coup de main',icon:Sparkles,href:'/ai-studio'}].map(i=><Link key={i.href} href={i.href}><i.icon size={19}/><span><strong>{i.label}</strong><small>{i.hint}</small></span><ArrowRight size={14}/></Link>)}</section>
-    <div className="home-grid"><section className="surface p-5 md:p-7"><div className="section-heading"><h2>Les dernières commandes</h2><Link href="/orders" className="subtle-link">Tout voir<ArrowRight size={14}/></Link></div><LoadState query={orders} empty="Aucune commande à afficher."/><div className="order-summary">{orders.data?.map(o=><Link href="/orders" key={o.id}><div><strong>{o.title||o.client_name||o.client_username||`Commande ${o.id}`}</strong><small>{o.created_at?new Date(o.created_at).toLocaleDateString('fr-FR'):''}</small></div><span className="status-chip">{statusLabel[o.status]||o.status||'À consulter'}</span><ArrowRight size={14}/></Link>)}</div></section><section className="surface p-5 md:p-7"><div className="section-heading"><h2>Avancer ensemble</h2><Link href="/leaderboard" className="subtle-link">Progression<ArrowRight size={14}/></Link></div><p className="text-sm text-muted-foreground mt-2 mb-5">Retrouvez votre équipe et vos récompenses.</p>{team.isLoading?<p role="status">Chargement…</p>:team.error?<p role="alert">Équipe momentanément indisponible.</p>:!team.leaderboard.length?<p className="empty-copy">Aucun membre à afficher.</p>:team.leaderboard.slice(0,5).map(m=><div key={m.user_id} className="team-row"><span className="account-avatar">{m.username?.slice(0,2)}</span><div className="flex-1"><span className="text-sm">{m.username}</span><p className="text-xs text-muted-foreground">{m.isOnline?'En ligne':'Hors ligne'}</p></div><span className="text-xs text-muted-foreground">{Number(m.xp_total||0).toLocaleString('fr-FR')} pts</span></div>)}</section></div>
-    {user?.role==='admin'&&<LeadValidation/>}
-  </div></DashboardLayout>;
+export default function Dashboard(){
+ const {user}=useAuth(),cache=useQueryClient(),{toast}=useToast(),unread=useGlobalUnread(),calendar=useAgencyCalendar();
+ const rewards=useQuery<any>({queryKey:['/api/rewards'],staleTime:15000});
+ const tasks=useQuery({queryKey:['dashboard-tasks'],queryFn:async()=>{const {data,error}=await supabase.from('tasks').select('*').eq('is_done',false).order('created_at',{ascending:false}).limit(100);if(error)throw error;return (data||[]).sort((a,b)=>{const rank:Record<string,number>={urgent:0,high:1,normal:2,low:3};return (rank[a.priority]??2)-(rank[b.priority]??2);});}});
+ const orders=useQuery({queryKey:['dashboard-orders'],queryFn:async()=>{const {data,error}=await supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(4);if(error)throw error;return data||[];}});
+ const complete=useMutation({mutationFn:async(id:string)=>{const {error}=await supabase.from('tasks').update({is_done:true}).eq('id',id);if(error)throw error;},onSuccess:()=>{cache.invalidateQueries({queryKey:['dashboard-tasks']});cache.invalidateQueries({queryKey:['tasks']});toast({title:'Tâche terminée'});},onError:()=>toast({title:'La tâche n’a pas été modifiée',variant:'destructive'})});
+ const report=rewards.data?.reports.find((r:any)=>r.week===rewards.data.currentWeek),tokens=report?.tokens??null;
+ const next=PRIZES.find(p=>p.threshold>(tokens??0)),today=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ return <DashboardLayout><div className="personal-home">
+  <header className="home-welcome"><div><p className="eyebrow">{today}</p><h1>Bonjour, {user?.username||'vous'}<span>.</span></h1><p>Un peu de clarté pour votre journée.</p></div><Link href="/profile" className="studio-chip"><span className="brand-symbol"/>MON STUDIO</Link></header>
+  <div className="home-feature-grid"><section className="home-goal"><div className="flex items-center justify-between"><span className="eyebrow">MON OBJECTIF DE LA SEMAINE</span><span className="goal-source">Stripchat</span></div><div className="home-goal-content"><div><h2>{tokens===null?'Chaque semaine,':tokens.toLocaleString('fr-FR')}<br/><span>{tokens===null?'une nouvelle possibilité.':'jetons gagnés.'}</span></h2><p>{rewards.isError?'Votre bilan est momentanément indisponible.':tokens===null?'Votre premier bilan donnera le départ.':`Votre progression vers ${next?.label.toLocaleLowerCase()||'tous les lots'}.`}</p></div><div className="goal-orbit" aria-hidden="true"><Gift size={44}/><span>À VOTRE<br/>RYTHME</span></div></div><div className="home-goal-bottom"><span>{next?`Prochain palier : ${next.threshold.toLocaleString('fr-FR')} jetons`:'Tous les lots sont débloqués'}</span><Link href="/rewards">Mes objectifs<ArrowUpRight size={18}/></Link></div></section>
+   <aside className="next-reward-note"><div className="note-top"><span>À GARDER EN VUE</span><ArrowDown size={20}/></div><Gift className="note-gift" size={34}/><h2>{next?.label||'Vos récompenses vous attendent.'}</h2><p>La prochaine petite victoire à débloquer.</p><Link href="/rewards">Voir mes récompenses<ArrowRight size={17}/></Link></aside></div>
+  <PlatformInbox/>
+  <nav className="daily-shortcuts" aria-label="Mes accès rapides"><Link href="/tasks"><span className="shortcut-icon"><Check/></span><div><strong>Mes tâches</strong><small>{tasks.isError?'À consulter':tasks.isLoading?'Chargement…':`${tasks.data?.length||0} à terminer`}</small></div><ArrowUpRight size={17}/></Link><Link href="/messages"><span className="shortcut-icon"><MessageSquare/></span><div><strong>Mes échanges</strong><small>{unread?`${unread} message${unread>1?'s':''} non lu${unread>1?'s':''}`:user?.role==='admin'?'Retrouver Laura':'Retrouver Benjamin'}</small></div><ArrowUpRight size={17}/></Link><Link href="/drive"><span className="shortcut-icon"><FolderOpen/></span><div><strong>Mes fichiers</strong><small>Tout à portée de main</small></div><ArrowUpRight size={17}/></Link></nav>
+  <div className="home-work-grid"><section className="tasks-editorial"><div className="section-heading"><div><p className="eyebrow">UN PAS APRÈS L’AUTRE</p><h2>Mes priorités.</h2></div><Link href="/tasks" className="subtle-link">Tout voir<ArrowUpRight size={16}/></Link></div><LoadState query={tasks} empty="Aucune tâche ouverte. Votre liste est à jour."/><ul className="priority-list">{tasks.data?.slice(0,5).map((task,i)=><li key={task.id}><span className="task-index">{String(i+1).padStart(2,'0')}</span><button className="task-check" aria-label={`Terminer : ${task.title}`} disabled={complete.isPending} onClick={()=>complete.mutate(task.id)}><Check size={14}/></button><Link href="/tasks" className="flex-1 text-sm font-medium">{task.title}</Link>{['urgent','high'].includes(task.priority)&&<span className="priority-tag">{task.priority==='urgent'?'Urgent':'Prioritaire'}</span>}</li>)}</ul><Link href="/tasks" className="add-task"><Plus size={16}/>Ajouter une tâche</Link></section>
+  <section className="agenda-editorial"><div className="section-heading"><div><p className="eyebrow">DE LA PLACE POUR L’ESSENTIEL</p><h2>Mon agenda.</h2></div><CalendarDays size={23}/></div>{calendar.isLoading?<p role="status" className="empty-copy">Chargement du planning…</p>:calendar.isError?<p role="alert" className="empty-copy">Le planning est momentanément indisponible.</p>:calendar.data?<iframe title="Prochains événements du calendrier" src={calendarUrl(calendar.data,true)!} loading="lazy" className="agenda-embed"/>:<p className="empty-copy">Ajoutez votre calendrier dans le profil pour le retrouver ici.</p>}<Link href="/calendar" className="subtle-link">Ouvrir mon calendrier<ArrowUpRight size={16}/></Link></section></div>
+  <section className="orders-editorial"><div className="section-heading"><div><p className="eyebrow">LE SUIVI, SIMPLEMENT</p><h2>Mes dernières commandes.</h2></div><Link href="/orders" className="subtle-link">Tout voir<ArrowUpRight size={16}/></Link></div><LoadState query={orders} empty="Aucune commande à afficher."/><div className="order-summary">{orders.data?.map(order=><Link href="/orders" key={order.id}><div><strong>{order.client_name}</strong><small>{order.service_type} · {new Date(order.created_at).toLocaleDateString('fr-FR')}</small></div><span className="order-amount">{Number(order.amount||0).toLocaleString('fr-FR')} €</span><span className="status-chip">{statusLabel[order.status]||order.status}</span><ArrowUpRight size={16}/></Link>)}</div></section>
+ </div></DashboardLayout>;
 }
