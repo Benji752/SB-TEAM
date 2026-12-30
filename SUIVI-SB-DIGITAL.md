@@ -1,12 +1,12 @@
 # SB Digital — suivi de la refonte
 
-État au 30 décembre 2026. La refonte est publiée sur https://www.sb-digital.pro (déploiement `dpl_9NvZffkZBDd3oJth8UcQKuh7XEik`).
+État au 30 décembre 2026. La refonte est publiée sur https://www.sb-digital.pro. Dernière publication : `dpl_ExEw785qgMcuh3bKef13q2QzoLND`, avec le nouveau favicon, vérifié par sa réponse HTTP et ses octets identiques au symbole de studio.
 
 ## Réalisé
 
 - Projet Supabase `rasqphyhnbkfdtubtnxk` remis en service et renommé SB Digital.
 - Connexion vérifiée avec le compte Benjamin sur deux aperçus Vercel.
-- Identité sombre, rose vif et symbole de studio ; navigation simplifiée et accueil contrasté.
+- Identité sombre, rose vif et symbole de studio ; navigation simplifiée et accueil contrasté. Le favicon et l’icône d’écran d’accueil utilisent le nouveau symbole.
 - Classement collectif, XP, niveaux, points de présence et références nominatives aux anciens membres retirés du code actif.
 - Suivi personnel des jetons Stripchat, bilans hebdomadaires et récompenses enregistrées côté serveur.
 - Tables hebdomadaires créées dans Supabase et protégées contre les accès directs des clients.
@@ -44,8 +44,10 @@ Références : https://www.developers.snap.com/marketing-api/Public-Profile-API/
 
 ## Publication et retour arrière
 
-Aperçu connecté contrôlé : `dpl_5KJTWPYr4J4hh3EnZzkWcVfhf6Hi`. Version publiée avec le widget : `dpl_9NvZffkZBDd3oJth8UcQKuh7XEik`.
+Aperçu connecté contrôlé : `dpl_5KJTWPYr4J4hh3EnZzkWcVfhf6Hi`. Version publiée avec le widget puis le favicon : `dpl_ExEw785qgMcuh3bKef13q2QzoLND`.
 Version de production précédente : `AaxscEwJZKi6acLdmkkBdo2EDdEG`.
 La restriction des données doit rester active en cas de retour arrière du code. L’ancienne interface collective dépend de tables désormais obsolètes et ne constitue pas un retour fonctionnel complet après migration.
 
 L’export local des variables de production a été refusé par le contrôle automatique d’autorisation. Le travail s’est poursuivi avec les variables déjà hébergées, sans les exporter.
+
+Code sauvegardé sur GitHub : branche `codex/sb-digital-refresh`, demande de revue https://github.com/Benji752/SB-TEAM/pull/21. La branche principale GitHub n’a pas été modifiée.
