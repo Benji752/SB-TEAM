@@ -81,7 +81,7 @@ export default function ResetPassword() {
     <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center p-6 bg-[radial-gradient(circle_at_center,_rgba(201,162,77,0.05)_0%,_transparent_70%)]">
       <div className="w-full max-w-md space-y-10">
         <div className="text-center space-y-4">
-          <img src="/logo.png" alt="SB Digital" className="h-20 w-20 object-contain mx-auto mb-6 drop-shadow-[0_0_20px_rgba(201,162,77,0.3)]" />
+          <img src="/sb-studio-symbol.png" alt="SB Digital" className="h-20 w-20 object-contain mx-auto mb-6 drop-shadow-[0_0_20px_rgba(201,162,77,0.3)]" />
           <h1 className="text-4xl font-bold tracking-tight text-white">SB <span className="text-gold">Digital</span></h1>
           <p className="text-muted-foreground/80 text-lg">Réinitialisez votre mot de passe</p>
         </div>

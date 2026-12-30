@@ -58,7 +58,7 @@ export function HeartbeatTracker() {
     const sendHeartbeat = async () => {
       const timeSinceLastActivity = Date.now() - lastActivityRef.current;
       
-      if (timeSinceLastActivity > ACTIVITY_THRESHOLD) {
+      if (document.visibilityState !== 'visible' || timeSinceLastActivity > ACTIVITY_THRESHOLD) {
         setIsActive(false);
         return;
       }

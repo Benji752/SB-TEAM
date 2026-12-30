@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/use-auth";
@@ -55,18 +56,10 @@ export function useGamificationData() {
   const { data: leaderboard = [], isLoading, error, refetch } = useQuery<LeaderboardUser[]>({
     queryKey: ["/api/gamification/leaderboard-view"],
     queryFn: async () => {
-      try {
-        const res = await fetch("/api/gamification/leaderboard-view", { credentials: "include" });
-        if (!res.ok || res.status === 204) {
-          console.warn(`[useGamificationData] Fallback: status ${res.status}`);
-          return [];
-        }
-        const data = await res.json();
-        return Array.isArray(data) ? data : [];
-      } catch (error) {
-        console.error("[useGamificationData] Error:", error);
-        return [];
-      }
+      const res = await apiFetch("/api/gamification/leaderboard-view");
+      if (!res.ok) throw new Error("Classement momentanément indisponible");
+      const data = await res.json();
+      return Array.isArray(data) ? data : [];
     },
     select: (data: any[]) => {
       return data.map((u) => ({

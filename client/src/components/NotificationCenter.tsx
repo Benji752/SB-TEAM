@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { Bell, MessageSquare, ShoppingCart, CheckSquare, AlertCircle, Trophy, X } from "lucide-react";
@@ -135,7 +136,7 @@ export function NotificationCenter() {
 
       // ===== 3. RECENT ORDERS (last 8 via API) =====
       try {
-        const res = await fetch("/api/orders", { credentials: "include" });
+        const res = await apiFetch("/api/orders", { credentials: "include" });
         if (res.ok) {
           const orders = await res.json();
           const recent = (orders || [])
@@ -214,7 +215,7 @@ export function NotificationCenter() {
 
       // ===== 6. XP / GAMIFICATION ACTIVITY =====
       try {
-        const res = await fetch("/api/gamification/activity", { credentials: "include" });
+        const res = await apiFetch("/api/gamification/activity", { credentials: "include" });
         if (res.ok) {
           const activities = await res.json();
           const myActivities = (activities || [])

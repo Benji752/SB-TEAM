@@ -39,7 +39,7 @@ export function Sidebar() {
   return (
     <div className="hidden md:flex flex-col w-64 glass-card border-r fixed h-screen overflow-y-auto z-40 rounded-none">
       <div className="p-8 flex items-center gap-3">
-        <img src="/logo.png" alt="SB" className="h-9 w-9 object-contain" />
+        <img src="/sb-studio-symbol.png" alt="SB" className="h-9 w-9 object-contain" />
         <span className="font-bold text-xl tracking-tight text-white">SB Digital</span>
       </div>
 

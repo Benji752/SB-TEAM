@@ -1,3 +1,5 @@
+import { registerPresenceRoutes } from "./presence";
+import { registerWheelRoutes } from "./wheel";
 import { Express } from "express";
 import { setupAuth, isMockAuthEnabled, getCurrentUser, requireAuth, getUserNumericId } from "./auth";
 import { registerChatgptReadRoutes } from "./chatgptReadApi";
@@ -57,42 +59,18 @@ async function awardXP(userId: number, xpAmount: number, actionType: string, des
 }
 
 export async function registerRoutes(_httpServer: any, app: Express) {
-  // ========== DEV ROUTE - NO AUTH MIDDLEWARE ==========
-  // This route bypasses all auth for admin season reset
+  registerChatgptReadRoutes(app);
+  setupAuth(app);
+  registerWheelRoutes(app);
+  registerPresenceRoutes(app);
+  // Administrator-only season maintenance (guarded by setupAuth).
   app.post("/api/dev/reset-season", async (req, res) => {
     try {
       const { userId, username } = req.body;
 
       console.log('[RESET] Tentative par:', userId, username);
 
-      // Check admin by username (most reliable - avoids UUID format issues)
-      let isAdmin = false;
-      if (username) {
-        const result = await db.execute(
-          sql`SELECT role FROM profiles WHERE username = ${username} LIMIT 1`
-        );
-        if (result.rows?.length && result.rows[0].role === 'admin') {
-          isAdmin = true;
-        }
-        // Special case: Benjamin always passes
-        if (username === 'Benjamin') {
-          isAdmin = true;
-        }
-      }
-
-      // Fallback: check by numeric user_id in users table
-      if (!isAdmin && userId) {
-        const numId = typeof userId === 'number' ? userId : parseInt(String(userId), 10);
-        if (!isNaN(numId)) {
-          const result = await db.execute(
-            sql`SELECT role FROM users WHERE id = ${numId} LIMIT 1`
-          );
-          if (result.rows?.length && result.rows[0].role === 'admin') {
-            isAdmin = true;
-          }
-        }
-      }
-
+      const isAdmin = getCurrentUser(req).role === "admin";
       if (!isAdmin) {
         return res.status(403).json({ error: "Interdit. Tu n'es pas admin." });
       }
@@ -126,8 +104,7 @@ export async function registerRoutes(_httpServer: any, app: Express) {
     }
   });
 
-  setupAuth(app);
-  registerChatgptReadRoutes(app);
+
 
   // Recent Activities
   app.get("/api/activities/orders", async (req, res) => {
@@ -891,8 +868,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       // Also sync profiles.is_online = true
       await db.execute(sql`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
 
-      // Award XP for presence
-      await awardXP(userId, XP_PER_PRESENCE, "presence", `Présence active +${XP_PER_PRESENCE} XP`);
+      // Presence points are granted only by the serialized heartbeat handler.
 
       res.json({ success: true, timestamp: now.toISOString() });
     } catch (error: any) {
@@ -1032,20 +1008,9 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       const endTime = new Date();
       const durationMinutes = Math.floor((endTime.getTime() - new Date(session.startTime).getTime()) / 60000);
       
-      // Calculate XP: 10 XP per 30 minutes
-      const profile = await db.select().from(gamificationProfiles)
-        .where(eq(gamificationProfiles.userId, userId))
-        .limit(1);
-      
-      const multiplier = profile.length ? profile[0].roleMultiplier : 1.0;
-      let pointsEarned = Math.floor(durationMinutes / 10) * XP_PER_PRESENCE * multiplier;
-      
-      // Night owl bonus - based on shift START time, not end time
-      const shiftStartTime = new Date(session.startTime);
-      if (isNightOwlTime(shiftStartTime)) {
-        pointsEarned += NIGHT_OWL_BONUS;
-      }
-      
+      // The heartbeat awards active-time XP; ending a timer must not award it twice.
+      const pointsEarned = 0;
+
       // Update session
       await db.update(workSessions)
         .set({
@@ -1066,7 +1031,7 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       res.json({ 
         durationMinutes, 
         pointsEarned: Math.floor(pointsEarned),
-        nightOwlBonus: isNightOwlTime()
+        nightOwlBonus: false
       });
     } catch (error: any) {
       console.error("Shift stop error:", error);
@@ -1089,123 +1054,6 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
     } catch (error: any) {
       console.error("Active session error:", error);
       res.json(null);
-    }
-  });
-
-  // ========== AUTO-TRACKING HEARTBEAT ==========
-  
-  // Heartbeat - auto-track presence (+10 XP every 10 minutes) + Daily login bonus
-  app.post("/api/gamification/heartbeat", async (req, res) => {
-    try {
-      const schema = z.object({ 
-        userId: z.number(),
-        username: z.string().optional()
-      });
-      const result = schema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ error: "Invalid request body" });
-      }
-      const { userId, username } = result.data;
-      
-      // Get user's gamification profile (create if doesn't exist, race-condition safe)
-      let profile = await db.select().from(gamificationProfiles)
-        .where(eq(gamificationProfiles.userId, userId))
-        .limit(1);
-
-      if (!profile.length) {
-        // Get role from current user (MOCK_AUTH compatible)
-        const currentUser = getCurrentUser(req);
-        const userRole = currentUser?.role?.toLowerCase() || 'staff';
-
-        const roleMultiplier = (userRole === 'admin' || userRole === 'staff') ? 2.0 : 1.0;
-
-        // Use ON CONFLICT to avoid duplicate key errors from concurrent heartbeats
-        await db.execute(sql`
-          INSERT INTO gamification_profiles (user_id, username, xp_total, level, current_streak, role_multiplier)
-          VALUES (${userId}, ${username || 'Utilisateur'}, 0, 1, 0, ${roleMultiplier})
-          ON CONFLICT (user_id) DO NOTHING
-        `);
-        profile = await db.select().from(gamificationProfiles)
-          .where(eq(gamificationProfiles.userId, userId))
-          .limit(1);
-      }
-      
-      // Update lastActiveAt timestamp and always update username if provided
-      const now = new Date();
-      const updateData: any = { lastActiveAt: now, updatedAt: now };
-      if (username) {
-        updateData.username = username;
-      }
-      await db.update(gamificationProfiles)
-        .set(updateData)
-        .where(eq(gamificationProfiles.userId, userId));
-
-      // Sync profiles.is_online = true
-      await db.execute(sql`UPDATE profiles SET is_online = true WHERE user_id = ${userId}`);
-      
-      // Check for daily login bonus (+50 XP first connection of the day)
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      
-      const todayLoginCheck = await db.select().from(xpActivityLog)
-        .where(and(
-          eq(xpActivityLog.userId, userId),
-          eq(xpActivityLog.actionType, "daily_login"),
-          gte(xpActivityLog.createdAt, today)
-        ))
-        .limit(1);
-      
-      let loginBonusAwarded = false;
-      if (!todayLoginCheck.length) {
-        // Award daily login bonus
-        await awardXP(userId, XP_LOGIN_BONUS, "daily_login", `Bonus connexion quotidienne +${XP_LOGIN_BONUS} XP`);
-        loginBonusAwarded = true;
-      }
-      
-      // Award XP for presence (10 XP per 10-minute heartbeat)
-      const xpGained = XP_PER_PRESENCE;
-      const multiplier = profile[0].roleMultiplier || 1.0;
-      const finalXp = Math.floor(xpGained * multiplier);
-      
-      await awardXP(userId, finalXp, "presence", `Présence active +${finalXp} XP`);
-      
-      // Track today's active time using a dedicated auto-tracking session
-      const todayDate = new Date();
-      todayDate.setHours(0, 0, 0, 0);
-      
-      // Find today's auto-tracking session (pointsEarned = -1 is our marker for auto sessions)
-      const todayAutoSession = await db.select().from(workSessions)
-        .where(and(
-          eq(workSessions.userId, userId),
-          gte(workSessions.startTime, todayDate),
-          eq(workSessions.isActive, false),
-          sql`${workSessions.pointsEarned} = -1`
-        ))
-        .limit(1);
-      
-      // Create or update auto-tracking session
-      if (!todayAutoSession.length) {
-        await db.insert(workSessions).values({
-          userId,
-          startTime: new Date(),
-          endTime: new Date(),
-          durationMinutes: 5,
-          pointsEarned: -1, // Marker for auto-tracking session
-          isActive: false
-        });
-      } else {
-        await db.update(workSessions)
-          .set({
-            durationMinutes: sql`${workSessions.durationMinutes} + 5`,
-            endTime: new Date()
-          })
-          .where(eq(workSessions.id, todayAutoSession[0].id));
-      }
-      
-      res.json({ xpGained: finalXp, message: "Heartbeat recorded" });
-    } catch (error: any) {
-      console.error("Heartbeat error:", error);
-      res.json({ xpGained: 0, message: "Heartbeat failed silently" }); // Don't crash
     }
   });
 
@@ -1337,35 +1185,6 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
     }
   });
 
-  // Get today's active time for a user (auto-tracking only)
-  app.get("/api/gamification/today-time/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      
-      // Only get auto-tracking sessions (pointsEarned = -1 is our marker)
-      const sessions = await db.select().from(workSessions)
-        .where(and(
-          eq(workSessions.userId, userId),
-          gte(workSessions.startTime, today),
-          sql`${workSessions.pointsEarned} = -1`
-        ));
-      
-      const totalMinutes = sessions.reduce((acc, s) => acc + (s.durationMinutes || 0), 0);
-      
-      res.json({ 
-        userId,
-        todayMinutes: totalMinutes,
-        formatted: `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`
-      });
-    } catch (error: any) {
-      console.error("Today time error:", error);
-      res.json({ userId: parseInt(req.params.userId), todayMinutes: 0, formatted: "0h 0m" });
-    }
-  });
-
   // ========== HUNTER LEADS ==========
 
   // Declare a new lead
@@ -1380,7 +1199,8 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
       if (!result.success) {
         return res.status(400).json({ error: "Invalid request body", details: result.error });
       }
-      const { clientUsername, platform, finderId } = result.data;
+      const { clientUsername, platform } = result.data;
+      const finderId = getCurrentUser(req).numericId;
       
       const lead = await db.insert(hunterLeads).values({
         clientUsername,
@@ -1582,7 +1402,9 @@ Exemple: ["Post 1...", "Post 2...", "Post 3..."]`;
   // Send a group message
   app.post("/api/group-messages", async (req, res) => {
     try {
-      const { senderId, senderUsername, content } = req.body;
+      const { content } = req.body;
+      const sender = getCurrentUser(req);
+      const senderId = sender.numericId, senderUsername = sender.username;
 
       if (!senderId || !senderUsername || !content?.trim()) {
         return res.status(400).json({ error: "Missing required fields" });

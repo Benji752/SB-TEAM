@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useState } from "react";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { Card } from "@/components/ui/card";
@@ -103,7 +104,7 @@ function XpProgressBar({ xp, level }: { xp: number; level: number }) {
           <motion.div 
             className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white/50"
             animate={{ opacity: [0.3, 0.8, 0.3] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            transition={{ duration: 1.5, repeat: 0 }}
           />
         </motion.div>
       </div>
@@ -138,7 +139,7 @@ function MyScoreCard({ profile, rank, todayTime }: { profile: GamificationProfil
           <div className="relative shrink-0 self-center md:self-auto">
             <div className={`w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black ${
               profile.level >= 50 
-                ? "bg-gradient-to-br from-sky-300 via-blue-400 to-indigo-600 text-white shadow-[0_0_40px_rgba(56,189,248,0.7)] ring-4 ring-sky-400/60 animate-pulse"
+                ? "bg-gradient-to-br from-sky-300 via-blue-400 to-indigo-600 text-white shadow-[0_0_40px_rgba(56,189,248,0.7)] ring-4 ring-sky-400/60"
                 : profile.level >= 10
                   ? "bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 text-black shadow-[0_0_30px_rgba(251,191,36,0.6)] ring-4 ring-yellow-400/50"
                   : "bg-gradient-to-br from-cyan-300 via-cyan-400 to-blue-600 text-black shadow-[0_0_30px_rgba(34,211,238,0.5)] ring-4 ring-cyan-500/30"
@@ -225,7 +226,7 @@ function LeaderboardCard({ profile, rank, todayTime, isCurrentUser }: { profile:
     
     // Niveau 50+: Diamant (bleu brillant)
     if (level >= 50) {
-      return "bg-gradient-to-br from-sky-300 via-blue-400 to-indigo-600 text-white shadow-[0_0_40px_rgba(56,189,248,0.7)] ring-4 ring-sky-400/60 animate-pulse";
+      return "bg-gradient-to-br from-sky-300 via-blue-400 to-indigo-600 text-white shadow-[0_0_40px_rgba(56,189,248,0.7)] ring-4 ring-sky-400/60";
     }
     
     // Niveau 10+: Or (doré)
@@ -245,7 +246,7 @@ function LeaderboardCard({ profile, rank, todayTime, isCurrentUser }: { profile:
   return (
     <motion.div 
       variants={itemVariants}
-      whileHover={{ scale: 1.02, y: -4 }}
+      
       transition={{ type: "spring", stiffness: 300 }}
     >
       <Card className={`${getCardStyle()} rounded-2xl p-4 md:p-6 relative overflow-hidden`}>
@@ -496,7 +497,7 @@ function SeasonRewards({ currentLevel }: { currentLevel: number }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.02, y: -4 }}
+              
               className={`relative rounded-xl border-2 p-5 backdrop-blur-sm transition-all duration-300 ${
                 isUnlocked 
                   ? `${reward.colors.border} ${reward.colors.glow} bg-gradient-to-br ${reward.colors.bg}` 
@@ -594,7 +595,7 @@ function RulesCard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            whileHover={{ scale: 1.05, y: -5 }}
+            
             className={`p-5 bg-gradient-to-br ${colorMap[rule.color]} rounded-xl border backdrop-blur-sm`}
           >
             <rule.icon className="mb-3" size={24} />
@@ -619,7 +620,7 @@ export default function Leaderboard() {
   const resetSeasonMutation = useMutation({
     mutationFn: async () => {
       // Direct API call - bypasses auth middleware
-      const response = await fetch('/api/dev/reset-season', {
+      const response = await apiFetch('/api/dev/reset-season', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: (user as any)?.numericId || (user as any)?.user_id, username: (user as any)?.username || 'Benjamin' })
@@ -733,7 +734,7 @@ export default function Leaderboard() {
             <motion.div 
               className="absolute -inset-4 bg-gradient-to-r from-gold/20 via-transparent to-purple-500/20 blur-2xl"
               animate={{ opacity: [0.3, 0.6, 0.3] }}
-              transition={{ duration: 3, repeat: Infinity }}
+              transition={{ duration: 3, repeat: 0 }}
             />
             <h1 className="text-2xl md:text-4xl font-black text-white flex items-center gap-3 md:gap-4 relative">
               <div className="p-2 md:p-3 bg-gradient-to-br from-gold/30 to-amber-600/20 rounded-xl border border-gold/30 shadow-[0_0_20px_rgba(234,179,8,0.3)]">
@@ -780,8 +781,8 @@ export default function Leaderboard() {
           </motion.div>
         )}
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <motion.div variants={itemVariants} class="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <motion.div variants={itemVariants} className="lg:col-span-2 space-y-4">
             <h2 className="text-white/70 uppercase tracking-widest text-sm font-bold flex items-center gap-3 ml-2">
               <Crown size={18} className="text-gold" />
               Classement
@@ -793,7 +794,7 @@ export default function Leaderboard() {
                 <motion.div 
                   className="w-12 h-12 border-4 border-gold/30 border-t-gold rounded-full"
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                  transition={{ duration: 1, repeat: 0, ease: "linear" }}
                 />
               </div>
             ) : (

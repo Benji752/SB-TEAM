@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -92,7 +93,7 @@ export default function ProfilePage() {
       setSavingProfile(true);
 
       // Update username and bio via server API
-      const res = await fetch("/api/profiles/update", {
+      const res = await apiFetch("/api/profiles/update", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

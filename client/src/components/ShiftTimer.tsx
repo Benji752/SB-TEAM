@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,7 +20,7 @@ export function ShiftTimer({ userId }: ShiftTimerProps) {
   useEffect(() => {
     const fetchActiveSession = async () => {
       try {
-        const response = await fetch(`/api/gamification/shift/active/${userId}`);
+        const response = await apiFetch(`/api/gamification/shift/active/${userId}`);
         const session = await response.json();
         if (session && session.isActive) {
           setIsActive(true);
@@ -97,7 +98,7 @@ export function ShiftTimer({ userId }: ShiftTimerProps) {
       
       toast({
         title: "Shift terminé",
-        description: `+${data.pointsEarned} XP gagnés ! ${data.nightOwlBonus ? "🌙 Bonus Night Owl !" : ""}`,
+        description: "Session enregistrée. Les points de présence sont comptés automatiquement pendant votre activité.",
       });
     } catch (error: any) {
       toast({
@@ -128,7 +129,7 @@ export function ShiftTimer({ userId }: ShiftTimerProps) {
             <div className="flex items-center gap-2 bg-green-500/20 border border-green-500/30 px-3 py-1.5 rounded-full">
               <motion.div
                 animate={{ opacity: [1, 0.3, 1] }}
-                transition={{ repeat: Infinity, duration: 1.5 }}
+                transition={{ repeat: 0, duration: 1.5 }}
                 className="w-2 h-2 bg-green-500 rounded-full"
               />
               <Clock size={14} className="text-green-400" />

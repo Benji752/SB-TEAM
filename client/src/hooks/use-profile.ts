@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@shared/routes";
 import { type InsertProfile } from "@shared/schema";
@@ -7,7 +8,7 @@ export function useProfile() {
     queryKey: [api.profiles.me.path],
     queryFn: async () => {
       try {
-        const res = await fetch(api.profiles.me.path, { credentials: "include" });
+        const res = await apiFetch(api.profiles.me.path, { credentials: "include" });
         if (res.status === 404 || res.status === 204) return null;
         if (!res.ok) {
           console.warn(`[useProfile] Fallback: status ${res.status}`);
@@ -29,7 +30,7 @@ export function useUpdateProfile() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (updates: Partial<InsertProfile>) => {
-      const res = await fetch(api.profiles.update.path, {
+      const res = await apiFetch(api.profiles.update.path, {
         method: api.profiles.update.method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updates),

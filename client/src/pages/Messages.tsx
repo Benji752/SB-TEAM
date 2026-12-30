@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { Card } from "@/components/ui/card";
@@ -133,7 +134,7 @@ export default function Messages() {
       const { error } = await supabase
         .from('group_messages')
         .insert({
-          sender_id: currentUser.id,
+          sender_id: currentUserProfile.user_id,
           sender_username: currentUserProfile.username,
           content,
         });
@@ -349,7 +350,7 @@ export default function Messages() {
       setGroupMessages(data || []);
     } catch {
       try {
-        const response = await fetch('/api/group-messages');
+        const response = await apiFetch('/api/group-messages');
         if (response.ok) {
           const data = await response.json();
           setGroupMessages(data || []);
@@ -414,13 +415,13 @@ export default function Messages() {
       const { error } = await supabase
         .from('group_messages')
         .insert({
-          sender_id: currentUser.id,
+          sender_id: currentUserProfile.user_id,
           sender_username: currentUserProfile.username,
           content: text,
         });
 
       if (error) {
-        await fetch('/api/group-messages', {
+        await apiFetch('/api/group-messages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiFetch";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@shared/routes";
 
@@ -6,7 +7,7 @@ export function useStats() {
     queryKey: [api.stats.get.path],
     queryFn: async () => {
       try {
-        const res = await fetch(api.stats.get.path, { credentials: "include" });
+        const res = await apiFetch(api.stats.get.path, { credentials: "include" });
         if (!res.ok || res.status === 204) {
           console.warn(`[useStats] Fallback: status ${res.status}`);
           return [];
