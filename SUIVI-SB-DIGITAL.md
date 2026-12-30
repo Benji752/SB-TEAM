@@ -57,3 +57,9 @@ Code sauvegardé sur GitHub : branche `codex/sb-digital-refresh`, demande de rev
 
 À la demande de Benjamin, abandon des compteurs externes et des intégrations. Le grand bloc de cartes est remplacé par un encart « N’oublie pas tes messages », à droite sous la récompense (empilé sur mobile), avec les liens VendsTaCulotte, Stripchat et Snapchat Web. Suppression des statuts inconnus, des dates d’ouverture et de leur stockage local. Aucun changement de données ou de messagerie interne.
 Validation : TypeScript, build de production et git diff --check réussis.
+
+## Ambiances saisonnières
+
+Animations automatiques selon la date à Paris : hiver et Noël (neige), Nouvel An (éclats), Saint-Valentin (cœurs), Pâques mobile (œufs), printemps (fleurs), fête de la musique, 14 juillet, été, automne (feuilles) et Halloween (citrouilles). Décoration visuelle uniquement, aucune donnée métier modifiée.
+À la demande de Benjamin, effets plus présents : 42 particules sur ordinateur, 24 sur mobile. Neige progressive sur les cartes : fine couche en 240 secondes, petits amas se détachant par cycles décalés de 270 à 390 secondes, sans chute simultanée de toute la bordure. Décors de feuilles et citrouilles également sur les cartes.
+Pause mémorisée sur l’appareil, respect de prefers-reduced-motion, suspension des animations en onglet masqué, aucun blocage des clics. Vérification visuelle sur l’aperçu local, pause puis rechargement contrôlés, dimensions ordinateur contrôlées sans débordement. TypeScript, 20 tests et build réussis.

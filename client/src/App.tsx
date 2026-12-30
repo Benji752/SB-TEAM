@@ -1,3 +1,4 @@
+import SeasonalAtmosphere from '@/components/SeasonalAtmosphere';
 import { apiFetch } from "@/lib/apiFetch";
 import { Switch, Route, Redirect, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
@@ -305,6 +306,7 @@ export default function App() {
             </>
           )}
         </Suspense>
+        <SeasonalAtmosphere />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
