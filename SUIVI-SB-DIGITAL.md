@@ -50,4 +50,10 @@ La restriction des données doit rester active en cas de retour arrière du code
 
 L’export local des variables de production a été refusé par le contrôle automatique d’autorisation. Le travail s’est poursuivi avec les variables déjà hébergées, sans les exporter.
 
-Code sauvegardé sur GitHub : branche `codex/sb-digital-refresh`, demande de revue https://github.com/Benji752/SB-TEAM/pull/21. La branche principale GitHub n’a pas été modifiée.
+Code sauvegardé sur GitHub : branche `codex/sb-digital-refresh`, demande de revue https://github.com/Benji752/SB-TEAM/pull/21. La PR nº21 a été fusionnée dans main avec l’accord de Benjamin (commit 08de6eaaea33647dd479e903156e8004d6aa9b10).
+
+
+## Simplification des liens de messagerie
+
+À la demande de Benjamin, abandon des compteurs externes et des intégrations. Le grand bloc de cartes est remplacé par un encart « N’oublie pas tes messages », à droite sous la récompense (empilé sur mobile), avec les liens VendsTaCulotte, Stripchat et Snapchat Web. Suppression des statuts inconnus, des dates d’ouverture et de leur stockage local. Aucun changement de données ou de messagerie interne.
+Validation : TypeScript, build de production et git diff --check réussis.
