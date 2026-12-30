@@ -69,3 +69,8 @@ Pause mémorisée sur l’appareil, respect de prefers-reduced-motion, suspensio
 Remplacement complet des pictogrammes et emojis par un moteur Canvas 2D original, avec trois plans flous/nets, vent cohérent, formes ombrées et réaction à la souris. Calendrier étendu à 29 ambiances courantes en France, calcul des fêtes mobiles. Références et périmètre : AMBIANCES-SAISONNIERES.md.
 Neige déposée aux intersections réelles avec les cartes, petits décrochages conditionnés par l’épaisseur et le temps. Nettoyeur occasionnel pour neige/pétales/confettis. Dernière correction demandée : aucune accumulation de feuilles ni robot en automne ; petits cœurs maintenus pour la Saint-Valentin.
 25 tests réussis, notamment cycle du nettoyeur, arrêt en arrière-plan et nettoyage des écouteurs.
+
+## Neige au bord inférieur et nettoyage manuel
+
+Suppression des marges de 18 px sur ordinateur et 82 px sur mobile : l’accumulation au sol rejoint maintenant le bord inférieur du viewport. Ajout du bouton « Passer le chasse-neige » (ou « Lancer le nettoyage » pour pétales/confettis), avec indicateur de passage en cours et prévention des doubles lancements. Le passage automatique reste actif ; aucune accumulation de feuilles réintroduite.
+Contrôles : 27 tests, TypeScript et build réussis ; déclenchement manuel vérifié dans l’aperçu local, bouton désactivé pendant le passage, aucune erreur navigateur enregistrée.

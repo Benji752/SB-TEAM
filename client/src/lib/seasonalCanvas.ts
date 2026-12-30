@@ -38,10 +38,12 @@ function pumpkin(ctx:CanvasRenderingContext2D,x:number,y:number,size:number,t:nu
  ctx.restore();
 }
 
+export type SeasonalScene={stop:()=>void;sweep:()=>boolean};
+
 /** A bounded canvas scene: shared wind, depth, irregular silhouettes and real snow deposits. */
-export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTheme){
+export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTheme,onSweepChange:(running:boolean)=>void=()=>{}):SeasonalScene{
  const contexts=canvases.map(canvas=>canvas.getContext('2d',{alpha:true}));
- if(contexts.length!==3||contexts.some(context=>!context))return ()=>{};
+ if(contexts.length!==3||contexts.some(context=>!context))return {stop:()=>{},sweep:()=>false};
  const layers=contexts as CanvasRenderingContext2D[];
  let ctx=layers[1];
  let width=0,height=0,frame=0,last=0,elapsed=0,disposed=false;
@@ -49,8 +51,12 @@ export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTh
  const floorSnow=Array(64).fill(0) as number[];
  const pointer={x:-1000,y:-1000,targetX:-1000,targetY:-1000,vx:0,vy:0,last:0,active:false};
  let nextSweep=110+Math.random()*40,sweepStart=-1,sweepX=-60;
- const ground=()=>height-(width<768?82:18);
+ const ground=()=>height;
  const collect=['snow','petal','confetti'].includes(theme.motif);
+ const sweep=()=>{
+  if(disposed||!collect||sweepStart>=0)return false;
+  sweepStart=elapsed;sweepX=-60;onSweepChange(true);return true;
+ };
  const onPointer=(event:PointerEvent)=>{
   if(event.pointerType==='touch')return;
   const now=performance.now(),dt=Math.max(16,now-pointer.last);
@@ -120,7 +126,7 @@ export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTh
  function drawFloor(dt:number){
   if(!collect)return;
   const floor=ground();
-  if(sweepStart<0&&elapsed>nextSweep&&(settled.length>=10||floorSnow.reduce((a,b)=>a+b,0)>12)){sweepStart=elapsed;sweepX=-60;}
+  if(sweepStart<0&&elapsed>nextSweep&&(settled.length>=10||floorSnow.reduce((a,b)=>a+b,0)>12)){sweep();}
   if(sweepStart>=0){
    sweepX=-60+(elapsed-sweepStart)/16*(width+120);
    settled=settled.filter(p=>Math.abs(p.x-sweepX)>28);
@@ -143,7 +149,9 @@ export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTh
   ctx.fillStyle='#00000044';ctx.beginPath();ctx.ellipse(0,9,24,5,0,0,TAU);ctx.fill();
   const body=ctx.createLinearGradient(0,-12,0,9);body.addColorStop(0,'#727078');body.addColorStop(.4,'#34313b');body.addColorStop(1,'#18161e');ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,21,10,0,0,TAU);ctx.fill();
   ctx.strokeStyle='#e6d9e33b';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(0,-1,18,7,0,Math.PI,TAU);ctx.stroke();
-  ctx.fillStyle='#f43683';ctx.fillRect(6,-2,7,1.5);ctx.strokeStyle='#9b8b9b';ctx.lineWidth=.7;
+  ctx.fillStyle='#f43683';ctx.fillRect(6,-2,7,1.5);
+  if(snow){const blade=ctx.createLinearGradient(21,-10,28,8);blade.addColorStop(0,'#c7cbd0');blade.addColorStop(1,'#737982');ctx.fillStyle=blade;ctx.beginPath();ctx.moveTo(22,-10);ctx.lineTo(27,-7);ctx.lineTo(27,8);ctx.lineTo(22,10);ctx.closePath();ctx.fill();}
+  ctx.strokeStyle='#9b8b9b';ctx.lineWidth=.7;
   for(let i=0;i<3;i++){const a=elapsed*10+i*TAU/3;ctx.beginPath();ctx.moveTo(17,5);ctx.lineTo(17+Math.cos(a)*8,5+Math.sin(a)*3);ctx.stroke();}
   if(elapsed-sweepStart>2&&elapsed-sweepStart<6){
    const joke=snow?'Qui a laissé la fenêtre ouverte ?':theme.motif==='leaf'?'L’automne a encore débordé.':theme.motif==='petal'?'Un peu trop de romantisme.':'Belle fête. Je range.';
@@ -152,7 +160,7 @@ export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTh
    ctx.fillStyle='#211c28ed';ctx.beginPath();ctx.roundRect(x,-41,w,23,7);ctx.fill();ctx.fillStyle='#dfd0dc';ctx.fillText(joke,x+9,-26);
   }
   ctx.restore();
-  if(sweepX>width+55){sweepStart=-1;nextSweep=elapsed+150+Math.random()*90;}
+  if(sweepX>width+55){sweepStart=-1;nextSweep=elapsed+150+Math.random()*90;onSweepChange(false);}
  }
  function render(timestamp:number){
   if(disposed)return;
@@ -207,5 +215,6 @@ export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTh
  resize();window.addEventListener('pointermove',onPointer,{passive:true});document.documentElement.addEventListener('pointerleave',leave);window.addEventListener('blur',leave);window.addEventListener('resize',resize);window.addEventListener('scroll',scheduleMeasure,{passive:true,capture:true});
  const observer=new ResizeObserver(scheduleMeasure);observer.observe(document.body);
  frame=requestAnimationFrame(render);
- return ()=>{disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(measureFrame);observer.disconnect();window.removeEventListener('pointermove',onPointer);document.documentElement.removeEventListener('pointerleave',leave);window.removeEventListener('blur',leave);window.removeEventListener('resize',resize);window.removeEventListener('scroll',scheduleMeasure,true);for(const layer of layers)layer.clearRect(0,0,width,height);};
+ const stop=()=>{disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(measureFrame);observer.disconnect();window.removeEventListener('pointermove',onPointer);document.documentElement.removeEventListener('pointerleave',leave);window.removeEventListener('blur',leave);window.removeEventListener('resize',resize);window.removeEventListener('scroll',scheduleMeasure,true);for(const layer of layers)layer.clearRect(0,0,width,height);};
+ return {stop,sweep};
 }
