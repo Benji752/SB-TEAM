@@ -63,3 +63,9 @@ Validation : TypeScript, build de production et git diff --check réussis.
 Animations automatiques selon la date à Paris : hiver et Noël (neige), Nouvel An (éclats), Saint-Valentin (cœurs), Pâques mobile (œufs), printemps (fleurs), fête de la musique, 14 juillet, été, automne (feuilles) et Halloween (citrouilles). Décoration visuelle uniquement, aucune donnée métier modifiée.
 À la demande de Benjamin, effets plus présents : 42 particules sur ordinateur, 24 sur mobile. Neige progressive sur les cartes : fine couche en 240 secondes, petits amas se détachant par cycles décalés de 270 à 390 secondes, sans chute simultanée de toute la bordure. Décors de feuilles et citrouilles également sur les cartes.
 Pause mémorisée sur l’appareil, respect de prefers-reduced-motion, suspension des animations en onglet masqué, aucun blocage des clics. Vérification visuelle sur l’aperçu local, pause puis rechargement contrôlés, dimensions ordinateur contrôlées sans débordement. TypeScript, 20 tests et build réussis.
+
+## Seconde direction des ambiances — demande de Benjamin
+
+Remplacement complet des pictogrammes et emojis par un moteur Canvas 2D original, avec trois plans flous/nets, vent cohérent, formes ombrées et réaction à la souris. Calendrier étendu à 29 ambiances courantes en France, calcul des fêtes mobiles. Références et périmètre : AMBIANCES-SAISONNIERES.md.
+Neige déposée aux intersections réelles avec les cartes, petits décrochages conditionnés par l’épaisseur et le temps. Nettoyeur occasionnel pour neige/pétales/confettis. Dernière correction demandée : aucune accumulation de feuilles ni robot en automne ; petits cœurs maintenus pour la Saint-Valentin.
+25 tests réussis, notamment cycle du nettoyeur, arrêt en arrière-plan et nettoyage des écouteurs.

@@ -17,3 +17,13 @@ test('movable Easter window follows the year, including DST',()=>{
 test('seasonal fallbacks and summer/autumn holidays',()=>{
  for(const [date,expected] of [['2027-04-20','spring'],['2027-06-21','music'],['2027-07-14','national'],['2027-08-20','summer'],['2027-10-31','halloween'],['2027-11-02','autumn']])assert.equal(id(date+'T12:00:00Z'),expected);
 });
+
+test('French movable celebrations and Pentecost collision',()=>{
+ for(const [date,expected] of [['2027-02-09','carnival'],['2027-03-07','grandmothers'],['2027-05-30','mothers'],['2027-06-20','fathers'],['2023-05-28','pentecost'],['2023-06-04','mothers'],['2027-05-06','ascension']])assert.equal(id(date+'T12:00:00Z'),expected,date);
+});
+test('Halloween stops before All Saints and commemorations stay distinct',()=>{
+ assert.equal(id('2027-11-01T12:00:00Z'),'allsaints');
+ assert.equal(id('2027-11-11T12:00:00Z'),'remembrance');
+ assert.equal(id('2027-12-06T12:00:00Z'),'nicholas');
+ assert.equal(id('2027-01-06T12:00:00Z'),'epiphany');
+});
