@@ -1,6 +1,6 @@
 # SB Digital — suivi de la refonte
 
-État au 30 décembre 2026. Le domaine public n’a pas encore été basculé sur cette refonte.
+État au 30 décembre 2026. La refonte est publiée sur https://www.sb-digital.pro (déploiement `dpl_9NvZffkZBDd3oJth8UcQKuh7XEik`).
 
 ## Réalisé
 
@@ -12,7 +12,7 @@
 - Tables hebdomadaires créées dans Supabase et protégées contre les accès directs des clients.
 - Secret de planification créé côté Vercel, sans export des secrets existants.
 - Calendrier réel et commandes existantes observés sur l’aperçu connecté.
-- Cartes de plateformes ajoutées localement : VendsTaCulotte, Stripchat, Snapchat. Les compteurs externes sont indisponibles, jamais simulés.
+- Cartes de plateformes publiées : VendsTaCulotte, Stripchat, Snapchat. Les compteurs externes sont indisponibles, jamais simulés.
 
 ## Fonctionnement des récompenses
 
@@ -35,16 +35,16 @@ Références : https://www.developers.snap.com/marketing-api/Public-Profile-API/
 
 17 tests automatisés couvrent l’authentification, les droits administrateur, les seuils, les probabilités, les frontières de semaines à Paris, l’unicité logique des traitements et leur annulation sur erreur. Compilation TypeScript et build réussis, y compris les dernières retouches du widget.
 
-## À terminer avant livraison
+## Contrôles de publication
 
-- Appliquer `scripts/migrations/20261230_access.sql` puis vérifier les accès réels (cette migration n’a pas encore été exécutée).
-- Passer le bucket Drive en privé après vérification des liens signés de la nouvelle version.
-- Déployer les dernières retouches, promouvoir la version validée et vérifier le domaine public.
+- Migration des accès appliquée et vérifiée : accès anonyme refusé sur les sept tables testées, lecture modèle autorisée, modification de rôle bloquée, compte inconnu isolé.
+- Drive passé en privé ; aucun objet existant dans ce bucket. Téléversement et téléchargement d’un nouveau fichier restent à vérifier avec un fichier utilisateur.
+- Déploiement final promu ; domaine public HTTP 200 et nouvelle page de connexion observés. Contrôle connecté final en attente de connexion utilisateur.
 - Vérifier le traitement planifié après publication ; aucun vrai gain ni faux bilan n’a été créé pour les tests.
 
 ## Publication et retour arrière
 
-Aperçu validé partiellement : `dpl_5KJTWPYr4J4hh3EnZzkWcVfhf6Hi`.
+Aperçu connecté contrôlé : `dpl_5KJTWPYr4J4hh3EnZzkWcVfhf6Hi`. Version publiée avec le widget : `dpl_9NvZffkZBDd3oJth8UcQKuh7XEik`.
 Version de production précédente : `AaxscEwJZKi6acLdmkkBdo2EDdEG`.
 La restriction des données doit rester active en cas de retour arrière du code. L’ancienne interface collective dépend de tables désormais obsolètes et ne constitue pas un retour fonctionnel complet après migration.
 
