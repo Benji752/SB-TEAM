@@ -1,3 +1,4 @@
+import {registerCalendarRoutes} from './calendar';
 import {registerRewardCron,registerRewardRoutes} from "./rewards";
 import { Express } from "express";
 import { setupAuth, isMockAuthEnabled, getCurrentUser, requireAuth, getUserNumericId } from "./auth";
@@ -14,6 +15,7 @@ export async function registerRoutes(_httpServer: any, app: Express) {
   registerChatgptReadRoutes(app);
   registerRewardCron(app);
   setupAuth(app);
+  registerCalendarRoutes(app);
   registerRewardRoutes(app);
   // Recent Activities
   app.get("/api/activities/orders", async (req, res) => {

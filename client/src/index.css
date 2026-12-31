@@ -55,3 +55,12 @@
 @media(max-width:767px){.seasonal-tools{bottom:calc(78px + env(safe-area-inset-bottom));right:10px;gap:6px}.seasonal-control{min-height:40px}.seasonal-control:not(.seasonal-sweep)>span{display:none}}
 @media(prefers-reduced-motion:reduce){.seasonal-scene{display:none}}
 @media print{.seasonal-scene,.seasonal-tools{display:none}}
+
+/* Static accents follow the same Paris calendar as the particle scene. */
+[data-seasonal-theme="christmas"] .brand{position:relative}
+[data-seasonal-theme="christmas"] .brand::after{content:"";position:absolute;left:0;top:-18px;width:47px;height:36px;background:url('/holiday-hat.svg') center/contain no-repeat;transform:rotate(-12deg);pointer-events:none;filter:drop-shadow(0 2px 2px #0004)}
+[data-seasonal-theme="christmas"] :is(.cp-day-focus,.cp-widget,.agenda-editorial,.next-reward-note){position:relative}
+[data-seasonal-theme="christmas"] :is(.cp-day-focus,.cp-widget,.agenda-editorial,.next-reward-note)::after{content:"";position:absolute;right:5px;top:-15px;width:92px;height:49px;background:url('/holiday-sprig.svg') center/contain no-repeat;pointer-events:none}
+[data-seasonal-theme="christmas"] .topbar{background-image:radial-gradient(circle at 30% 0,#e5c49444 0 2px,transparent 4px),radial-gradient(circle at 60% 0,#e5c49444 0 2px,transparent 4px),radial-gradient(circle at 85% 0,#e5c49444 0 2px,transparent 4px)}
+@media(max-width:767px){[data-seasonal-theme="christmas"] .brand::after{top:-12px;width:42px;height:32px}[data-seasonal-theme="christmas"] :is(.cp-day-focus,.cp-widget,.agenda-editorial,.next-reward-note)::after{width:72px;height:39px;top:-11px}}
+@media print{[data-seasonal-theme] .brand::after,[data-seasonal-theme] :is(.cp-day-focus,.cp-widget,.agenda-editorial,.next-reward-note)::after{display:none}}

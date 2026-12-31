@@ -21,6 +21,12 @@ export default function SeasonalAtmosphere({previewTheme}:{previewTheme?:ThemeId
   const timer=window.setInterval(update,60000);
   return ()=>{media.removeEventListener('change',motion);document.removeEventListener('visibilitychange',update);window.removeEventListener('storage',sync);window.clearInterval(timer);};
  },[preferenceKey]);
+ useEffect(()=>{
+  const root=document.documentElement;
+  root.dataset.seasonalTheme=theme.id;
+  root.dataset.seasonalMotif=theme.motif;
+  return ()=>{delete root.dataset.seasonalTheme;delete root.dataset.seasonalMotif;};
+ },[theme.id,theme.motif]);
  const active=enabled&&!reduced;
  useEffect(()=>{
   setSweeping(false);

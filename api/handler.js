@@ -35,9 +35,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-array/index.js
+// node_modules/pg/node_modules/postgres-array/index.js
 var require_postgres_array = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-array/index.js"(exports) {
+  "node_modules/pg/node_modules/postgres-array/index.js"(exports) {
     "use strict";
     exports.parse = function(source, transform) {
       return new ArrayParser(source, transform).parse();
@@ -129,9 +129,9 @@ var require_postgres_array = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/arrayParser.js
+// node_modules/pg/node_modules/pg-types/lib/arrayParser.js
 var require_arrayParser = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/arrayParser.js"(exports, module) {
+  "node_modules/pg/node_modules/pg-types/lib/arrayParser.js"(exports, module) {
     var array = require_postgres_array();
     module.exports = {
       create: function(source, transform) {
@@ -145,9 +145,9 @@ var require_arrayParser = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-date/index.js
+// node_modules/pg/node_modules/postgres-date/index.js
 var require_postgres_date = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-date/index.js"(exports, module) {
+  "node_modules/pg/node_modules/postgres-date/index.js"(exports, module) {
     "use strict";
     var DATE_TIME = /(\d{1,})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})(\.\d{1,})?.*?( BC)?$/;
     var DATE = /^(\d{1,})-(\d{2})-(\d{2})( BC)?$/;
@@ -168,7 +168,7 @@ var require_postgres_date = __commonJS({
       }
       var month = parseInt(matches[2], 10) - 1;
       var day = matches[3];
-      var hour = parseInt(matches[4], 10);
+      var hour2 = parseInt(matches[4], 10);
       var minute = parseInt(matches[5], 10);
       var second = parseInt(matches[6], 10);
       var ms = matches[7];
@@ -176,7 +176,7 @@ var require_postgres_date = __commonJS({
       var date;
       var offset = timeZoneOffset(isoDate);
       if (offset != null) {
-        date = new Date(Date.UTC(year, month, day, hour, minute, second, ms));
+        date = new Date(Date.UTC(year, month, day, hour2, minute, second, ms));
         if (is0To99(year)) {
           date.setUTCFullYear(year);
         }
@@ -184,7 +184,7 @@ var require_postgres_date = __commonJS({
           date.setTime(date.getTime() - offset);
         }
       } else {
-        date = new Date(year, month, day, hour, minute, second, ms);
+        date = new Date(year, month, day, hour2, minute, second, ms);
         if (is0To99(year)) {
           date.setFullYear(year);
         }
@@ -232,9 +232,9 @@ var require_postgres_date = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/xtend/mutable.js
+// node_modules/xtend/mutable.js
 var require_mutable = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/xtend/mutable.js"(exports, module) {
+  "node_modules/xtend/mutable.js"(exports, module) {
     module.exports = extend2;
     var hasOwnProperty2 = Object.prototype.hasOwnProperty;
     function extend2(target) {
@@ -251,9 +251,9 @@ var require_mutable = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-interval/index.js
+// node_modules/pg/node_modules/postgres-interval/index.js
 var require_postgres_interval = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-interval/index.js"(exports, module) {
+  "node_modules/pg/node_modules/postgres-interval/index.js"(exports, module) {
     "use strict";
     var extend2 = require_mutable();
     module.exports = PostgresInterval;
@@ -342,9 +342,9 @@ var require_postgres_interval = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-bytea/index.js
+// node_modules/pg/node_modules/postgres-bytea/index.js
 var require_postgres_bytea = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/postgres-bytea/index.js"(exports, module) {
+  "node_modules/pg/node_modules/postgres-bytea/index.js"(exports, module) {
     "use strict";
     module.exports = function parseBytea(input) {
       if (/^\\x/.test(input)) {
@@ -377,9 +377,9 @@ var require_postgres_bytea = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/textParsers.js
+// node_modules/pg/node_modules/pg-types/lib/textParsers.js
 var require_textParsers = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/textParsers.js"(exports, module) {
+  "node_modules/pg/node_modules/pg-types/lib/textParsers.js"(exports, module) {
     var array = require_postgres_array();
     var arrayParser = require_arrayParser();
     var parseDate = require_postgres_date();
@@ -577,9 +577,9 @@ var require_textParsers = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-int8/index.js
+// node_modules/pg-int8/index.js
 var require_pg_int8 = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-int8/index.js"(exports, module) {
+  "node_modules/pg-int8/index.js"(exports, module) {
     "use strict";
     var BASE = 1e6;
     function readInt8(buffer) {
@@ -657,9 +657,9 @@ var require_pg_int8 = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/binaryParsers.js
+// node_modules/pg/node_modules/pg-types/lib/binaryParsers.js
 var require_binaryParsers = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/binaryParsers.js"(exports, module) {
+  "node_modules/pg/node_modules/pg-types/lib/binaryParsers.js"(exports, module) {
     var parseInt64 = require_pg_int8();
     var parseBits = function(data, bits, offset, invert, callback) {
       offset = offset || 0;
@@ -857,9 +857,9 @@ var require_binaryParsers = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/builtins.js
+// node_modules/pg/node_modules/pg-types/lib/builtins.js
 var require_builtins = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/lib/builtins.js"(exports, module) {
+  "node_modules/pg/node_modules/pg-types/lib/builtins.js"(exports, module) {
     module.exports = {
       BOOL: 16,
       BYTEA: 17,
@@ -925,9 +925,9 @@ var require_builtins = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/index.js
+// node_modules/pg/node_modules/pg-types/index.js
 var require_pg_types = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/node_modules/pg-types/index.js"(exports) {
+  "node_modules/pg/node_modules/pg-types/index.js"(exports) {
     var textParsers = require_textParsers();
     var binaryParsers = require_binaryParsers();
     var arrayParser = require_arrayParser();
@@ -966,9 +966,9 @@ var require_pg_types = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/defaults.js
+// node_modules/pg/lib/defaults.js
 var require_defaults = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/defaults.js"(exports, module) {
+  "node_modules/pg/lib/defaults.js"(exports, module) {
     "use strict";
     module.exports = {
       // database host. defaults to localhost
@@ -1028,9 +1028,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/utils.js
+// node_modules/pg/lib/utils.js
 var require_utils = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/utils.js"(exports, module) {
+  "node_modules/pg/lib/utils.js"(exports, module) {
     "use strict";
     var defaults4 = require_defaults();
     var util3 = __require("util");
@@ -1186,9 +1186,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-legacy.js
+// node_modules/pg/lib/crypto/utils-legacy.js
 var require_utils_legacy = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-legacy.js"(exports, module) {
+  "node_modules/pg/lib/crypto/utils-legacy.js"(exports, module) {
     "use strict";
     var nodeCrypto = __require("crypto");
     function md5(string) {
@@ -1199,12 +1199,12 @@ var require_utils_legacy = __commonJS({
       const outer = md5(Buffer.concat([Buffer.from(inner), salt]));
       return "md5" + outer;
     }
-    function sha256(text2) {
-      return nodeCrypto.createHash("sha256").update(text2).digest();
+    function sha256(text3) {
+      return nodeCrypto.createHash("sha256").update(text3).digest();
     }
-    function hashByName(hashName, text2) {
+    function hashByName(hashName, text3) {
       hashName = hashName.replace(/(\D)-/, "$1");
-      return nodeCrypto.createHash(hashName).update(text2).digest();
+      return nodeCrypto.createHash(hashName).update(text3).digest();
     }
     function hmacSha256(key, msg) {
       return nodeCrypto.createHmac("sha256", key).update(msg).digest();
@@ -1224,9 +1224,9 @@ var require_utils_legacy = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-webcrypto.js
+// node_modules/pg/lib/crypto/utils-webcrypto.js
 var require_utils_webcrypto = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils-webcrypto.js"(exports, module) {
+  "node_modules/pg/lib/crypto/utils-webcrypto.js"(exports, module) {
     var nodeCrypto = __require("crypto");
     module.exports = {
       postgresMd5PasswordHash,
@@ -1257,11 +1257,11 @@ var require_utils_webcrypto = __commonJS({
       const outer = await md5(Buffer.concat([Buffer.from(inner), salt]));
       return "md5" + outer;
     }
-    async function sha256(text2) {
-      return await subtleCrypto.digest("SHA-256", text2);
+    async function sha256(text3) {
+      return await subtleCrypto.digest("SHA-256", text3);
     }
-    async function hashByName(hashName, text2) {
-      return await subtleCrypto.digest(hashName, text2);
+    async function hashByName(hashName, text3) {
+      return await subtleCrypto.digest(hashName, text3);
     }
     async function hmacSha256(keyBuffer, msg) {
       const key = await subtleCrypto.importKey("raw", keyBuffer, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -1275,9 +1275,9 @@ var require_utils_webcrypto = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils.js
+// node_modules/pg/lib/crypto/utils.js
 var require_utils2 = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/utils.js"(exports, module) {
+  "node_modules/pg/lib/crypto/utils.js"(exports, module) {
     "use strict";
     var useLegacyCrypto = parseInt(process.versions && process.versions.node && process.versions.node.split(".")[0]) < 15;
     if (useLegacyCrypto) {
@@ -1288,9 +1288,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/cert-signatures.js
+// node_modules/pg/lib/crypto/cert-signatures.js
 var require_cert_signatures = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/cert-signatures.js"(exports, module) {
+  "node_modules/pg/lib/crypto/cert-signatures.js"(exports, module) {
     function x509Error(msg, cert) {
       return new Error("SASL channel binding: " + msg + " when parsing public certificate " + cert.toString("base64"));
     }
@@ -1401,9 +1401,9 @@ var require_cert_signatures = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/sasl.js
+// node_modules/pg/lib/crypto/sasl.js
 var require_sasl = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/crypto/sasl.js"(exports, module) {
+  "node_modules/pg/lib/crypto/sasl.js"(exports, module) {
     "use strict";
     var crypto3 = require_utils2();
     var { signatureAlgorithmHashFromCertificate } = require_cert_signatures();
@@ -1482,21 +1482,21 @@ var require_sasl = __commonJS({
         throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: server signature does not match");
       }
     }
-    function isPrintableChars(text2) {
-      if (typeof text2 !== "string") {
+    function isPrintableChars(text3) {
+      if (typeof text3 !== "string") {
         throw new TypeError("SASL: text must be a string");
       }
-      return text2.split("").map((_, i) => text2.charCodeAt(i)).every((c) => c >= 33 && c <= 43 || c >= 45 && c <= 126);
+      return text3.split("").map((_, i) => text3.charCodeAt(i)).every((c) => c >= 33 && c <= 43 || c >= 45 && c <= 126);
     }
-    function isBase64(text2) {
-      return /^(?:[a-zA-Z0-9+/]{4})*(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$/.test(text2);
+    function isBase64(text3) {
+      return /^(?:[a-zA-Z0-9+/]{4})*(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$/.test(text3);
     }
-    function parseAttributePairs(text2) {
-      if (typeof text2 !== "string") {
+    function parseAttributePairs(text3) {
+      if (typeof text3 !== "string") {
         throw new TypeError("SASL: attribute pairs text must be a string");
       }
       return new Map(
-        text2.split(",").map((attrValue) => {
+        text3.split(",").map((attrValue) => {
           if (!/^.=/.test(attrValue)) {
             throw new Error("SASL: Invalid attribute pair entry");
           }
@@ -1568,9 +1568,9 @@ var require_sasl = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/type-overrides.js
+// node_modules/pg/lib/type-overrides.js
 var require_type_overrides = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/type-overrides.js"(exports, module) {
+  "node_modules/pg/lib/type-overrides.js"(exports, module) {
     "use strict";
     var types2 = require_pg_types();
     function TypeOverrides2(userTypes) {
@@ -1603,9 +1603,9 @@ var require_type_overrides = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-connection-string/index.js
+// node_modules/pg-connection-string/index.js
 var require_pg_connection_string = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-connection-string/index.js"(exports, module) {
+  "node_modules/pg-connection-string/index.js"(exports, module) {
     "use strict";
     function parse(str2, options = {}) {
       if (str2.charAt(0) === "/") {
@@ -1771,9 +1771,9 @@ var require_pg_connection_string = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection-parameters.js
+// node_modules/pg/lib/connection-parameters.js
 var require_connection_parameters = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection-parameters.js"(exports, module) {
+  "node_modules/pg/lib/connection-parameters.js"(exports, module) {
     "use strict";
     var dns = __require("dns");
     var defaults4 = require_defaults();
@@ -1909,9 +1909,9 @@ var require_connection_parameters = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/result.js
+// node_modules/pg/lib/result.js
 var require_result = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/result.js"(exports, module) {
+  "node_modules/pg/lib/result.js"(exports, module) {
     "use strict";
     var types2 = require_pg_types();
     var matchRegexp = /^([A-Za-z]+)(?: (\d+))?(?: (\d+))?/;
@@ -2000,9 +2000,9 @@ var require_result = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/query.js
+// node_modules/pg/lib/query.js
 var require_query = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/query.js"(exports, module) {
+  "node_modules/pg/lib/query.js"(exports, module) {
     "use strict";
     var { EventEmitter: EventEmitter2 } = __require("events");
     var Result2 = require_result();
@@ -2197,9 +2197,9 @@ var require_query = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/messages.js
+// node_modules/pg-protocol/dist/messages.js
 var require_messages = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/messages.js"(exports) {
+  "node_modules/pg-protocol/dist/messages.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.NoticeMessage = exports.DataRowMessage = exports.CommandCompleteMessage = exports.ReadyForQueryMessage = exports.NotificationResponseMessage = exports.BackendKeyDataMessage = exports.AuthenticationMD5Password = exports.ParameterStatusMessage = exports.ParameterDescriptionMessage = exports.RowDescriptionMessage = exports.Field = exports.CopyResponse = exports.CopyDataMessage = exports.DatabaseError = exports.copyDone = exports.emptyQuery = exports.replicationStart = exports.portalSuspended = exports.noData = exports.closeComplete = exports.bindComplete = exports.parseComplete = void 0;
@@ -2335,9 +2335,9 @@ var require_messages = __commonJS({
     };
     exports.ReadyForQueryMessage = ReadyForQueryMessage;
     var CommandCompleteMessage = class {
-      constructor(length, text2) {
+      constructor(length, text3) {
         this.length = length;
-        this.text = text2;
+        this.text = text3;
         this.name = "commandComplete";
       }
     };
@@ -2362,9 +2362,9 @@ var require_messages = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-writer.js
+// node_modules/pg-protocol/dist/buffer-writer.js
 var require_buffer_writer = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-writer.js"(exports) {
+  "node_modules/pg-protocol/dist/buffer-writer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Writer = void 0;
@@ -2443,9 +2443,9 @@ var require_buffer_writer = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/serializer.js
+// node_modules/pg-protocol/dist/serializer.js
 var require_serializer = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/serializer.js"(exports) {
+  "node_modules/pg-protocol/dist/serializer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.serialize = void 0;
@@ -2486,8 +2486,8 @@ var require_serializer = __commonJS({
         /* code.startup */
       );
     };
-    var query = (text2) => {
-      return writer.addCString(text2).flush(
+    var query = (text3) => {
+      return writer.addCString(text3).flush(
         81
         /* code.query */
       );
@@ -2607,8 +2607,8 @@ var require_serializer = __commonJS({
       return msg.name ? cstringMessage(68, `${msg.type}${msg.name || ""}`) : msg.type === "P" ? emptyDescribePortal : emptyDescribeStatement;
     };
     var close = (msg) => {
-      const text2 = `${msg.type}${msg.name || ""}`;
-      return cstringMessage(67, text2);
+      const text3 = `${msg.type}${msg.name || ""}`;
+      return cstringMessage(67, text3);
     };
     var copyData = (chunk) => {
       return writer.add(chunk).flush(
@@ -2660,9 +2660,9 @@ var require_serializer = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-reader.js
+// node_modules/pg-protocol/dist/buffer-reader.js
 var require_buffer_reader = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/buffer-reader.js"(exports) {
+  "node_modules/pg-protocol/dist/buffer-reader.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.BufferReader = void 0;
@@ -2720,9 +2720,9 @@ var require_buffer_reader = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/parser.js
+// node_modules/pg-protocol/dist/parser.js
 var require_parser = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/parser.js"(exports) {
+  "node_modules/pg-protocol/dist/parser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Parser = void 0;
@@ -2852,8 +2852,8 @@ var require_parser = __commonJS({
       }
       parseCommandCompleteMessage(offset, length, bytes) {
         this.reader.setBuffer(offset, bytes);
-        const text2 = this.reader.cstring();
-        return new messages_1.CommandCompleteMessage(length, text2);
+        const text3 = this.reader.cstring();
+        return new messages_1.CommandCompleteMessage(length, text3);
       }
       parseCopyData(offset, length, bytes) {
         const chunk = bytes.slice(offset, offset + (length - 4));
@@ -3013,9 +3013,9 @@ var require_parser = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/index.js
+// node_modules/pg-protocol/dist/index.js
 var require_dist = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-protocol/dist/index.js"(exports) {
+  "node_modules/pg-protocol/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DatabaseError = exports.serialize = exports.parse = void 0;
@@ -3037,18 +3037,18 @@ var require_dist = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-cloudflare/dist/empty.js
+// node_modules/pg-cloudflare/dist/empty.js
 var require_empty = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-cloudflare/dist/empty.js"(exports) {
+  "node_modules/pg-cloudflare/dist/empty.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = {};
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/stream.js
+// node_modules/pg/lib/stream.js
 var require_stream = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/stream.js"(exports, module) {
+  "node_modules/pg/lib/stream.js"(exports, module) {
     var { getStream, getSecureStream } = getStreamFuncs();
     module.exports = {
       /**
@@ -3112,9 +3112,9 @@ var require_stream = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection.js
+// node_modules/pg/lib/connection.js
 var require_connection = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/connection.js"(exports, module) {
+  "node_modules/pg/lib/connection.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var { parse, serialize } = require_dist();
@@ -3236,8 +3236,8 @@ var require_connection = __commonJS({
         }
         return this.stream.write(buffer);
       }
-      query(text2) {
-        this._send(serialize.query(text2));
+      query(text3) {
+        this._send(serialize.query(text3));
       }
       // send parse message
       parse(query) {
@@ -3296,9 +3296,9 @@ var require_connection = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/split2/index.js
+// node_modules/split2/index.js
 var require_split2 = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/split2/index.js"(exports, module) {
+  "node_modules/split2/index.js"(exports, module) {
     "use strict";
     var { Transform } = __require("stream");
     var { StringDecoder } = __require("string_decoder");
@@ -3397,9 +3397,9 @@ var require_split2 = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/helper.js
+// node_modules/pgpass/lib/helper.js
 var require_helper = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/helper.js"(exports, module) {
+  "node_modules/pgpass/lib/helper.js"(exports, module) {
     "use strict";
     var path2 = __require("path");
     var Stream2 = __require("stream").Stream;
@@ -3568,9 +3568,9 @@ var require_helper = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/index.js
+// node_modules/pgpass/lib/index.js
 var require_lib = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pgpass/lib/index.js"(exports, module) {
+  "node_modules/pgpass/lib/index.js"(exports, module) {
     "use strict";
     var path2 = __require("path");
     var fs = __require("fs");
@@ -3589,9 +3589,9 @@ var require_lib = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/client.js
+// node_modules/pg/lib/client.js
 var require_client = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/client.js"(exports, module) {
+  "node_modules/pg/lib/client.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var utils = require_utils();
@@ -4116,9 +4116,9 @@ var require_client = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-pool/index.js
+// node_modules/pg-pool/index.js
 var require_pg_pool = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg-pool/index.js"(exports, module) {
+  "node_modules/pg-pool/index.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var NOOP = function() {
@@ -4428,9 +4428,9 @@ var require_pg_pool = __commonJS({
         this._idle.push(new IdleItem(client, idleListener, tid));
         this._pulseQueue();
       }
-      query(text2, values, cb) {
-        if (typeof text2 === "function") {
-          const response2 = promisify(this.Promise, text2);
+      query(text3, values, cb) {
+        if (typeof text3 === "function") {
+          const response2 = promisify(this.Promise, text3);
           setImmediate(function() {
             return response2.callback(new Error("Passing a function as the first parameter to pool.query is not supported"));
           });
@@ -4458,7 +4458,7 @@ var require_pg_pool = __commonJS({
           client.once("error", onError);
           this.log("dispatching query");
           try {
-            client.query(text2, values, (err2, res) => {
+            client.query(text3, values, (err2, res) => {
               this.log("query dispatched");
               client.removeListener("error", onError);
               if (clientReleased) {
@@ -4507,9 +4507,9 @@ var require_pg_pool = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/query.js
+// node_modules/pg/lib/native/query.js
 var require_query2 = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/query.js"(exports, module) {
+  "node_modules/pg/lib/native/query.js"(exports, module) {
     "use strict";
     var EventEmitter2 = __require("events").EventEmitter;
     var util3 = __require("util");
@@ -4648,9 +4648,9 @@ var require_query2 = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/client.js
+// node_modules/pg/lib/native/client.js
 var require_client2 = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/client.js"(exports, module) {
+  "node_modules/pg/lib/native/client.js"(exports, module) {
     "use strict";
     var Native;
     try {
@@ -4888,17 +4888,17 @@ var require_client2 = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/index.js
+// node_modules/pg/lib/native/index.js
 var require_native = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/native/index.js"(exports, module) {
+  "node_modules/pg/lib/native/index.js"(exports, module) {
     "use strict";
     module.exports = require_client2();
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/index.js
+// node_modules/pg/lib/index.js
 var require_lib2 = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/lib/index.js"(exports, module) {
+  "node_modules/pg/lib/index.js"(exports, module) {
     "use strict";
     var Client2 = require_client();
     var defaults4 = require_defaults();
@@ -4957,9 +4957,9 @@ var require_lib2 = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/delayed-stream/lib/delayed_stream.js
+// node_modules/delayed-stream/lib/delayed_stream.js
 var require_delayed_stream = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/delayed-stream/lib/delayed_stream.js"(exports, module) {
+  "node_modules/delayed-stream/lib/delayed_stream.js"(exports, module) {
     var Stream2 = __require("stream").Stream;
     var util3 = __require("util");
     module.exports = DelayedStream;
@@ -5048,9 +5048,9 @@ var require_delayed_stream = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/combined-stream/lib/combined_stream.js
+// node_modules/combined-stream/lib/combined_stream.js
 var require_combined_stream = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/combined-stream/lib/combined_stream.js"(exports, module) {
+  "node_modules/combined-stream/lib/combined_stream.js"(exports, module) {
     var util3 = __require("util");
     var Stream2 = __require("stream").Stream;
     var DelayedStream = require_delayed_stream();
@@ -5217,9 +5217,9 @@ var require_combined_stream = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/db.json
+// node_modules/form-data/node_modules/mime-db/db.json
 var require_db = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/db.json"(exports, module) {
+  "node_modules/form-data/node_modules/mime-db/db.json"(exports, module) {
     module.exports = {
       "application/1d-interleaved-parityfec": {
         source: "iana"
@@ -13742,16 +13742,16 @@ var require_db = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/index.js
+// node_modules/form-data/node_modules/mime-db/index.js
 var require_mime_db = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-db/index.js"(exports, module) {
+  "node_modules/form-data/node_modules/mime-db/index.js"(exports, module) {
     module.exports = require_db();
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-types/index.js
+// node_modules/form-data/node_modules/mime-types/index.js
 var require_mime_types = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/node_modules/mime-types/index.js"(exports) {
+  "node_modules/form-data/node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db2 = require_mime_db();
     var extname = __require("path").extname;
@@ -13839,9 +13839,9 @@ var require_mime_types = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/defer.js
+// node_modules/asynckit/lib/defer.js
 var require_defer = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/defer.js"(exports, module) {
+  "node_modules/asynckit/lib/defer.js"(exports, module) {
     module.exports = defer;
     function defer(fn) {
       var nextTick = typeof setImmediate == "function" ? setImmediate : typeof process == "object" && typeof process.nextTick == "function" ? process.nextTick : null;
@@ -13854,9 +13854,9 @@ var require_defer = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/async.js
+// node_modules/asynckit/lib/async.js
 var require_async = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/async.js"(exports, module) {
+  "node_modules/asynckit/lib/async.js"(exports, module) {
     var defer = require_defer();
     module.exports = async;
     function async(callback) {
@@ -13877,9 +13877,9 @@ var require_async = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/abort.js
+// node_modules/asynckit/lib/abort.js
 var require_abort = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/abort.js"(exports, module) {
+  "node_modules/asynckit/lib/abort.js"(exports, module) {
     module.exports = abort;
     function abort(state) {
       Object.keys(state.jobs).forEach(clean.bind(state));
@@ -13893,9 +13893,9 @@ var require_abort = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/iterate.js
+// node_modules/asynckit/lib/iterate.js
 var require_iterate = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/iterate.js"(exports, module) {
+  "node_modules/asynckit/lib/iterate.js"(exports, module) {
     var async = require_async();
     var abort = require_abort();
     module.exports = iterate;
@@ -13926,9 +13926,9 @@ var require_iterate = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/state.js
+// node_modules/asynckit/lib/state.js
 var require_state = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/state.js"(exports, module) {
+  "node_modules/asynckit/lib/state.js"(exports, module) {
     module.exports = state;
     function state(list, sortMethod) {
       var isNamedList = !Array.isArray(list), initState = {
@@ -13948,9 +13948,9 @@ var require_state = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/terminator.js
+// node_modules/asynckit/lib/terminator.js
 var require_terminator = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/lib/terminator.js"(exports, module) {
+  "node_modules/asynckit/lib/terminator.js"(exports, module) {
     var abort = require_abort();
     var async = require_async();
     module.exports = terminator;
@@ -13965,9 +13965,9 @@ var require_terminator = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/parallel.js
+// node_modules/asynckit/parallel.js
 var require_parallel = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/parallel.js"(exports, module) {
+  "node_modules/asynckit/parallel.js"(exports, module) {
     var iterate = require_iterate();
     var initState = require_state();
     var terminator = require_terminator();
@@ -13992,9 +13992,9 @@ var require_parallel = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serialOrdered.js
+// node_modules/asynckit/serialOrdered.js
 var require_serialOrdered = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serialOrdered.js"(exports, module) {
+  "node_modules/asynckit/serialOrdered.js"(exports, module) {
     var iterate = require_iterate();
     var initState = require_state();
     var terminator = require_terminator();
@@ -14026,9 +14026,9 @@ var require_serialOrdered = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serial.js
+// node_modules/asynckit/serial.js
 var require_serial = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/serial.js"(exports, module) {
+  "node_modules/asynckit/serial.js"(exports, module) {
     var serialOrdered = require_serialOrdered();
     module.exports = serial2;
     function serial2(list, iterator2, callback) {
@@ -14037,9 +14037,9 @@ var require_serial = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/index.js
+// node_modules/asynckit/index.js
 var require_asynckit = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/asynckit/index.js"(exports, module) {
+  "node_modules/asynckit/index.js"(exports, module) {
     module.exports = {
       parallel: require_parallel(),
       serial: require_serial(),
@@ -14048,121 +14048,121 @@ var require_asynckit = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-object-atoms/index.js
+// node_modules/es-object-atoms/index.js
 var require_es_object_atoms = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-object-atoms/index.js"(exports, module) {
+  "node_modules/es-object-atoms/index.js"(exports, module) {
     "use strict";
     module.exports = Object;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/index.js
+// node_modules/es-errors/index.js
 var require_es_errors = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/index.js"(exports, module) {
+  "node_modules/es-errors/index.js"(exports, module) {
     "use strict";
     module.exports = Error;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/eval.js
+// node_modules/es-errors/eval.js
 var require_eval = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/eval.js"(exports, module) {
+  "node_modules/es-errors/eval.js"(exports, module) {
     "use strict";
     module.exports = EvalError;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/range.js
+// node_modules/es-errors/range.js
 var require_range = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/range.js"(exports, module) {
+  "node_modules/es-errors/range.js"(exports, module) {
     "use strict";
     module.exports = RangeError;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/ref.js
+// node_modules/es-errors/ref.js
 var require_ref = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/ref.js"(exports, module) {
+  "node_modules/es-errors/ref.js"(exports, module) {
     "use strict";
     module.exports = ReferenceError;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/syntax.js
+// node_modules/es-errors/syntax.js
 var require_syntax = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/syntax.js"(exports, module) {
+  "node_modules/es-errors/syntax.js"(exports, module) {
     "use strict";
     module.exports = SyntaxError;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/type.js
+// node_modules/es-errors/type.js
 var require_type = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/type.js"(exports, module) {
+  "node_modules/es-errors/type.js"(exports, module) {
     "use strict";
     module.exports = TypeError;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/uri.js
+// node_modules/es-errors/uri.js
 var require_uri = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-errors/uri.js"(exports, module) {
+  "node_modules/es-errors/uri.js"(exports, module) {
     "use strict";
     module.exports = URIError;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/abs.js
+// node_modules/math-intrinsics/abs.js
 var require_abs = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/abs.js"(exports, module) {
+  "node_modules/math-intrinsics/abs.js"(exports, module) {
     "use strict";
     module.exports = Math.abs;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/floor.js
+// node_modules/math-intrinsics/floor.js
 var require_floor = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/floor.js"(exports, module) {
+  "node_modules/math-intrinsics/floor.js"(exports, module) {
     "use strict";
     module.exports = Math.floor;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/max.js
+// node_modules/math-intrinsics/max.js
 var require_max = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/max.js"(exports, module) {
+  "node_modules/math-intrinsics/max.js"(exports, module) {
     "use strict";
     module.exports = Math.max;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/min.js
+// node_modules/math-intrinsics/min.js
 var require_min = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/min.js"(exports, module) {
+  "node_modules/math-intrinsics/min.js"(exports, module) {
     "use strict";
     module.exports = Math.min;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/pow.js
+// node_modules/math-intrinsics/pow.js
 var require_pow = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/pow.js"(exports, module) {
+  "node_modules/math-intrinsics/pow.js"(exports, module) {
     "use strict";
     module.exports = Math.pow;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/round.js
+// node_modules/math-intrinsics/round.js
 var require_round = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/round.js"(exports, module) {
+  "node_modules/math-intrinsics/round.js"(exports, module) {
     "use strict";
     module.exports = Math.round;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/isNaN.js
+// node_modules/math-intrinsics/isNaN.js
 var require_isNaN = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/isNaN.js"(exports, module) {
+  "node_modules/math-intrinsics/isNaN.js"(exports, module) {
     "use strict";
     module.exports = Number.isNaN || function isNaN2(a) {
       return a !== a;
@@ -14170,9 +14170,9 @@ var require_isNaN = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/sign.js
+// node_modules/math-intrinsics/sign.js
 var require_sign = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/math-intrinsics/sign.js"(exports, module) {
+  "node_modules/math-intrinsics/sign.js"(exports, module) {
     "use strict";
     var $isNaN = require_isNaN();
     module.exports = function sign(number) {
@@ -14184,17 +14184,17 @@ var require_sign = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/gOPD.js
+// node_modules/gopd/gOPD.js
 var require_gOPD = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/gOPD.js"(exports, module) {
+  "node_modules/gopd/gOPD.js"(exports, module) {
     "use strict";
     module.exports = Object.getOwnPropertyDescriptor;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/index.js
+// node_modules/gopd/index.js
 var require_gopd = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/gopd/index.js"(exports, module) {
+  "node_modules/gopd/index.js"(exports, module) {
     "use strict";
     var $gOPD = require_gOPD();
     if ($gOPD) {
@@ -14208,9 +14208,9 @@ var require_gopd = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-define-property/index.js
+// node_modules/es-define-property/index.js
 var require_es_define_property = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-define-property/index.js"(exports, module) {
+  "node_modules/es-define-property/index.js"(exports, module) {
     "use strict";
     var $defineProperty = Object.defineProperty || false;
     if ($defineProperty) {
@@ -14224,9 +14224,9 @@ var require_es_define_property = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/shams.js
+// node_modules/has-symbols/shams.js
 var require_shams = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/shams.js"(exports, module) {
+  "node_modules/has-symbols/shams.js"(exports, module) {
     "use strict";
     module.exports = function hasSymbols() {
       if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
@@ -14279,9 +14279,9 @@ var require_shams = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/index.js
+// node_modules/has-symbols/index.js
 var require_has_symbols = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-symbols/index.js"(exports, module) {
+  "node_modules/has-symbols/index.js"(exports, module) {
     "use strict";
     var origSymbol = typeof Symbol !== "undefined" && Symbol;
     var hasSymbolSham = require_shams();
@@ -14303,26 +14303,26 @@ var require_has_symbols = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Reflect.getPrototypeOf.js
+// node_modules/get-proto/Reflect.getPrototypeOf.js
 var require_Reflect_getPrototypeOf = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
+  "node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect.getPrototypeOf || null;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Object.getPrototypeOf.js
+// node_modules/get-proto/Object.getPrototypeOf.js
 var require_Object_getPrototypeOf = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
+  "node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
     "use strict";
     var $Object = require_es_object_atoms();
     module.exports = $Object.getPrototypeOf || null;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/implementation.js
+// node_modules/function-bind/implementation.js
 var require_implementation = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/implementation.js"(exports, module) {
+  "node_modules/function-bind/implementation.js"(exports, module) {
     "use strict";
     var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
     var toStr = Object.prototype.toString;
@@ -14396,42 +14396,42 @@ var require_implementation = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/index.js
+// node_modules/function-bind/index.js
 var require_function_bind = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/function-bind/index.js"(exports, module) {
+  "node_modules/function-bind/index.js"(exports, module) {
     "use strict";
     var implementation = require_implementation();
     module.exports = Function.prototype.bind || implementation;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionCall.js
+// node_modules/call-bind-apply-helpers/functionCall.js
 var require_functionCall = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.call;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionApply.js
+// node_modules/call-bind-apply-helpers/functionApply.js
 var require_functionApply = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.apply;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/reflectApply.js
+// node_modules/call-bind-apply-helpers/reflectApply.js
 var require_reflectApply = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect && Reflect.apply;
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/actualApply.js
+// node_modules/call-bind-apply-helpers/actualApply.js
 var require_actualApply = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
     "use strict";
     var bind2 = require_function_bind();
     var $apply = require_functionApply();
@@ -14441,9 +14441,9 @@ var require_actualApply = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/index.js
+// node_modules/call-bind-apply-helpers/index.js
 var require_call_bind_apply_helpers = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/call-bind-apply-helpers/index.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/index.js"(exports, module) {
     "use strict";
     var bind2 = require_function_bind();
     var $TypeError = require_type();
@@ -14458,9 +14458,9 @@ var require_call_bind_apply_helpers = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/dunder-proto/get.js
+// node_modules/dunder-proto/get.js
 var require_get = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/dunder-proto/get.js"(exports, module) {
+  "node_modules/dunder-proto/get.js"(exports, module) {
     "use strict";
     var callBind = require_call_bind_apply_helpers();
     var gOPD = require_gopd();
@@ -14489,9 +14489,9 @@ var require_get = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/index.js
+// node_modules/get-proto/index.js
 var require_get_proto = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-proto/index.js"(exports, module) {
+  "node_modules/get-proto/index.js"(exports, module) {
     "use strict";
     var reflectGetProto = require_Reflect_getPrototypeOf();
     var originalGetProto = require_Object_getPrototypeOf();
@@ -14509,9 +14509,9 @@ var require_get_proto = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/hasown/index.js
+// node_modules/hasown/index.js
 var require_hasown = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/hasown/index.js"(exports, module) {
+  "node_modules/hasown/index.js"(exports, module) {
     "use strict";
     var call = Function.prototype.call;
     var $hasOwn = Object.prototype.hasOwnProperty;
@@ -14520,9 +14520,9 @@ var require_hasown = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-intrinsic/index.js
+// node_modules/get-intrinsic/index.js
 var require_get_intrinsic = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/get-intrinsic/index.js"(exports, module) {
+  "node_modules/get-intrinsic/index.js"(exports, module) {
     "use strict";
     var undefined2;
     var $Object = require_es_object_atoms();
@@ -14851,9 +14851,9 @@ var require_get_intrinsic = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-tostringtag/shams.js
+// node_modules/has-tostringtag/shams.js
 var require_shams2 = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/has-tostringtag/shams.js"(exports, module) {
+  "node_modules/has-tostringtag/shams.js"(exports, module) {
     "use strict";
     var hasSymbols = require_shams();
     module.exports = function hasToStringTagShams() {
@@ -14862,9 +14862,9 @@ var require_shams2 = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-set-tostringtag/index.js
+// node_modules/es-set-tostringtag/index.js
 var require_es_set_tostringtag = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/es-set-tostringtag/index.js"(exports, module) {
+  "node_modules/es-set-tostringtag/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var $defineProperty = GetIntrinsic("%Object.defineProperty%", true);
@@ -14894,9 +14894,9 @@ var require_es_set_tostringtag = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/populate.js
+// node_modules/form-data/lib/populate.js
 var require_populate = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/populate.js"(exports, module) {
+  "node_modules/form-data/lib/populate.js"(exports, module) {
     "use strict";
     module.exports = function(dst, src) {
       Object.keys(src).forEach(function(prop) {
@@ -14907,9 +14907,9 @@ var require_populate = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/form_data.js
+// node_modules/form-data/lib/form_data.js
 var require_form_data = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/form-data/lib/form_data.js"(exports, module) {
+  "node_modules/form-data/lib/form_data.js"(exports, module) {
     "use strict";
     var CombinedStream = require_combined_stream();
     var util3 = __require("util");
@@ -15226,9 +15226,9 @@ var require_form_data = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/proxy-from-env/index.js
+// node_modules/proxy-from-env/index.js
 var require_proxy_from_env = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/proxy-from-env/index.js"(exports) {
+  "node_modules/proxy-from-env/index.js"(exports) {
     "use strict";
     var parseUrl = __require("url").parse;
     var DEFAULT_PORTS = {
@@ -15296,9 +15296,9 @@ var require_proxy_from_env = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/ms/index.js
+// node_modules/ms/index.js
 var require_ms = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/ms/index.js"(exports, module) {
+  "node_modules/ms/index.js"(exports, module) {
     var s = 1e3;
     var m = s * 60;
     var h = m * 60;
@@ -15412,9 +15412,9 @@ var require_ms = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/common.js
+// node_modules/debug/src/common.js
 var require_common = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/common.js"(exports, module) {
+  "node_modules/debug/src/common.js"(exports, module) {
     function setup(env) {
       createDebug.debug = createDebug;
       createDebug.default = createDebug;
@@ -15575,9 +15575,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/browser.js
+// node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/browser.js"(exports, module) {
+  "node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save;
     exports.load = load;
@@ -15745,9 +15745,9 @@ var require_browser = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/node.js
+// node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/node.js"(exports, module) {
+  "node_modules/debug/src/node.js"(exports, module) {
     var tty = __require("tty");
     var util3 = __require("util");
     exports.init = init;
@@ -15919,9 +15919,9 @@ var require_node = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/index.js
+// node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/debug/src/index.js"(exports, module) {
+  "node_modules/debug/src/index.js"(exports, module) {
     if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
       module.exports = require_browser();
     } else {
@@ -15930,9 +15930,9 @@ var require_src = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/debug.js
+// node_modules/follow-redirects/debug.js
 var require_debug = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/debug.js"(exports, module) {
+  "node_modules/follow-redirects/debug.js"(exports, module) {
     var debug;
     module.exports = function() {
       if (!debug) {
@@ -15950,9 +15950,9 @@ var require_debug = __commonJS({
   }
 });
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/index.js
+// node_modules/follow-redirects/index.js
 var require_follow_redirects = __commonJS({
-  "../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/follow-redirects/index.js"(exports, module) {
+  "node_modules/follow-redirects/index.js"(exports, module) {
     var url2 = __require("url");
     var URL2 = url2.URL;
     var http3 = __require("http");
@@ -16449,13 +16449,13 @@ var require_follow_redirects = __commonJS({
 // server/index.ts
 import express from "express";
 
-// server/rewards.ts
-import { randomInt, timingSafeEqual } from "node:crypto";
+// server/calendar.ts
+import { eq as eq2, asc } from "drizzle-orm";
 
 // server/db.ts
 import { drizzle } from "drizzle-orm/node-postgres";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/pg/esm/index.mjs
+// node_modules/pg/esm/index.mjs
 var import_lib = __toESM(require_lib2(), 1);
 var Client = import_lib.default.Client;
 var Pool = import_lib.default.Pool;
@@ -16763,6 +16763,112 @@ function setupAuth(app2) {
   });
 }
 
+// server/calendarFeed.ts
+import ical from "node-ical";
+
+// shared/calendar.ts
+var dayKey = (value = /* @__PURE__ */ new Date(), timeZone = "Europe/Paris") => new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(value);
+var addDays = (key, n) => {
+  const date = /* @__PURE__ */ new Date(key + "T12:00:00Z");
+  date.setUTCDate(date.getUTCDate() + n);
+  return date.toISOString().slice(0, 10);
+};
+function calendarKind(title) {
+  const text3 = title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\b(repos|vacances|conges?|off|pause)\b/.test(text3)) return "rest";
+  if (/\b(live|stripchat|bongacams|bongagames)\b/.test(text3)) return "live";
+  if (/\b(message[s]?|snapchat|snap|repondre)\b/.test(text3)) return "messages";
+  return "content";
+}
+
+// server/calendarFeed.ts
+var text2 = (value) => typeof value === "string" ? value : value && typeof value === "object" && "val" in value ? String(value.val) : "";
+var hour = (value) => {
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(value);
+  return Number(p.find((x) => x.type === "hour")?.value) + Number(p.find((x) => x.type === "minute")?.value) / 60;
+};
+function googleFeedUrls(value) {
+  if (typeof value !== "string") throw new Error("Unconfigured calendar");
+  const url2 = new URL(value);
+  if (url2.protocol !== "https:" || url2.hostname !== "calendar.google.com" || url2.pathname !== "/calendar/embed") throw new Error("Invalid calendar");
+  const ids = Array.from(new Set(url2.searchParams.getAll("src")));
+  if (!ids.length || ids.length > 3 || ids.some((id) => id.length > 254 || !id.includes("@"))) throw new Error("Invalid calendar IDs");
+  return ids.map((id) => `https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`);
+}
+function validRange(from, to) {
+  if (typeof from !== "string" || typeof to !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to)) return false;
+  const a = Date.parse(from), b = Date.parse(to);
+  return Number.isFinite(a) && Number.isFinite(b) && new Date(a).toISOString().slice(0, 10) === from && new Date(b).toISOString().slice(0, 10) === to && b > a && b - a <= 35 * 864e5;
+}
+async function readCalendar(ics, from, to, prefix = "") {
+  if (!validRange(from, to) || !ics.includes("BEGIN:VCALENDAR")) throw new Error("Invalid calendar data");
+  const parsed = await ical.async.parseICS(ics), result = [];
+  for (const source of Object.values(parsed)) {
+    if (source?.type !== "VEVENT" || !source.start || text2(source.status) === "CANCELLED") continue;
+    const instances = ical.expandRecurringEvent(source, { from: /* @__PURE__ */ new Date(addDays(from, -1) + "T00:00:00Z"), to: /* @__PURE__ */ new Date(addDays(to, 1) + "T00:00:00Z"), expandOngoing: true, maxIterations: 1e4 });
+    for (const instance of instances) {
+      if (text2(instance.event.status) === "CANCELLED") continue;
+      const title = text2(instance.summary) || "Rendez-vous";
+      const first = dayKey(instance.start, instance.isFullDay ? instance.start.tz || Intl.DateTimeFormat().resolvedOptions().timeZone : "Europe/Paris");
+      const last = dayKey(instance.end, instance.isFullDay ? instance.end.tz || instance.start.tz || Intl.DateTimeFormat().resolvedOptions().timeZone : "Europe/Paris");
+      for (let day = first < from ? from : first; day < to && day <= last; day = addDays(day, 1)) {
+        const start = instance.isFullDay ? 0 : day === first ? hour(instance.start) : 0;
+        const end = instance.isFullDay ? day < last ? 24 : 0 : day === last ? hour(instance.end) : 24;
+        if (end <= start) continue;
+        result.push({ id: `${prefix}${source.uid}:${instance.start.toISOString()}:${day}`, day, start, end, title, description: text2(instance.event.description).slice(0, 4e3), kind: calendarKind(title), platforms: [], allDay: instance.isFullDay });
+        if (result.length > 2e3) throw new Error("Calendar too large");
+      }
+    }
+  }
+  return result.sort((a, b) => a.day.localeCompare(b.day) || a.start - b.start || a.title.localeCompare(b.title));
+}
+var cache = /* @__PURE__ */ new Map();
+async function fetchGoogleCalendar(url2) {
+  const cached = cache.get(url2);
+  if (cached && Date.now() - cached.at < 6e4) return cached.text;
+  const response = await fetch(url2, { signal: AbortSignal.timeout(12e3), redirect: "error" });
+  if (!response.ok || !response.body) throw new Error("Google calendar unavailable");
+  const reader = response.body.getReader(), chunks = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > 2e6) {
+      await reader.cancel();
+      throw new Error("Calendar too large");
+    }
+    chunks.push(value);
+  }
+  const body = Buffer.concat(chunks).toString("utf8");
+  if (!body.includes("BEGIN:VCALENDAR")) throw new Error("Invalid calendar");
+  if (cache.size >= 20) cache.delete(cache.keys().next().value);
+  cache.set(url2, { text: body, at: Date.now() });
+  return body;
+}
+
+// server/calendar.ts
+function registerCalendarRoutes(app2) {
+  app2.get("/api/calendar/events", async (req, res) => {
+    const { from, to } = req.query;
+    if (!validRange(from, to)) return res.status(400).json({ error: "P\xE9riode de calendrier invalide." });
+    try {
+      const user = getCurrentUser(req);
+      const rows = await db.select({ src: profiles.googleCalendarSrc }).from(profiles).where(user.role === "model" ? eq2(profiles.id, user.id) : eq2(profiles.role, "model")).orderBy(asc(profiles.userId)).limit(20);
+      const src = rows.find((row) => row.src)?.src;
+      if (!src) return res.json({ configured: false, events: [] });
+      const urls = googleFeedUrls(src);
+      const sets = await Promise.all(urls.map(async (url2, index) => readCalendar(await fetchGoogleCalendar(url2), from, to, `${index}:`)));
+      res.json({ configured: true, events: sets.flat(), checkedAt: (/* @__PURE__ */ new Date()).toISOString() });
+    } catch {
+      res.status(502).json({ error: "Le planning Google est momentan\xE9ment indisponible." });
+    }
+  });
+}
+
+// server/rewards.ts
+import { randomInt, timingSafeEqual } from "node:crypto";
+
 // shared/rewards.ts
 var REWARD_RULES_VERSION = 1;
 var PRIZES = [
@@ -17043,11 +17149,11 @@ async function commercialSummary() {
   };
 }
 function safeMessageContent(content) {
-  const text2 = String(content || "").trim();
-  if (/^\[IMG\][\s\S]*\[\/IMG\]$/.test(text2)) return "[Image jointe \u2014 ouvrir le CRM pour la consulter]";
-  const file = text2.match(/^\[FILE:(.+?)\][\s\S]*\[\/FILE\]$/);
+  const text3 = String(content || "").trim();
+  if (/^\[IMG\][\s\S]*\[\/IMG\]$/.test(text3)) return "[Image jointe \u2014 ouvrir le CRM pour la consulter]";
+  const file = text3.match(/^\[FILE:(.+?)\][\s\S]*\[\/FILE\]$/);
   if (file) return `[Fichier joint : ${file[1]} \u2014 ouvrir le CRM pour le consulter]`;
-  return text2.slice(0, 1200);
+  return text3.slice(0, 1200);
 }
 async function modelMessages(days, limit2) {
   const since = new Date(Date.now() - days * 864e5);
@@ -17164,20 +17270,20 @@ function registerChatgptReadRoutes(app2) {
   });
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/bind.js
+// node_modules/axios/lib/helpers/bind.js
 function bind(fn, thisArg) {
   return function wrap() {
     return fn.apply(thisArg, arguments);
   };
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/utils.js
+// node_modules/axios/lib/utils.js
 var { toString } = Object.prototype;
 var { getPrototypeOf } = Object;
 var { iterator, toStringTag } = Symbol;
-var kindOf = /* @__PURE__ */ ((cache) => (thing) => {
+var kindOf = /* @__PURE__ */ ((cache2) => (thing) => {
   const str2 = toString.call(thing);
-  return cache[str2] || (cache[str2] = str2.slice(8, -1).toLowerCase());
+  return cache2[str2] || (cache2[str2] = str2.slice(8, -1).toLowerCase());
 })(/* @__PURE__ */ Object.create(null));
 var kindOfTest = (type) => {
   type = type.toLowerCase();
@@ -17571,7 +17677,7 @@ var utils_default = {
   isIterable
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/AxiosError.js
+// node_modules/axios/lib/core/AxiosError.js
 var AxiosError = class _AxiosError extends Error {
   static from(error, code, config, request, response, customProps) {
     const axiosError = new _AxiosError(error.message, code || error.code, config, request, response);
@@ -17637,11 +17743,11 @@ AxiosError.ERR_NOT_SUPPORT = "ERR_NOT_SUPPORT";
 AxiosError.ERR_INVALID_URL = "ERR_INVALID_URL";
 var AxiosError_default = AxiosError;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/classes/FormData.js
+// node_modules/axios/lib/platform/node/classes/FormData.js
 var import_form_data = __toESM(require_form_data(), 1);
 var FormData_default = import_form_data.default;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/toFormData.js
+// node_modules/axios/lib/helpers/toFormData.js
 function isVisitable(thing) {
   return utils_default.isPlainObject(thing) || utils_default.isArray(thing);
 }
@@ -17756,7 +17862,7 @@ function toFormData(obj, formData, options) {
 }
 var toFormData_default = toFormData;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/AxiosURLSearchParams.js
+// node_modules/axios/lib/helpers/AxiosURLSearchParams.js
 function encode(str2) {
   const charMap = {
     "!": "%21",
@@ -17789,7 +17895,7 @@ prototype.toString = function toString2(encoder) {
 };
 var AxiosURLSearchParams_default = AxiosURLSearchParams;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/buildURL.js
+// node_modules/axios/lib/helpers/buildURL.js
 function encode2(val) {
   return encodeURIComponent(val).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+");
 }
@@ -17818,7 +17924,7 @@ function buildURL(url2, params, options) {
   return url2;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/InterceptorManager.js
+// node_modules/axios/lib/core/InterceptorManager.js
 var InterceptorManager = class {
   constructor() {
     this.handlers = [];
@@ -17883,21 +17989,21 @@ var InterceptorManager = class {
 };
 var InterceptorManager_default = InterceptorManager;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/defaults/transitional.js
+// node_modules/axios/lib/defaults/transitional.js
 var transitional_default = {
   silentJSONParsing: true,
   forcedJSONParsing: true,
   clarifyTimeoutError: false
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/index.js
+// node_modules/axios/lib/platform/node/index.js
 import crypto2 from "crypto";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/classes/URLSearchParams.js
+// node_modules/axios/lib/platform/node/classes/URLSearchParams.js
 import url from "url";
 var URLSearchParams_default = url.URLSearchParams;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/node/index.js
+// node_modules/axios/lib/platform/node/index.js
 var ALPHA = "abcdefghijklmnopqrstuvwxyz";
 var DIGIT = "0123456789";
 var ALPHABET = {
@@ -17927,7 +18033,7 @@ var node_default = {
   protocols: ["http", "https", "file", "data"]
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/common/utils.js
+// node_modules/axios/lib/platform/common/utils.js
 var utils_exports = {};
 __export(utils_exports, {
   hasBrowserEnv: () => hasBrowserEnv,
@@ -17945,13 +18051,13 @@ var hasStandardBrowserWebWorkerEnv = (() => {
 })();
 var origin = hasBrowserEnv && window.location.href || "http://localhost";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/platform/index.js
+// node_modules/axios/lib/platform/index.js
 var platform_default = {
   ...utils_exports,
   ...node_default
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/toURLEncodedForm.js
+// node_modules/axios/lib/helpers/toURLEncodedForm.js
 function toURLEncodedForm(data, options) {
   return toFormData_default(data, new platform_default.classes.URLSearchParams(), {
     visitor: function(value, key, path2, helpers) {
@@ -17965,7 +18071,7 @@ function toURLEncodedForm(data, options) {
   });
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/formDataToJSON.js
+// node_modules/axios/lib/helpers/formDataToJSON.js
 function parsePropPath(name) {
   return utils_default.matchAll(/\w+|\[(\w*)]/g, name).map((match) => {
     return match[0] === "[]" ? "" : match[1] || match[0];
@@ -18018,7 +18124,7 @@ function formDataToJSON(formData) {
 }
 var formDataToJSON_default = formDataToJSON;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/defaults/index.js
+// node_modules/axios/lib/defaults/index.js
 function stringifySafely(rawValue, parser, encoder) {
   if (utils_default.isString(rawValue)) {
     try {
@@ -18127,7 +18233,7 @@ utils_default.forEach(["delete", "get", "head", "post", "put", "patch"], (method
 });
 var defaults_default = defaults2;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/parseHeaders.js
+// node_modules/axios/lib/helpers/parseHeaders.js
 var ignoreDuplicateOf = utils_default.toObjectSet([
   "age",
   "authorization",
@@ -18172,7 +18278,7 @@ var parseHeaders_default = (rawHeaders) => {
   return parsed;
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/AxiosHeaders.js
+// node_modules/axios/lib/core/AxiosHeaders.js
 var $internals = Symbol("internals");
 function normalizeHeader(header) {
   return header && String(header).trim().toLowerCase();
@@ -18401,7 +18507,7 @@ utils_default.reduceDescriptors(AxiosHeaders.prototype, ({ value }, key) => {
 utils_default.freezeMethods(AxiosHeaders);
 var AxiosHeaders_default = AxiosHeaders;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/transformData.js
+// node_modules/axios/lib/core/transformData.js
 function transformData(fns, response) {
   const config = this || defaults_default;
   const context = response || config;
@@ -18414,12 +18520,12 @@ function transformData(fns, response) {
   return data;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/cancel/isCancel.js
+// node_modules/axios/lib/cancel/isCancel.js
 function isCancel(value) {
   return !!(value && value.__CANCEL__);
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/cancel/CanceledError.js
+// node_modules/axios/lib/cancel/CanceledError.js
 var CanceledError = class extends AxiosError_default {
   /**
    * A `CanceledError` is an object that is thrown when an operation is canceled.
@@ -18438,7 +18544,7 @@ var CanceledError = class extends AxiosError_default {
 };
 var CanceledError_default = CanceledError;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/settle.js
+// node_modules/axios/lib/core/settle.js
 function settle(resolve, reject, response) {
   const validateStatus2 = response.config.validateStatus;
   if (!response.status || !validateStatus2 || validateStatus2(response.status)) {
@@ -18454,17 +18560,17 @@ function settle(resolve, reject, response) {
   }
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/isAbsoluteURL.js
+// node_modules/axios/lib/helpers/isAbsoluteURL.js
 function isAbsoluteURL(url2) {
   return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url2);
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/combineURLs.js
+// node_modules/axios/lib/helpers/combineURLs.js
 function combineURLs(baseURL, relativeURL) {
   return relativeURL ? baseURL.replace(/\/?\/$/, "") + "/" + relativeURL.replace(/^\/+/, "") : baseURL;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/buildFullPath.js
+// node_modules/axios/lib/core/buildFullPath.js
 function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls) {
   let isRelativeUrl = !isAbsoluteURL(requestedURL);
   if (baseURL && (isRelativeUrl || allowAbsoluteUrls == false)) {
@@ -18473,7 +18579,7 @@ function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls) {
   return requestedURL;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
+// node_modules/axios/lib/adapters/http.js
 var import_proxy_from_env = __toESM(require_proxy_from_env(), 1);
 var import_follow_redirects = __toESM(require_follow_redirects(), 1);
 import http from "http";
@@ -18482,16 +18588,16 @@ import http2 from "http2";
 import util2 from "util";
 import zlib from "zlib";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/env/data.js
+// node_modules/axios/lib/env/data.js
 var VERSION = "1.13.4";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/parseProtocol.js
+// node_modules/axios/lib/helpers/parseProtocol.js
 function parseProtocol(url2) {
   const match = /^([-+\w]{1,25})(:?\/\/|:)/.exec(url2);
   return match && match[1] || "";
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/fromDataURI.js
+// node_modules/axios/lib/helpers/fromDataURI.js
 var DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
 function fromDataURI(uri, asBlob, options) {
   const _Blob = options && options.Blob || platform_default.classes.Blob;
@@ -18520,10 +18626,10 @@ function fromDataURI(uri, asBlob, options) {
   throw new AxiosError_default("Unsupported protocol " + protocol, AxiosError_default.ERR_NOT_SUPPORT);
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
+// node_modules/axios/lib/adapters/http.js
 import stream3 from "stream";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/AxiosTransformStream.js
+// node_modules/axios/lib/helpers/AxiosTransformStream.js
 import stream from "stream";
 var kInternals = Symbol("internals");
 var AxiosTransformStream = class extends stream.Transform {
@@ -18638,14 +18744,14 @@ var AxiosTransformStream = class extends stream.Transform {
 };
 var AxiosTransformStream_default = AxiosTransformStream;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
+// node_modules/axios/lib/adapters/http.js
 import { EventEmitter } from "events";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/formDataToStream.js
+// node_modules/axios/lib/helpers/formDataToStream.js
 import util from "util";
 import { Readable } from "stream";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/readBlob.js
+// node_modules/axios/lib/helpers/readBlob.js
 var { asyncIterator } = Symbol;
 var readBlob = async function* (blob) {
   if (blob.stream) {
@@ -18660,7 +18766,7 @@ var readBlob = async function* (blob) {
 };
 var readBlob_default = readBlob;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/formDataToStream.js
+// node_modules/axios/lib/helpers/formDataToStream.js
 var BOUNDARY_ALPHABET = platform_default.ALPHABET.ALPHA_DIGIT + "-_";
 var textEncoder = typeof TextEncoder === "function" ? new TextEncoder() : new util.TextEncoder();
 var CRLF = "\r\n";
@@ -18739,7 +18845,7 @@ var formDataToStream = (form, headersHandler, options) => {
 };
 var formDataToStream_default = formDataToStream;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/ZlibHeaderTransformStream.js
+// node_modules/axios/lib/helpers/ZlibHeaderTransformStream.js
 import stream2 from "stream";
 var ZlibHeaderTransformStream = class extends stream2.Transform {
   __transform(chunk, encoding, callback) {
@@ -18761,7 +18867,7 @@ var ZlibHeaderTransformStream = class extends stream2.Transform {
 };
 var ZlibHeaderTransformStream_default = ZlibHeaderTransformStream;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/callbackify.js
+// node_modules/axios/lib/helpers/callbackify.js
 var callbackify = (fn, reducer) => {
   return utils_default.isAsyncFn(fn) ? function(...args) {
     const cb = args.pop();
@@ -18776,7 +18882,7 @@ var callbackify = (fn, reducer) => {
 };
 var callbackify_default = callbackify;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/speedometer.js
+// node_modules/axios/lib/helpers/speedometer.js
 function speedometer(samplesCount, min) {
   samplesCount = samplesCount || 10;
   const bytes = new Array(samplesCount);
@@ -18812,7 +18918,7 @@ function speedometer(samplesCount, min) {
 }
 var speedometer_default = speedometer;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/throttle.js
+// node_modules/axios/lib/helpers/throttle.js
 function throttle(fn, freq) {
   let timestamp2 = 0;
   let threshold = 1e3 / freq;
@@ -18847,7 +18953,7 @@ function throttle(fn, freq) {
 }
 var throttle_default = throttle;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/progressEventReducer.js
+// node_modules/axios/lib/helpers/progressEventReducer.js
 var progressEventReducer = (listener, isDownloadStream, freq = 3) => {
   let bytesNotified = 0;
   const _speedometer = speedometer_default(50, 250);
@@ -18882,7 +18988,7 @@ var progressEventDecorator = (total, throttled) => {
 };
 var asyncDecorator = (fn) => (...args) => utils_default.asap(() => fn(...args));
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/estimateDataURLDecodedBytes.js
+// node_modules/axios/lib/helpers/estimateDataURLDecodedBytes.js
 function estimateDataURLDecodedBytes(url2) {
   if (!url2 || typeof url2 !== "string") return 0;
   if (!url2.startsWith("data:")) return 0;
@@ -18933,7 +19039,7 @@ function estimateDataURLDecodedBytes(url2) {
   return Buffer.byteLength(body, "utf8");
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/http.js
+// node_modules/axios/lib/adapters/http.js
 var zlibOptions = {
   flush: zlib.constants.Z_SYNC_FLUSH,
   finishFlush: zlib.constants.Z_SYNC_FLUSH
@@ -19578,7 +19684,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
   });
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/isURLSameOrigin.js
+// node_modules/axios/lib/helpers/isURLSameOrigin.js
 var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PURE__ */ ((origin2, isMSIE) => (url2) => {
   url2 = new URL(url2, platform_default.origin);
   return origin2.protocol === url2.protocol && origin2.host === url2.host && (isMSIE || origin2.port === url2.port);
@@ -19587,7 +19693,7 @@ var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PUR
   platform_default.navigator && /(msie|trident)/i.test(platform_default.navigator.userAgent)
 ) : () => true;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/cookies.js
+// node_modules/axios/lib/helpers/cookies.js
 var cookies_default = platform_default.hasStandardBrowserEnv ? (
   // Standard browser envs support document.cookie
   {
@@ -19633,7 +19739,7 @@ var cookies_default = platform_default.hasStandardBrowserEnv ? (
   }
 );
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/mergeConfig.js
+// node_modules/axios/lib/core/mergeConfig.js
 var headersToObject = (thing) => thing instanceof AxiosHeaders_default ? { ...thing } : thing;
 function mergeConfig(config1, config2) {
   config2 = config2 || {};
@@ -19713,7 +19819,7 @@ function mergeConfig(config1, config2) {
   return config;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/resolveConfig.js
+// node_modules/axios/lib/helpers/resolveConfig.js
 var resolveConfig_default = (config) => {
   const newConfig = mergeConfig({}, config);
   let { data, withXSRFToken, xsrfHeaderName, xsrfCookieName, headers, auth } = newConfig;
@@ -19750,7 +19856,7 @@ var resolveConfig_default = (config) => {
   return newConfig;
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/xhr.js
+// node_modules/axios/lib/adapters/xhr.js
 var isXHRAdapterSupported = typeof XMLHttpRequest !== "undefined";
 var xhr_default = isXHRAdapterSupported && function(config) {
   return new Promise(function dispatchXhrRequest(resolve, reject) {
@@ -19880,7 +19986,7 @@ var xhr_default = isXHRAdapterSupported && function(config) {
   });
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/composeSignals.js
+// node_modules/axios/lib/helpers/composeSignals.js
 var composeSignals = (signals, timeout) => {
   const { length } = signals = signals ? signals.filter(Boolean) : [];
   if (timeout || length) {
@@ -19916,7 +20022,7 @@ var composeSignals = (signals, timeout) => {
 };
 var composeSignals_default = composeSignals;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/trackStream.js
+// node_modules/axios/lib/helpers/trackStream.js
 var streamChunk = function* (chunk, chunkSize) {
   let len = chunk.byteLength;
   if (!chunkSize || len < chunkSize) {
@@ -19993,7 +20099,7 @@ var trackStream = (stream4, chunkSize, onProgress, onFinish) => {
   });
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/fetch.js
+// node_modules/axios/lib/adapters/fetch.js
 var DEFAULT_CHUNK_SIZE = 64 * 1024;
 var { isFunction: isFunction2 } = utils_default;
 var globalFetchAPI = (({ Request, Response: Response3 }) => ({
@@ -20202,7 +20308,7 @@ var getFetch = (config) => {
 };
 var adapter = getFetch();
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/adapters/adapters.js
+// node_modules/axios/lib/adapters/adapters.js
 var knownAdapters = {
   http: http_default,
   xhr: xhr_default,
@@ -20267,7 +20373,7 @@ var adapters_default = {
   adapters: knownAdapters
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/dispatchRequest.js
+// node_modules/axios/lib/core/dispatchRequest.js
 function throwIfCancellationRequested(config) {
   if (config.cancelToken) {
     config.cancelToken.throwIfRequested();
@@ -20312,7 +20418,7 @@ function dispatchRequest(config) {
   });
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/validator.js
+// node_modules/axios/lib/helpers/validator.js
 var validators = {};
 ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i) => {
   validators[type] = function validator(thing) {
@@ -20376,7 +20482,7 @@ var validator_default = {
   validators
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/core/Axios.js
+// node_modules/axios/lib/core/Axios.js
 var validators2 = validator_default.validators;
 var Axios = class {
   constructor(instanceConfig) {
@@ -20548,7 +20654,7 @@ utils_default.forEach(["post", "put", "patch"], function forEachMethodWithData(m
 });
 var Axios_default = Axios;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/cancel/CancelToken.js
+// node_modules/axios/lib/cancel/CancelToken.js
 var CancelToken = class _CancelToken {
   constructor(executor) {
     if (typeof executor !== "function") {
@@ -20646,19 +20752,19 @@ var CancelToken = class _CancelToken {
 };
 var CancelToken_default = CancelToken;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/spread.js
+// node_modules/axios/lib/helpers/spread.js
 function spread(callback) {
   return function wrap(arr) {
     return callback.apply(null, arr);
   };
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/isAxiosError.js
+// node_modules/axios/lib/helpers/isAxiosError.js
 function isAxiosError(payload) {
   return utils_default.isObject(payload) && payload.isAxiosError === true;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/helpers/HttpStatusCode.js
+// node_modules/axios/lib/helpers/HttpStatusCode.js
 var HttpStatusCode = {
   Continue: 100,
   SwitchingProtocols: 101,
@@ -20735,7 +20841,7 @@ Object.entries(HttpStatusCode).forEach(([key, value]) => {
 });
 var HttpStatusCode_default = HttpStatusCode;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/lib/axios.js
+// node_modules/axios/lib/axios.js
 function createInstance(defaultConfig) {
   const context = new Axios_default(defaultConfig);
   const instance = bind(Axios_default.prototype.request, context);
@@ -20768,7 +20874,7 @@ axios.HttpStatusCode = HttpStatusCode_default;
 axios.default = axios;
 var axios_default = axios;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/axios/index.js
+// node_modules/axios/index.js
 var {
   Axios: Axios2,
   AxiosError: AxiosError2,
@@ -20789,14 +20895,14 @@ var {
 } = axios_default;
 
 // server/routes.ts
-import { desc as desc3, gte, eq as eq3, ne as ne2 } from "drizzle-orm";
+import { desc as desc3, gte, eq as eq4, ne as ne2 } from "drizzle-orm";
 
 // server/storage.ts
-import { eq as eq2, desc as desc2, ne } from "drizzle-orm";
+import { eq as eq3, desc as desc2, ne } from "drizzle-orm";
 var DatabaseStorage = class {
   // Profiles
   async getProfile(id) {
-    const [profile] = await db.select().from(profiles).where(eq2(profiles.id, id));
+    const [profile] = await db.select().from(profiles).where(eq3(profiles.id, id));
     return profile;
   }
   async createProfile(profile) {
@@ -20804,7 +20910,7 @@ var DatabaseStorage = class {
     return newProfile;
   }
   async updateProfile(id, updates) {
-    const [updated] = await db.update(profiles).set(updates).where(eq2(profiles.id, id)).returning();
+    const [updated] = await db.update(profiles).set(updates).where(eq3(profiles.id, id)).returning();
     return updated;
   }
   // Models
@@ -20812,7 +20918,7 @@ var DatabaseStorage = class {
     return await db.select().from(models);
   }
   async getModel(id) {
-    const [model] = await db.select().from(models).where(eq2(models.id, id));
+    const [model] = await db.select().from(models).where(eq3(models.id, id));
     return model;
   }
   async createModel(model) {
@@ -20820,11 +20926,11 @@ var DatabaseStorage = class {
     return newModel;
   }
   async updateModel(id, updates) {
-    const [updated] = await db.update(models).set(updates).where(eq2(models.id, id)).returning();
+    const [updated] = await db.update(models).set(updates).where(eq3(models.id, id)).returning();
     return updated;
   }
   async deleteModel(id) {
-    await db.delete(models).where(eq2(models.id, id));
+    await db.delete(models).where(eq3(models.id, id));
   }
   // Tasks
   async getTasks() {
@@ -20835,7 +20941,7 @@ var DatabaseStorage = class {
   }
   async updateTaskStatus(id, status) {
     const isDone = status === "completed";
-    const [updatedTask] = await db.update(tasks).set({ isDone }).where(eq2(tasks.id, id)).returning();
+    const [updatedTask] = await db.update(tasks).set({ isDone }).where(eq3(tasks.id, id)).returning();
     return updatedTask;
   }
   async createTask(task) {
@@ -20843,11 +20949,11 @@ var DatabaseStorage = class {
     return newTask;
   }
   async updateTask(id, updates) {
-    const [updated] = await db.update(tasks).set(updates).where(eq2(tasks.id, id)).returning();
+    const [updated] = await db.update(tasks).set(updates).where(eq3(tasks.id, id)).returning();
     return updated;
   }
   async deleteTask(id) {
-    await db.delete(tasks).where(eq2(tasks.id, id));
+    await db.delete(tasks).where(eq3(tasks.id, id));
   }
   // Stats
   async getAgencyStats() {
@@ -20865,16 +20971,16 @@ var DatabaseStorage = class {
     return newOrder;
   }
   async updateOrderStatus(id, status) {
-    const [updatedOrder] = await db.update(orders).set({ status }).where(eq2(orders.id, id)).returning();
+    const [updatedOrder] = await db.update(orders).set({ status }).where(eq3(orders.id, id)).returning();
     return updatedOrder;
   }
   async deleteOrder(id) {
-    await db.delete(orders).where(eq2(orders.id, id));
+    await db.delete(orders).where(eq3(orders.id, id));
   }
 };
 var storage = new DatabaseStorage();
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/tslib.mjs
+// node_modules/openai/internal/tslib.mjs
 function __classPrivateFieldSet(receiver, state, value, kind, f) {
   if (kind === "m")
     throw new TypeError("Private method is not writable");
@@ -20892,7 +20998,7 @@ function __classPrivateFieldGet(receiver, state, kind, f) {
   return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/uuid.mjs
+// node_modules/openai/internal/utils/uuid.mjs
 var uuid4 = function() {
   const { crypto: crypto3 } = globalThis;
   if (crypto3?.randomUUID) {
@@ -20904,7 +21010,7 @@ var uuid4 = function() {
   return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ randomByte() & 15 >> +c / 4).toString(16));
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/errors.mjs
+// node_modules/openai/internal/errors.mjs
 function isAbortError(err) {
   return typeof err === "object" && err !== null && // Spec-compliant fetch implementations
   ("name" in err && err.name === "AbortError" || // Expo fetch
@@ -20935,7 +21041,7 @@ var castToError = (err) => {
   return new Error(err);
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/error.mjs
+// node_modules/openai/core/error.mjs
 var OpenAIError = class extends Error {
 };
 var APIError = class _APIError extends OpenAIError {
@@ -21044,7 +21150,7 @@ var InvalidWebhookSignatureError = class extends Error {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/values.mjs
+// node_modules/openai/internal/utils/values.mjs
 var startsWithSchemeRegexp = /^[a-z][a-z0-9+.-]*:/i;
 var isAbsoluteURL2 = (url2) => {
   return startsWithSchemeRegexp.test(url2);
@@ -21079,21 +21185,21 @@ var validatePositiveInteger = (name, n) => {
   }
   return n;
 };
-var safeJSON = (text2) => {
+var safeJSON = (text3) => {
   try {
-    return JSON.parse(text2);
+    return JSON.parse(text3);
   } catch (err) {
     return void 0;
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/sleep.mjs
+// node_modules/openai/internal/utils/sleep.mjs
 var sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/version.mjs
+// node_modules/openai/version.mjs
 var VERSION3 = "6.17.0";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/detect-platform.mjs
+// node_modules/openai/internal/detect-platform.mjs
 var isRunningInBrowser = () => {
   return (
     // @ts-ignore
@@ -21227,7 +21333,7 @@ var getPlatformHeaders = () => {
   return _platformHeaders ?? (_platformHeaders = getPlatformProperties());
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/shims.mjs
+// node_modules/openai/internal/shims.mjs
 function getDefaultFetch() {
   if (typeof fetch !== "undefined") {
     return fetch;
@@ -21299,7 +21405,7 @@ async function CancelReadableStream(stream4) {
   await cancelPromise;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/request-options.mjs
+// node_modules/openai/internal/request-options.mjs
 var FallbackEncoder = ({ headers, body }) => {
   return {
     bodyHeaders: {
@@ -21309,7 +21415,7 @@ var FallbackEncoder = ({ headers, body }) => {
   };
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/qs/formats.mjs
+// node_modules/openai/internal/qs/formats.mjs
 var default_format = "RFC3986";
 var default_formatter = (v) => String(v);
 var formatters = {
@@ -21318,7 +21424,7 @@ var formatters = {
 };
 var RFC1738 = "RFC1738";
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/qs/utils.mjs
+// node_modules/openai/internal/qs/utils.mjs
 var has = (obj, key) => (has = Object.hasOwn ?? Function.prototype.call.bind(Object.prototype.hasOwnProperty), has(obj, key));
 var hex_table = /* @__PURE__ */ (() => {
   const array = [];
@@ -21397,7 +21503,7 @@ function maybe_map(val, fn) {
   return fn(val);
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/qs/stringify.mjs
+// node_modules/openai/internal/qs/stringify.mjs
 var array_prefix_generators = {
   brackets(prefix) {
     return String(prefix) + "[]";
@@ -21675,7 +21781,7 @@ function stringify(object, opts = {}) {
   return joined.length > 0 ? prefix + joined : "";
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/bytes.mjs
+// node_modules/openai/internal/utils/bytes.mjs
 function concatBytes(buffers) {
   let length = 0;
   for (const buffer of buffers) {
@@ -21700,7 +21806,7 @@ function decodeUTF8(bytes) {
   return (decodeUTF8_ ?? (decoder = new globalThis.TextDecoder(), decodeUTF8_ = decoder.decode.bind(decoder)))(bytes);
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/decoders/line.mjs
+// node_modules/openai/internal/decoders/line.mjs
 var _LineDecoder_buffer;
 var _LineDecoder_carriageReturnIndex;
 var LineDecoder = class {
@@ -21777,7 +21883,7 @@ function findDoubleNewlineIndex(buffer) {
   return -1;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/log.mjs
+// node_modules/openai/internal/utils/log.mjs
 var levelNumbers = {
   off: 0,
   error: 200,
@@ -21850,7 +21956,7 @@ var formatRequestDetails = (details) => {
   return details;
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/streaming.mjs
+// node_modules/openai/core/streaming.mjs
 var _Stream_client;
 var Stream = class _Stream {
   constructor(iterator2, controller, client) {
@@ -22108,7 +22214,7 @@ function partition(str2, delimiter) {
   return [str2, "", ""];
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/parse.mjs
+// node_modules/openai/internal/parse.mjs
 async function defaultParseResponse(client, props) {
   const { response, requestLogID, retryOfRequestLogID, startTime } = props;
   const body = await (async () => {
@@ -22132,8 +22238,8 @@ async function defaultParseResponse(client, props) {
       const json = await response.json();
       return addRequestID(json, response);
     }
-    const text2 = await response.text();
-    return text2;
+    const text3 = await response.text();
+    return text3;
   })();
   loggerFor(client).debug(`[${requestLogID}] response parsed`, formatRequestDetails({
     retryOfRequestLogID,
@@ -22154,7 +22260,7 @@ function addRequestID(value, response) {
   });
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/api-promise.mjs
+// node_modules/openai/core/api-promise.mjs
 var _APIPromise_client;
 var APIPromise = class _APIPromise extends Promise {
   constructor(client, responsePromise, parseResponse2 = defaultParseResponse) {
@@ -22217,7 +22323,7 @@ var APIPromise = class _APIPromise extends Promise {
 };
 _APIPromise_client = /* @__PURE__ */ new WeakMap();
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/pagination.mjs
+// node_modules/openai/core/pagination.mjs
 var _AbstractPage_client;
 var AbstractPage = class {
   constructor(client, response, body, options) {
@@ -22348,7 +22454,7 @@ var ConversationCursorPage = class extends AbstractPage {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/uploads.mjs
+// node_modules/openai/internal/uploads.mjs
 var checkFileSupport = () => {
   if (typeof File === "undefined") {
     const { process: process2 } = globalThis;
@@ -22439,7 +22545,7 @@ var addFormValue = async (form, key, value) => {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/to-file.mjs
+// node_modules/openai/internal/to-file.mjs
 var isBlobLike = (value) => value != null && typeof value === "object" && typeof value.size === "number" && typeof value.type === "string" && typeof value.text === "function" && typeof value.slice === "function" && typeof value.arrayBuffer === "function";
 var isFileLike = (value) => value != null && typeof value === "object" && typeof value.name === "string" && typeof value.lastModified === "number" && isBlobLike(value);
 var isResponseLike = (value) => value != null && typeof value === "object" && typeof value.url === "string" && typeof value.blob === "function";
@@ -22491,14 +22597,14 @@ function propsForError(value) {
   return `; props: [${props.map((p) => `"${p}"`).join(", ")}]`;
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/core/resource.mjs
+// node_modules/openai/core/resource.mjs
 var APIResource = class {
   constructor(client) {
     this._client = client;
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/path.mjs
+// node_modules/openai/internal/utils/path.mjs
 function encodeURIPath(str2) {
   return str2.replace(/[^A-Za-z0-9\-._~!$&'()*+,;=:@]+/g, encodeURIComponent);
 }
@@ -22553,7 +22659,7 @@ ${underline}`);
 };
 var path = /* @__PURE__ */ createPathTagFunction(encodeURIPath);
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/chat/completions/messages.mjs
+// node_modules/openai/resources/chat/completions/messages.mjs
 var Messages = class extends APIResource {
   /**
    * Get the messages in a stored chat completion. Only Chat Completions that have
@@ -22574,7 +22680,7 @@ var Messages = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/parser.mjs
+// node_modules/openai/lib/parser.mjs
 function isChatCompletionFunctionTool(tool) {
   return tool !== void 0 && "function" in tool && tool.function !== void 0;
 }
@@ -22681,7 +22787,7 @@ function validateInputTools(tools) {
   }
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/chatCompletionUtils.mjs
+// node_modules/openai/lib/chatCompletionUtils.mjs
 var isAssistantMessage = (message) => {
   return message?.role === "assistant";
 };
@@ -22689,7 +22795,7 @@ var isToolMessage = (message) => {
   return message?.role === "tool";
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/EventStream.mjs
+// node_modules/openai/lib/EventStream.mjs
 var _EventStream_instances;
 var _EventStream_connectedPromise;
 var _EventStream_resolveConnectedPromise;
@@ -22878,12 +22984,12 @@ _EventStream_connectedPromise = /* @__PURE__ */ new WeakMap(), _EventStream_reso
   return this._emit("error", new OpenAIError(String(error)));
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/RunnableFunction.mjs
+// node_modules/openai/lib/RunnableFunction.mjs
 function isRunnableFunctionWithParse(fn) {
   return typeof fn.parse === "function";
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/AbstractChatCompletionRunner.mjs
+// node_modules/openai/lib/AbstractChatCompletionRunner.mjs
 var _AbstractChatCompletionRunner_instances;
 var _AbstractChatCompletionRunner_getFinalContent;
 var _AbstractChatCompletionRunner_getFinalMessage;
@@ -23153,7 +23259,7 @@ _AbstractChatCompletionRunner_instances = /* @__PURE__ */ new WeakSet(), _Abstra
   return typeof rawContent === "string" ? rawContent : rawContent === void 0 ? "undefined" : JSON.stringify(rawContent);
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ChatCompletionRunner.mjs
+// node_modules/openai/lib/ChatCompletionRunner.mjs
 var ChatCompletionRunner = class _ChatCompletionRunner extends AbstractChatCompletionRunner {
   static runTools(client, params, options) {
     const runner = new _ChatCompletionRunner();
@@ -23172,7 +23278,7 @@ var ChatCompletionRunner = class _ChatCompletionRunner extends AbstractChatCompl
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/_vendor/partial-json-parser/parser.mjs
+// node_modules/openai/_vendor/partial-json-parser/parser.mjs
 var STR = 1;
 var NUM = 2;
 var ARR = 4;
@@ -23384,7 +23490,7 @@ var _parseJSON = (jsonString, allow) => {
 };
 var partialParse = (input) => parseJSON(input, Allow.ALL ^ Allow.NUM);
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ChatCompletionStream.mjs
+// node_modules/openai/lib/ChatCompletionStream.mjs
 var _ChatCompletionStream_instances;
 var _ChatCompletionStream_params;
 var _ChatCompletionStream_choiceEventStates;
@@ -23864,7 +23970,7 @@ function assertIsEmpty(obj) {
 function assertNever(_x) {
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
+// node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
 var ChatCompletionStreamingRunner = class _ChatCompletionStreamingRunner extends ChatCompletionStream {
   static fromReadableStream(stream4) {
     const runner = new _ChatCompletionStreamingRunner(null);
@@ -23885,7 +23991,7 @@ var ChatCompletionStreamingRunner = class _ChatCompletionStreamingRunner extends
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/chat/completions/completions.mjs
+// node_modules/openai/resources/chat/completions/completions.mjs
 var Completions = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -23976,7 +24082,7 @@ var Completions = class extends APIResource {
 };
 Completions.Messages = Messages;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/chat/chat.mjs
+// node_modules/openai/resources/chat/chat.mjs
 var Chat = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -23985,7 +24091,7 @@ var Chat = class extends APIResource {
 };
 Chat.Completions = Completions;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/headers.mjs
+// node_modules/openai/internal/headers.mjs
 var brand_privateNullableHeaders = /* @__PURE__ */ Symbol("brand.privateNullableHeaders");
 function* iterateHeaders(headers) {
   if (!headers)
@@ -24048,7 +24154,7 @@ var buildHeaders = (newHeaders) => {
   return { [brand_privateNullableHeaders]: true, values: targetHeaders, nulls: nullHeaders };
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/speech.mjs
+// node_modules/openai/resources/audio/speech.mjs
 var Speech = class extends APIResource {
   /**
    * Generates audio from the input text.
@@ -24075,7 +24181,7 @@ var Speech = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/transcriptions.mjs
+// node_modules/openai/resources/audio/transcriptions.mjs
 var Transcriptions = class extends APIResource {
   create(body, options) {
     return this._client.post("/audio/transcriptions", multipartFormRequestOptions({
@@ -24087,14 +24193,14 @@ var Transcriptions = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/translations.mjs
+// node_modules/openai/resources/audio/translations.mjs
 var Translations = class extends APIResource {
   create(body, options) {
     return this._client.post("/audio/translations", multipartFormRequestOptions({ body, ...options, __metadata: { model: body.model } }, this._client));
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/audio/audio.mjs
+// node_modules/openai/resources/audio/audio.mjs
 var Audio = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24107,7 +24213,7 @@ Audio.Transcriptions = Transcriptions;
 Audio.Translations = Translations;
 Audio.Speech = Speech;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/batches.mjs
+// node_modules/openai/resources/batches.mjs
 var Batches = class extends APIResource {
   /**
    * Creates and executes a batch from an uploaded file of requests
@@ -24137,7 +24243,7 @@ var Batches = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/assistants.mjs
+// node_modules/openai/resources/beta/assistants.mjs
 var Assistants = class extends APIResource {
   /**
    * Create an assistant with a model and instructions.
@@ -24199,7 +24305,7 @@ var Assistants = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/realtime/sessions.mjs
+// node_modules/openai/resources/beta/realtime/sessions.mjs
 var Sessions = class extends APIResource {
   /**
    * Create an ephemeral API token for use in client-side applications with the
@@ -24225,7 +24331,7 @@ var Sessions = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
+// node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
 var TranscriptionSessions = class extends APIResource {
   /**
    * Create an ephemeral API token for use in client-side applications with the
@@ -24251,7 +24357,7 @@ var TranscriptionSessions = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/realtime/realtime.mjs
+// node_modules/openai/resources/beta/realtime/realtime.mjs
 var Realtime = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24262,7 +24368,7 @@ var Realtime = class extends APIResource {
 Realtime.Sessions = Sessions;
 Realtime.TranscriptionSessions = TranscriptionSessions;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/chatkit/sessions.mjs
+// node_modules/openai/resources/beta/chatkit/sessions.mjs
 var Sessions2 = class extends APIResource {
   /**
    * Create a ChatKit session
@@ -24300,7 +24406,7 @@ var Sessions2 = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/chatkit/threads.mjs
+// node_modules/openai/resources/beta/chatkit/threads.mjs
 var Threads = class extends APIResource {
   /**
    * Retrieve a ChatKit thread
@@ -24369,7 +24475,7 @@ var Threads = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/chatkit/chatkit.mjs
+// node_modules/openai/resources/beta/chatkit/chatkit.mjs
 var ChatKit = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -24380,7 +24486,7 @@ var ChatKit = class extends APIResource {
 ChatKit.Sessions = Sessions2;
 ChatKit.Threads = Threads;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/messages.mjs
+// node_modules/openai/resources/beta/threads/messages.mjs
 var Messages2 = class extends APIResource {
   /**
    * Create a message.
@@ -24445,7 +24551,7 @@ var Messages2 = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/runs/steps.mjs
+// node_modules/openai/resources/beta/threads/runs/steps.mjs
 var Steps = class extends APIResource {
   /**
    * Retrieves a run step.
@@ -24475,7 +24581,7 @@ var Steps = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/base64.mjs
+// node_modules/openai/internal/utils/base64.mjs
 var toFloat32Array = (base64Str) => {
   if (typeof Buffer !== "undefined") {
     const buf = Buffer.from(base64Str, "base64");
@@ -24491,7 +24597,7 @@ var toFloat32Array = (base64Str) => {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/internal/utils/env.mjs
+// node_modules/openai/internal/utils/env.mjs
 var readEnv = (env) => {
   if (typeof globalThis.process !== "undefined") {
     return globalThis.process.env?.[env]?.trim() ?? void 0;
@@ -24502,7 +24608,7 @@ var readEnv = (env) => {
   return void 0;
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/AssistantStream.mjs
+// node_modules/openai/lib/AssistantStream.mjs
 var _AssistantStream_instances;
 var _a;
 var _AssistantStream_events;
@@ -25041,7 +25147,7 @@ _a = AssistantStream, _AssistantStream_addEvent = function _AssistantStream_addE
 function assertNever2(_x) {
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/runs/runs.mjs
+// node_modules/openai/resources/beta/threads/runs/runs.mjs
 var Runs = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25206,7 +25312,7 @@ var Runs = class extends APIResource {
 };
 Runs.Steps = Steps;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/threads/threads.mjs
+// node_modules/openai/resources/beta/threads/threads.mjs
 var Threads2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25286,7 +25392,7 @@ var Threads2 = class extends APIResource {
 Threads2.Runs = Runs;
 Threads2.Messages = Messages2;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/beta/beta.mjs
+// node_modules/openai/resources/beta/beta.mjs
 var Beta = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25301,14 +25407,14 @@ Beta.ChatKit = ChatKit;
 Beta.Assistants = Assistants;
 Beta.Threads = Threads2;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/completions.mjs
+// node_modules/openai/resources/completions.mjs
 var Completions2 = class extends APIResource {
   create(body, options) {
     return this._client.post("/completions", { body, ...options, stream: body.stream ?? false });
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/containers/files/content.mjs
+// node_modules/openai/resources/containers/files/content.mjs
 var Content = class extends APIResource {
   /**
    * Retrieve Container File Content
@@ -25323,7 +25429,7 @@ var Content = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/containers/files/files.mjs
+// node_modules/openai/resources/containers/files/files.mjs
 var Files = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25367,7 +25473,7 @@ var Files = class extends APIResource {
 };
 Files.Content = Content;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/containers/containers.mjs
+// node_modules/openai/resources/containers/containers.mjs
 var Containers = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25403,7 +25509,7 @@ var Containers = class extends APIResource {
 };
 Containers.Files = Files;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/conversations/items.mjs
+// node_modules/openai/resources/conversations/items.mjs
 var Items = class extends APIResource {
   /**
    * Create items in a conversation with the given ID.
@@ -25438,7 +25544,7 @@ var Items = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/conversations/conversations.mjs
+// node_modules/openai/resources/conversations/conversations.mjs
 var Conversations = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25471,7 +25577,7 @@ var Conversations = class extends APIResource {
 };
 Conversations.Items = Items;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/embeddings.mjs
+// node_modules/openai/resources/embeddings.mjs
 var Embeddings = class extends APIResource {
   /**
    * Creates an embedding vector representing the input text.
@@ -25514,7 +25620,7 @@ var Embeddings = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/evals/runs/output-items.mjs
+// node_modules/openai/resources/evals/runs/output-items.mjs
 var OutputItems = class extends APIResource {
   /**
    * Get an evaluation run output item by ID.
@@ -25532,7 +25638,7 @@ var OutputItems = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/evals/runs/runs.mjs
+// node_modules/openai/resources/evals/runs/runs.mjs
 var Runs2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25579,7 +25685,7 @@ var Runs2 = class extends APIResource {
 };
 Runs2.OutputItems = OutputItems;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/evals/evals.mjs
+// node_modules/openai/resources/evals/evals.mjs
 var Evals = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25623,7 +25729,7 @@ var Evals = class extends APIResource {
 };
 Evals.Runs = Runs2;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/files.mjs
+// node_modules/openai/resources/files.mjs
 var Files2 = class extends APIResource {
   /**
    * Upload a file that can be used across various endpoints. Individual files can be
@@ -25698,11 +25804,11 @@ var Files2 = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/methods.mjs
+// node_modules/openai/resources/fine-tuning/methods.mjs
 var Methods = class extends APIResource {
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/alpha/graders.mjs
+// node_modules/openai/resources/fine-tuning/alpha/graders.mjs
 var Graders = class extends APIResource {
   /**
    * Run a grader.
@@ -25746,7 +25852,7 @@ var Graders = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
+// node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
 var Alpha = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25755,7 +25861,7 @@ var Alpha = class extends APIResource {
 };
 Alpha.Graders = Graders;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
+// node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
 var Permissions = class extends APIResource {
   /**
    * **NOTE:** Calling this endpoint requires an [admin API key](../admin-api-keys).
@@ -25821,7 +25927,7 @@ var Permissions = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
+// node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
 var Checkpoints = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25830,7 +25936,7 @@ var Checkpoints = class extends APIResource {
 };
 Checkpoints.Permissions = Permissions;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
+// node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
 var Checkpoints2 = class extends APIResource {
   /**
    * List checkpoints for a fine-tuning job.
@@ -25850,7 +25956,7 @@ var Checkpoints2 = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
+// node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
 var Jobs = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25963,7 +26069,7 @@ var Jobs = class extends APIResource {
 };
 Jobs.Checkpoints = Checkpoints2;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/fine-tuning/fine-tuning.mjs
+// node_modules/openai/resources/fine-tuning/fine-tuning.mjs
 var FineTuning = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25978,11 +26084,11 @@ FineTuning.Jobs = Jobs;
 FineTuning.Checkpoints = Checkpoints;
 FineTuning.Alpha = Alpha;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/graders/grader-models.mjs
+// node_modules/openai/resources/graders/grader-models.mjs
 var GraderModels = class extends APIResource {
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/graders/graders.mjs
+// node_modules/openai/resources/graders/graders.mjs
 var Graders2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -25991,7 +26097,7 @@ var Graders2 = class extends APIResource {
 };
 Graders2.GraderModels = GraderModels;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/images.mjs
+// node_modules/openai/resources/images.mjs
 var Images = class extends APIResource {
   /**
    * Creates a variation of a given image. This endpoint only supports `dall-e-2`.
@@ -26014,7 +26120,7 @@ var Images = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/models.mjs
+// node_modules/openai/resources/models.mjs
 var Models = class extends APIResource {
   /**
    * Retrieves a model instance, providing basic information about the model such as
@@ -26039,7 +26145,7 @@ var Models = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/moderations.mjs
+// node_modules/openai/resources/moderations.mjs
 var Moderations = class extends APIResource {
   /**
    * Classifies if text and/or image inputs are potentially harmful. Learn more in
@@ -26050,7 +26156,7 @@ var Moderations = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/realtime/calls.mjs
+// node_modules/openai/resources/realtime/calls.mjs
 var Calls = class extends APIResource {
   /**
    * Accept an incoming SIP call and configure the realtime session that will handle
@@ -26118,7 +26224,7 @@ var Calls = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/realtime/client-secrets.mjs
+// node_modules/openai/resources/realtime/client-secrets.mjs
 var ClientSecrets = class extends APIResource {
   /**
    * Create a Realtime client secret with an associated session configuration.
@@ -26134,7 +26240,7 @@ var ClientSecrets = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/realtime/realtime.mjs
+// node_modules/openai/resources/realtime/realtime.mjs
 var Realtime2 = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26145,7 +26251,7 @@ var Realtime2 = class extends APIResource {
 Realtime2.ClientSecrets = ClientSecrets;
 Realtime2.Calls = Calls;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/ResponsesParser.mjs
+// node_modules/openai/lib/ResponsesParser.mjs
 function maybeParseResponse(response, params) {
   if (!params || !hasAutoParseableInput2(params)) {
     return {
@@ -26266,7 +26372,7 @@ function addOutputText(rsp) {
   rsp.output_text = texts.join("");
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/responses/ResponseStream.mjs
+// node_modules/openai/lib/responses/ResponseStream.mjs
 var _ResponseStream_instances;
 var _ResponseStream_params;
 var _ResponseStream_currentResponseSnapshot;
@@ -26528,7 +26634,7 @@ function finalizeResponse(snapshot, params) {
   return maybeParseResponse(snapshot, params);
 }
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/responses/input-items.mjs
+// node_modules/openai/resources/responses/input-items.mjs
 var InputItems = class extends APIResource {
   /**
    * Returns a list of input items for a given response.
@@ -26548,7 +26654,7 @@ var InputItems = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/responses/input-tokens.mjs
+// node_modules/openai/resources/responses/input-tokens.mjs
 var InputTokens = class extends APIResource {
   /**
    * Get input token counts
@@ -26563,7 +26669,7 @@ var InputTokens = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/responses/responses.mjs
+// node_modules/openai/resources/responses/responses.mjs
 var Responses = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26647,7 +26753,7 @@ var Responses = class extends APIResource {
 Responses.InputItems = InputItems;
 Responses.InputTokens = InputTokens;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/uploads/parts.mjs
+// node_modules/openai/resources/uploads/parts.mjs
 var Parts = class extends APIResource {
   /**
    * Adds a
@@ -26667,7 +26773,7 @@ var Parts = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/uploads/uploads.mjs
+// node_modules/openai/resources/uploads/uploads.mjs
 var Uploads = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -26724,7 +26830,7 @@ var Uploads = class extends APIResource {
 };
 Uploads.Parts = Parts;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/lib/Util.mjs
+// node_modules/openai/lib/Util.mjs
 var allSettledWithThrow = async (promises) => {
   const results = await Promise.allSettled(promises);
   const rejected = results.filter((result) => result.status === "rejected");
@@ -26743,7 +26849,7 @@ var allSettledWithThrow = async (promises) => {
   return values;
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/vector-stores/file-batches.mjs
+// node_modules/openai/resources/vector-stores/file-batches.mjs
 var FileBatches = class extends APIResource {
   /**
    * Create a vector store file batch.
@@ -26860,7 +26966,7 @@ var FileBatches = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/vector-stores/files.mjs
+// node_modules/openai/resources/vector-stores/files.mjs
 var Files3 = class extends APIResource {
   /**
    * Create a vector store file by attaching a
@@ -26992,7 +27098,7 @@ var Files3 = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/vector-stores/vector-stores.mjs
+// node_modules/openai/resources/vector-stores/vector-stores.mjs
 var VectorStores = class extends APIResource {
   constructor() {
     super(...arguments);
@@ -27063,7 +27169,7 @@ var VectorStores = class extends APIResource {
 VectorStores.Files = Files3;
 VectorStores.FileBatches = FileBatches;
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/videos.mjs
+// node_modules/openai/resources/videos.mjs
 var Videos = class extends APIResource {
   /**
    * Create a video
@@ -27108,7 +27214,7 @@ var Videos = class extends APIResource {
   }
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/resources/webhooks.mjs
+// node_modules/openai/resources/webhooks.mjs
 var _Webhooks_instances;
 var _Webhooks_validateSecret;
 var _Webhooks_getRequiredHeader;
@@ -27187,7 +27293,7 @@ _Webhooks_instances = /* @__PURE__ */ new WeakSet(), _Webhooks_validateSecret = 
   return value;
 };
 
-// ../../../../2026-09-29/referenced-chatgpt-conversation-this-is-an/work/SB-TEAM/node_modules/openai/client.mjs
+// node_modules/openai/client.mjs
 var _OpenAI_instances;
 var _a2;
 var _OpenAI_encoder;
@@ -27666,6 +27772,7 @@ async function registerRoutes(_httpServer, app2) {
   registerChatgptReadRoutes(app2);
   registerRewardCron(app2);
   setupAuth(app2);
+  registerCalendarRoutes(app2);
   registerRewardRoutes(app2);
   app2.get("/api/activities/orders", async (req, res) => {
     try {
@@ -27720,7 +27827,7 @@ async function registerRoutes(_httpServer, app2) {
     try {
       const { status } = req.body;
       const orderId = parseInt(req.params.id);
-      const [currentOrder] = await db.select().from(orders).where(eq3(orders.id, orderId));
+      const [currentOrder] = await db.select().from(orders).where(eq4(orders.id, orderId));
       const order = await storage.updateOrderStatus(orderId, status);
       res.json(order);
     } catch (error) {
@@ -27821,7 +27928,7 @@ async function registerRoutes(_httpServer, app2) {
       if (!requireAuth(req, res)) return;
       const { avatarUrl } = req.body;
       const numericId = getUserNumericId(req);
-      await db.update(profiles).set({ avatarUrl }).where(eq3(profiles.userId, numericId));
+      await db.update(profiles).set({ avatarUrl }).where(eq4(profiles.userId, numericId));
       res.json({ success: true });
     } catch (error) {
       console.error("Avatar update error:", error);
@@ -27839,7 +27946,7 @@ async function registerRoutes(_httpServer, app2) {
       if (Object.keys(updateData).length === 0) {
         return res.status(400).json({ error: "Nothing to update" });
       }
-      await db.update(profiles).set(updateData).where(eq3(profiles.userId, numericId));
+      await db.update(profiles).set(updateData).where(eq4(profiles.userId, numericId));
       res.json({ success: true });
     } catch (error) {
       console.error("Profile update error:", error);
@@ -27899,7 +28006,7 @@ async function registerRoutes(_httpServer, app2) {
       const today = /* @__PURE__ */ new Date();
       today.setHours(0, 0, 0, 0);
       const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-      const allPaidOrders = await db.select().from(orders).where(eq3(orders.status, "paid"));
+      const allPaidOrders = await db.select().from(orders).where(eq4(orders.status, "paid"));
       const todayRevenue = allPaidOrders.filter((o) => o.createdAt && new Date(o.createdAt) >= today).reduce((sum, o) => sum + (o.amount || 0), 0);
       const monthRevenue = allPaidOrders.filter((o) => o.createdAt && new Date(o.createdAt) >= firstDayOfMonth).reduce((sum, o) => sum + (o.amount || 0), 0);
       const allModels = await db.select().from(models);
@@ -27914,7 +28021,7 @@ async function registerRoutes(_httpServer, app2) {
         const user = getCurrentUser(req);
         const numericId = getUserNumericId(req);
         if (user) {
-          const userProfile = await db.select().from(profiles).where(eq3(profiles.userId, numericId)).limit(1);
+          const userProfile = await db.select().from(profiles).where(eq4(profiles.userId, numericId)).limit(1);
           if (userProfile[0]) {
             userName = userProfile[0].username || user.username || "Boss";
             userRole = userProfile[0].role || "admin";

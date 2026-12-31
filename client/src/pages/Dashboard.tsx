@@ -1,12 +1,12 @@
 import {Link} from 'wouter';
 import PlatformInbox from '@/components/PlatformInbox';
 import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';
-import {ArrowRight,ArrowUpRight,Check,CalendarDays,MessageSquare,FolderOpen,Plus,Gift,ArrowDown} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Check,MessageSquare,FolderOpen,Plus,Gift,ArrowDown} from 'lucide-react';
 import {DashboardLayout} from '@/components/DashboardLayout';
 import {supabase} from '@/lib/supabaseClient';
 import {useAuth} from '@/hooks/use-auth';
 import {useGlobalUnread} from '@/hooks/useGlobalUnread';
-import {useAgencyCalendar,calendarUrl} from '@/hooks/useAgencyCalendar';
+import {AgendaWidget} from '@/pages/CalendarPage';
 import {useToast} from '@/hooks/use-toast';
 import {PRIZES} from '@shared/rewards';
 const statusLabel:Record<string,string>={pending:'En attente',paid:'Payée',cancelled:'Annulée'};
@@ -16,7 +16,7 @@ function LoadState({query,empty}:{query:any;empty:string}){
  if(!query.data?.length)return <p className="empty-copy">{empty}</p>;return null;
 }
 export default function Dashboard(){
- const {user}=useAuth(),cache=useQueryClient(),{toast}=useToast(),unread=useGlobalUnread(),calendar=useAgencyCalendar();
+ const {user}=useAuth(),cache=useQueryClient(),{toast}=useToast(),unread=useGlobalUnread();
  const rewards=useQuery<any>({queryKey:['/api/rewards'],staleTime:15000});
  const tasks=useQuery({queryKey:['dashboard-tasks'],queryFn:async()=>{const {data,error}=await supabase.from('tasks').select('*').eq('is_done',false).order('created_at',{ascending:false}).limit(100);if(error)throw error;return (data||[]).sort((a,b)=>{const rank:Record<string,number>={urgent:0,high:1,normal:2,low:3};return (rank[a.priority]??2)-(rank[b.priority]??2);});}});
  const orders=useQuery({queryKey:['dashboard-orders'],queryFn:async()=>{const {data,error}=await supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(4);if(error)throw error;return data||[];}});
@@ -29,7 +29,7 @@ export default function Dashboard(){
    <div className="home-side-notes"><aside className="next-reward-note"><div className="note-top"><span>À GARDER EN VUE</span><ArrowDown size={20}/></div><Gift className="note-gift" size={34}/><h2>{next?.label||'Vos récompenses vous attendent.'}</h2><p>La prochaine petite victoire à débloquer.</p><Link href="/rewards">Voir mes récompenses<ArrowRight size={17}/></Link></aside><PlatformInbox/></div></div>
   <nav className="daily-shortcuts" aria-label="Mes accès rapides"><Link href="/tasks"><span className="shortcut-icon"><Check/></span><div><strong>Mes tâches</strong><small>{tasks.isError?'À consulter':tasks.isLoading?'Chargement…':`${tasks.data?.length||0} à terminer`}</small></div><ArrowUpRight size={17}/></Link><Link href="/messages"><span className="shortcut-icon"><MessageSquare/></span><div><strong>Mes échanges</strong><small>{unread?`${unread} message${unread>1?'s':''} non lu${unread>1?'s':''}`:user?.role==='admin'?'Retrouver Laura':'Retrouver Benjamin'}</small></div><ArrowUpRight size={17}/></Link><Link href="/drive"><span className="shortcut-icon"><FolderOpen/></span><div><strong>Mes fichiers</strong><small>Tout à portée de main</small></div><ArrowUpRight size={17}/></Link></nav>
   <div className="home-work-grid"><section className="tasks-editorial"><div className="section-heading"><div><p className="eyebrow">UN PAS APRÈS L’AUTRE</p><h2>Mes priorités.</h2></div><Link href="/tasks" className="subtle-link">Tout voir<ArrowUpRight size={16}/></Link></div><LoadState query={tasks} empty="Aucune tâche ouverte. Votre liste est à jour."/><ul className="priority-list">{tasks.data?.slice(0,5).map((task,i)=><li key={task.id}><span className="task-index">{String(i+1).padStart(2,'0')}</span><button className="task-check" aria-label={`Terminer : ${task.title}`} disabled={complete.isPending} onClick={()=>complete.mutate(task.id)}><Check size={14}/></button><Link href="/tasks" className="flex-1 text-sm font-medium">{task.title}</Link>{['urgent','high'].includes(task.priority)&&<span className="priority-tag">{task.priority==='urgent'?'Urgent':'Prioritaire'}</span>}</li>)}</ul><Link href="/tasks" className="add-task"><Plus size={16}/>Ajouter une tâche</Link></section>
-  <section className="agenda-editorial"><div className="section-heading"><div><p className="eyebrow">DE LA PLACE POUR L’ESSENTIEL</p><h2>Mon agenda.</h2></div><CalendarDays size={23}/></div>{calendar.isLoading?<p role="status" className="empty-copy">Chargement du planning…</p>:calendar.isError?<p role="alert" className="empty-copy">Le planning est momentanément indisponible.</p>:calendar.data?<iframe title="Prochains événements du calendrier" src={calendarUrl(calendar.data,true)!} loading="lazy" className="agenda-embed"/>:<p className="empty-copy">Ajoutez votre calendrier dans le profil pour le retrouver ici.</p>}<Link href="/calendar" className="subtle-link">Ouvrir mon calendrier<ArrowUpRight size={16}/></Link></section></div>
+  <AgendaWidget/></div>
   <section className="orders-editorial"><div className="section-heading"><div><p className="eyebrow">LE SUIVI, SIMPLEMENT</p><h2>Mes dernières commandes.</h2></div><Link href="/orders" className="subtle-link">Tout voir<ArrowUpRight size={16}/></Link></div><LoadState query={orders} empty="Aucune commande à afficher."/><div className="order-summary">{orders.data?.map(order=><Link href="/orders" key={order.id}><div><strong>{order.client_name}</strong><small>{order.service_type} · {new Date(order.created_at).toLocaleDateString('fr-FR')}</small></div><span className="order-amount">{Number(order.amount||0).toLocaleString('fr-FR')} €</span><span className="status-chip">{statusLabel[order.status]||order.status}</span><ArrowUpRight size={16}/></Link>)}</div></section>
  </div></DashboardLayout>;
 }

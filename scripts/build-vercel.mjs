@@ -15,6 +15,7 @@ await esbuild.build({
   outfile: resolve(rootDir, 'api/handler.js'),
   external: [
     'express',
+    'node-ical',
     'drizzle-orm',
     'drizzle-orm/*',
     '@neondatabase/serverless',
