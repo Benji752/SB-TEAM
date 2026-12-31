@@ -1,3 +1,4 @@
+import '@/seasonal-decorations.css';
 import {useEffect,useRef,useState} from 'react';
 import {Pause,Play,Sparkles,Snowflake,Brush} from 'lucide-react';
 import {seasonalTheme,seasonalThemes,type ThemeId} from '@/lib/seasonalTheme';
@@ -25,7 +26,8 @@ export default function SeasonalAtmosphere({previewTheme}:{previewTheme?:ThemeId
   const root=document.documentElement;
   root.dataset.seasonalTheme=theme.id;
   root.dataset.seasonalMotif=theme.motif;
-  return ()=>{delete root.dataset.seasonalTheme;delete root.dataset.seasonalMotif;};
+  root.style.setProperty('--seasonal-decoration',`url("/seasonal/${theme.id}.svg")`);
+  return ()=>{delete root.dataset.seasonalTheme;delete root.dataset.seasonalMotif;root.style.removeProperty('--seasonal-decoration');};
  },[theme.id,theme.motif]);
  const active=enabled&&!reduced;
  useEffect(()=>{

@@ -4,7 +4,7 @@
 
 Décor dessiné dans trois plans : arrière-plan diffus, plan central net et premier plan plus grand, légèrement flou. Vent partagé, vitesses liées à la profondeur, inclinaison des feuilles, pétales en rotation, lumière douce. Les éléments proches de la souris sont repoussés avec inertie. Aucun son, capture de pointeur ou interaction bloquante.
 
-Les anciennes icônes répétées et décorations emoji ont été remplacées. Les citrouilles d’Halloween sont posées en bas et éclairées de l’intérieur ; elles ne pleuvent pas. Les feuilles traversent l’écran et disparaissent sans s’accumuler. La Saint-Valentin mêle petits cœurs pleins et pétales.
+Les anciennes icônes répétées et décorations emoji ont été remplacées. Les citrouilles d’Halloween et leur lanterne sont intégrées aux cartes ; elles ne flottent plus en bas de l’écran. Les feuilles traversent l’écran et disparaissent sans s’accumuler. La Saint-Valentin mêle petits cœurs pleins et pétales.
 
 La neige se dépose progressivement lorsqu’un flocon croise le rebord d’une carte. Les dépôts sont plafonnés ; de petits morceaux peuvent se détacher après au moins quatre minutes et seulement si la couche est assez épaisse. L’accumulation ne suit plus une boucle décorative imposée identique sur chaque carte.
 
@@ -36,3 +36,11 @@ Le thème actif définit `data-seasonal-theme` sur le document. Pendant Noël se
 ### Ajustement des ornements
 
 Le bonnet est désormais ancré à un composant `BrandMark` de dimensions fixes, utilisé dans la navigation, la connexion et le raccourci studio. Taille proportionnelle au symbole, inclinaison unique ; l’en-tête mobile réserve l’espace nécessaire au-dessus. Les branches ont des feuilles pleines et de petites baies ; elles longent l’intérieur du coin des cartes, derrière leur texte, sans débordement flottant. Suppression des points lumineux fixes isolés de l’en-tête. Contrôles visuels sur ordinateur et à 390 px.
+
+## Décors des 29 ambiances
+
+Chaque ambiance dispose d’une miniature SVG originale, générée par `scripts/generate-seasonal-art.mjs` : volumes ombrés, matières satinées, ombres de contact et palette assortie au studio. Noël associe sapin, cadeaux et cloche ; Halloween, citrouilles, lanterne et chauves-souris ; la Saint-Valentin, cœur, rose, enveloppe et cadeau ; Pâques, cloche et œufs ; l’été, parasol, transat et coquillage. Les autres fêtes ont leur composition dédiée, avec un traitement sobre pour les commémorations.
+
+Les illustrations occupent un emplacement réservé dans le planning et remplacent le cercle abstrait de la carte d’objectif. La carte de récompense voisine ne répète pas la même composition. Aucun texte ni bouton ne passe sous les objets. Un chapeau de sorcière et un petit cœur adaptent aussi le logo. Ces ornements restent statiques ; les particules existantes conservent leurs effets de profondeur et de souris, la pause et la réduction des animations.
+
+Aperçu local : menu d’ambiance sur les vues du planning et de l’accueil. Le planning utilise les données Google réelles ; les autres données de cet aperçu sont des exemples.

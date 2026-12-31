@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180"><defs>
+<linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fb9cb9"/><stop offset=".4" stop-color="#cd4b7f"/><stop offset="1" stop-color="#702745"/></linearGradient>
+<linearGradient id="orange" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#9d4228"/><stop offset=".42" stop-color="#f5a450"/><stop offset=".7" stop-color="#d57c37"/><stop offset="1" stop-color="#7e3628"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5deb0"/><stop offset=".4" stop-color="#c6a066"/><stop offset="1" stop-color="#7c5938"/></linearGradient>
+<linearGradient id="pine" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#89a995"/><stop offset=".45" stop-color="#426e5c"/><stop offset="1" stop-color="#234c42"/></linearGradient>
+<linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#fff1de"/><stop offset="1" stop-color="#c6a9a5"/></linearGradient>
+<linearGradient id="metal" x2="1" y2=".3"><stop stop-color="#262332"/><stop offset=".5" stop-color="#5e5665"/><stop offset="1" stop-color="#191824"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fff2bd"/><stop offset=".5" stop-color="#edb25e"/><stop offset="1" stop-color="#b15b31"/></radialGradient>
+<radialGradient id="glass" cx=".3" cy=".2"><stop stop-color="#e7f3ff" stop-opacity=".6"/><stop offset=".7" stop-color="#a9c8dc" stop-opacity=".12"/><stop offset="1" stop-color="#c5e0e9" stop-opacity=".4"/></radialGradient>
+<filter id="shadow" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="3"/></filter>
+</defs><ellipse cx="126" cy="162" rx="67" ry="4" fill="#241722" opacity=".21" filter="url(#shadow)"/><g transform="translate(107 148) rotate(-12) scale(1.4)"><path d="M0 2V-60M0-19Q-22-21-22-39Q-2-35 0-19M0-34Q22-36 22-50Q3-47 0-34" stroke="#72977a" stroke-width="2.5" fill="url(#pine)"/><path d="M-19-74-8-63 0-82 8-63 19-74Q24-46 0-42Q-24-46-19-74Z" fill="url(#rose)"/></g><g transform="translate(147 149) rotate(15) scale(1.2)"><path d="M0 2V-60M0-19Q-22-21-22-39Q-2-35 0-19M0-34Q22-36 22-50Q3-47 0-34" stroke="#72977a" stroke-width="2.5" fill="url(#pine)"/><path d="M-19-74-8-63 0-82 8-63 19-74Q24-46 0-42Q-24-46-19-74Z" fill="url(#rose)"/></g><path d="M116 154Q80 117 113 85Q146 65 149 96Q149 126 116 154L100 170M116 154 134 169" fill="none" stroke="#b391bc" stroke-width="11"/>
+</svg>

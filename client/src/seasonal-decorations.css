@@ -1,0 +1,27 @@
+/* An illustration occupies a real shelf in the card, never a clickable overlay. */
+[data-seasonal-theme] :is(.cp-day-focus,.cp-widget)::before{
+ content:"";display:block;flex-shrink:0;width:100%;height:116px;
+ background:var(--seasonal-decoration) center bottom / 160px 120px no-repeat;
+ margin:-12px 0 16px;border-bottom:1px solid #aa72831c;pointer-events:none;
+}
+[data-seasonal-theme] .cp-widget::before{height:110px;background-position:right bottom;background-size:152px 114px;margin-top:-17px;border-bottom-color:#ffffff0b}
+[data-seasonal-theme] .goal-orbit{
+ width:190px;height:156px;min-width:170px;border:0;border-radius:0;
+ background:var(--seasonal-decoration) center bottom / contain no-repeat;transform:none;
+}
+[data-seasonal-theme] .goal-orbit>svg,[data-seasonal-theme] .goal-orbit>span{display:none}
+[data-seasonal-theme] .login-preview{position:relative}
+[data-seasonal-theme] .login-preview::before{content:"";display:block;height:105px;background:var(--seasonal-decoration) right bottom / 165px 124px no-repeat;margin:-12px 0 16px;border-bottom:1px solid #ffffff0b;pointer-events:none}
+/* Christmas retains the bonnet; other key celebrations have their own accessory. */
+[data-seasonal-theme="halloween"] .brand-emblem::after{content:"";position:absolute;left:-4%;top:-48%;width:115%;height:86%;background:url('/seasonal/halloween-mark.svg') center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px #0005)}
+[data-seasonal-theme="valentine"] .brand-emblem::after{content:"";position:absolute;right:-20%;bottom:-1%;width:55%;height:44%;background:url('/seasonal/valentine-mark.svg') center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px #0004)}
+[data-seasonal-theme="halloween"] .cp-day-focus{background:#e8cfb4;color:#49322d}
+[data-seasonal-theme="halloween"] .cp-day-focus :is(.cp-kicker,.cp-focus-date small){color:#946f55}
+[data-seasonal-theme="halloween"] .cp-day-chips button.is-selected{background:#684633}
+[data-seasonal-theme="valentine"] .cp-day-focus{background:#efd7df}
+@media(max-width:767px){
+ [data-seasonal-theme="halloween"] .topbar{min-height:80px}
+ [data-seasonal-theme] :is(.cp-day-focus,.cp-widget)::before{height:100px;background-size:144px 108px}
+ [data-seasonal-theme] .goal-orbit{min-width:105px;width:120px;height:120px;background-size:155px auto;background-position:60% bottom}
+}
+@media print{[data-seasonal-theme] :is(.cp-day-focus,.cp-widget,.login-preview)::before,[data-seasonal-theme] .brand-emblem::after{display:none}}

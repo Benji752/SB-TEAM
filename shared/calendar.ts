@@ -1,4 +1,5 @@
 export type CalendarKind='live'|'content'|'messages'|'rest';
+export type CalendarVacation={title:string;start:string;end:string;daysUntil:number;durationDays:number;remainingDays:number;ongoing:boolean};
 export type CalendarEvent={id:string;day:string;start:number;end:number;title:string;kind:CalendarKind;description:string;platforms:('stripchat'|'bongacams'|'vtc'|'snapchat')[];allDay?:boolean};
 export const dayKey=(value=new Date(),timeZone='Europe/Paris')=>new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(value);
 export const addDays=(key:string,n:number)=>{const date=new Date(key+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+n);return date.toISOString().slice(0,10);};

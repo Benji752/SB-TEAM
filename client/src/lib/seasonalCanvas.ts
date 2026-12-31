@@ -23,21 +23,6 @@ function drawLeaf(ctx:CanvasRenderingContext2D,p:Particle,time:number){
  ctx.strokeStyle='#edcd9944';ctx.lineWidth=.035;ctx.beginPath();ctx.moveTo(0,-.85);ctx.quadraticCurveTo(-.1,0,.1,1.35);
  for(let j=0;j<3;j++){const y=-.4+j*.35;ctx.moveTo(0,y+.2);ctx.lineTo(.4,y-.1);ctx.moveTo(0,y+.2);ctx.lineTo(-.4,y-.1);}ctx.stroke();
 }
-function pumpkin(ctx:CanvasRenderingContext2D,x:number,y:number,size:number,t:number){
- ctx.save();ctx.translate(x,y);ctx.scale(size,size);
- const halo=ctx.createRadialGradient(0,-.25,.1,0,0,1.9);halo.addColorStop(0,'#e58d422b');halo.addColorStop(1,'#e58d4200');ctx.fillStyle=halo;ctx.fillRect(-2,-2,4,4);
- const shadow=ctx.createRadialGradient(0,.63,0,0,.63,1.25);shadow.addColorStop(0,'#00000090');shadow.addColorStop(1,'#00000000');ctx.save();ctx.scale(1,.35);ctx.fillStyle=shadow;ctx.fillRect(-1.5,0,3,4);ctx.restore();
- for(const [offset,width] of [[-.5,.45],[.5,.45],[-.25,.44],[.25,.44],[0,.38]]){
-  const g=ctx.createLinearGradient(offset-width,-.5,offset+width,.5);g.addColorStop(0,'#492b23');g.addColorStop(.38,'#b36832');g.addColorStop(.65,'#cd8846');g.addColorStop(1,'#543023');
-  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(offset,0,width,.75-Math.abs(offset)*.12,0,0,TAU);ctx.fill();
- }
- ctx.strokeStyle='#75704a';ctx.lineWidth=.13;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-.64);ctx.bezierCurveTo(-.04,-.83,.08,-.92,.17,-.96);ctx.stroke();
- // Small carved openings, lit from within; no cartoon face.
- ctx.fillStyle=`rgba(255,195,102,${.54+.12*Math.sin(t*1.6)+.04*Math.sin(t*4.1)})`;
- for(const x of [-.26,0,.26]){ctx.beginPath();ctx.ellipse(x,.06,.035,.23,0,0,TAU);ctx.fill();}
- ctx.restore();
-}
-
 export type SeasonalScene={stop:()=>void;sweep:()=>boolean};
 
 /** A bounded canvas scene: shared wind, depth, irregular silhouettes and real snow deposits. */
@@ -113,9 +98,6 @@ export function startSeasonalScene(canvases:HTMLCanvasElement[],theme:SeasonalTh
   glow(width+(pointer.active?(pointer.x-width/2)*.025:0), height*.35,Math.min(width*.6,500),theme.colors[0]);
   glow(pointer.active?(pointer.x-width/2)*.02:0,height*.85,Math.min(width*.5,400),theme.colors[1]);
   if(theme.id==='halloween'){
-   const floor=height-(width<768?112:45);
-   pumpkin(ctx,width<768?34:49,floor,width<768?28:40,elapsed);
-   if(width>=768)pumpkin(ctx,width-48,floor+3,29,elapsed+2);
    // Slow drifting haze at the very bottom of the composition.
    const fog=ctx.createLinearGradient(0,height-160,0,height);fog.addColorStop(0,'#a4a0b500');fog.addColorStop(1,'#a4a0b511');ctx.fillStyle=fog;ctx.fillRect(0,height-160,width,160);
   }

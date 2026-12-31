@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,ChevronLeft,ChevronRight,Video,Camera,MessageCircle,Leaf,SlidersHorizontal,ArrowRight} from 'lucide-react';
 import {DashboardLayout} from '@/components/DashboardLayout';
+import {NextVacation} from '@/components/NextVacation';
 import {platforms,eventPlatforms,openPlatforms,type Platform} from '@/lib/calendarPlatforms';
 import '@/calendar.css';
 import {useCalendarEvents,useParisToday} from '@/hooks/useCalendarEvents';
@@ -58,6 +59,7 @@ export default function CalendarPage(){
    <footer className="cp-calendar-footer"><span>{new Set(scheduled.map(event=>event.id.slice(0,-11))).size} créneaux · {hours.toLocaleString('fr-FR')} h planifiées</span></footer>
   </div>
   <aside className="cp-day-panel"><section className="cp-day-focus"><p className="cp-kicker">LE FIL DE MA JOURNÉE</p><div className="cp-focus-date"><strong>{fmt(day,{day:'numeric'})}</strong><div><span>{fmt(day,{weekday:'long'})}</span><small>{fmt(day,{month:'long',year:'numeric'})}</small></div></div><p>{dayEvents.some(e=>e.allDay)?'Du temps pour soi.':dayEvents.length?`${dayEvents.length} rendez-vous, chacun à son rythme.`:'Une journée encore ouverte.'}</p><div className="cp-day-chips">{days.map(d=><button key={d} className={d===day?'is-selected':''} onClick={()=>setDay(d)} aria-label={fmt(d,{weekday:'long',day:'numeric',month:'long'})} aria-pressed={d===day}>{fmt(d,{weekday:'narrow'})}</button>)}</div></section>
+   <NextVacation onShow={target=>{setWeek(monday(target));setDay(target);setFilter('all');}}/>
    <div className="cp-day-schedule">{dayEvents.length?dayEvents.map(event=>{const Icon=kinds[event.kind].icon;return <article className={`cp-day-event cp-${event.kind}`} key={event.id}><div className="cp-day-event-top"><Icon size={15}/><span>{event.allDay?'Toute la journée':`${time(event.start)} — ${time(event.end)}`}</span></div><button className="cp-day-event-title" onClick={()=>open(event)}>{event.title}{eventPlatforms(event).length>0&&<ArrowUpRight size={15}/>}</button><PlatformLinks event={event}/></article>;}):<div className="cp-day-empty"><Leaf size={25}/><p>Aucun créneau sur cette journée.</p></div>}</div>
 
   </aside></div>}

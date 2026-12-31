@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180"><defs>
+<linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fb9cb9"/><stop offset=".4" stop-color="#cd4b7f"/><stop offset="1" stop-color="#702745"/></linearGradient>
+<linearGradient id="orange" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#9d4228"/><stop offset=".42" stop-color="#f5a450"/><stop offset=".7" stop-color="#d57c37"/><stop offset="1" stop-color="#7e3628"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5deb0"/><stop offset=".4" stop-color="#c6a066"/><stop offset="1" stop-color="#7c5938"/></linearGradient>
+<linearGradient id="pine" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#89a995"/><stop offset=".45" stop-color="#426e5c"/><stop offset="1" stop-color="#234c42"/></linearGradient>
+<linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#fff1de"/><stop offset="1" stop-color="#c6a9a5"/></linearGradient>
+<linearGradient id="metal" x2="1" y2=".3"><stop stop-color="#262332"/><stop offset=".5" stop-color="#5e5665"/><stop offset="1" stop-color="#191824"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fff2bd"/><stop offset=".5" stop-color="#edb25e"/><stop offset="1" stop-color="#b15b31"/></radialGradient>
+<radialGradient id="glass" cx=".3" cy=".2"><stop stop-color="#e7f3ff" stop-opacity=".6"/><stop offset=".7" stop-color="#a9c8dc" stop-opacity=".12"/><stop offset="1" stop-color="#c5e0e9" stop-opacity=".4"/></radialGradient>
+<filter id="shadow" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="3"/></filter>
+</defs><ellipse cx="120" cy="158" rx="73" ry="4" fill="#241722" opacity=".21" filter="url(#shadow)"/><ellipse cx="119" cy="145" rx="65" ry="16" fill="url(#gold)"/><path d="m70 139 91 16m-72-23 89 16m-69-22 70 14m-76 9 57-22m-80 14 47-18" stroke="#8f633f" stroke-width="1.5" opacity=".5"/><g transform="translate(126 126) rotate(0) scale(1.05)"><path d="M-43-34-31-16-18-39 0-16 18-39 31-16 43-34 36 4H-36Z" fill="url(#gold)"/><path d="M-36-4H36" stroke="#f6dfb1" stroke-width="2"/><g fill="#e9c48e"><circle cx="-43" cy="-34" r="3"/><circle cx="-18" cy="-39" r="3"/><circle cx="18" cy="-39" r="3"/><circle cx="43" cy="-34" r="3"/></g></g></svg>
