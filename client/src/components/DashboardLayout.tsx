@@ -1,3 +1,4 @@
+import {BrandMark} from '@/components/BrandMark';
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { LayoutDashboard, ShoppingCart, Calendar, CheckSquare, HardDrive, FileText, AlertCircle, LogOut, User, Clock, MessageSquare, Users, Briefcase, Sparkles, Trophy, Menu, Wallet, ArrowUpRight } from "lucide-react";
@@ -37,7 +38,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const groups = navigation.filter(g => !g.admin || user?.role === "admin");
   const title = navigation.flatMap(g => g.items).find(i => i.href === location)?.label || "Mon profil";
   const nav = <nav aria-label="Navigation principale" className="space-y-6">{groups.map(g => <div key={g.group}><p className="nav-group">{g.group}</p><div className="space-y-1">{g.items.map(i => <Link key={i.href} href={i.href} onClick={() => setOpen(false)} aria-current={location === i.href ? "page" : undefined} className={`nav-link ${location === i.href ? 'is-active' : ''}`}><i.icon size={18}/><span className="flex-1">{i.label}</span>{i.href === '/messages' && unread > 0 && <span className="unread-badge">{unread > 99 ? '99+' : unread}</span>}</Link>)}</div></div>)}</nav>;
-  const brand = <Link href="/" className="brand"><span className="brand-symbol" aria-hidden="true"/><span>SB Digital<small>Votre espace de travail</small></span></Link>;
+  const brand = <Link href="/" className="brand"><BrandMark/><span>SB Digital<small>Votre espace de travail</small></span></Link>;
   return <div className="app-shell">
     <a className="skip-link" href="#main-content">Aller au contenu</a>
     <aside className="desktop-sidebar"><div className="px-6 pt-8 pb-9">{brand}</div><div className="flex-1 overflow-y-auto px-4 pb-6">{nav}</div><div className="sidebar-account"><Link href="/profile" className="flex items-center gap-3 min-w-0"><span className="account-avatar">{user?.username?.slice(0,2) || 'SB'}</span><span className="min-w-0 flex-1"><span className="block text-sm truncate">{user?.username || 'Mon compte'}</span><span className="text-xs text-muted-foreground">{user?.role === 'model' ? 'Espace modèle' : user?.role === 'admin' ? 'Administration' : 'Équipe'}</span></span><User size={16}/></Link><button className="logout-link" onClick={logout}><LogOut size={15}/> Se déconnecter</button></div></aside>

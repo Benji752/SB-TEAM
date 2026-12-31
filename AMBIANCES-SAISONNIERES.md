@@ -32,3 +32,7 @@ Implémentation originale Canvas 2D ; aucun code ou visuel de ces sites n’a é
 ## Décorations de Noël (31 décembre 2026)
 
 Le thème actif définit `data-seasonal-theme` sur le document. Pendant Noël seulement, un bonnet rose profond et blanc se pose sur le logo, des branches de sapin et étoiles habillent quelques cartes, et des points lumineux ponctuent l’en-tête. Les ornements sont non interactifs et ne modifient pas le logo source. Ils restent statiques si la réduction des animations est activée. Le 31 décembre, le thème Nouvel An prend la relève et les bonnets disparaissent.
+
+### Ajustement des ornements
+
+Le bonnet est désormais ancré à un composant `BrandMark` de dimensions fixes, utilisé dans la navigation, la connexion et le raccourci studio. Taille proportionnelle au symbole, inclinaison unique ; l’en-tête mobile réserve l’espace nécessaire au-dessus. Les branches ont des feuilles pleines et de petites baies ; elles longent l’intérieur du coin des cartes, derrière leur texte, sans débordement flottant. Suppression des points lumineux fixes isolés de l’en-tête. Contrôles visuels sur ordinateur et à 390 px.
